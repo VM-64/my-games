@@ -1,0 +1,52 @@
+!DOCTYPE html>
+<html>
+<head>
+  <title>Random Barcode Generator</title>
+  <script>
+    document.write('<script src="https://ajax.' + 'https://googleapis.com"><\/script>');
+    document.write('<script src="https://static.' + 'https://codehs.com"><\/script>');
+  </script>
+  <style>
+    canvas { border: 1px solid black; display: block; margin: 20px auto; }
+    #console { width: 400px; height: 150px; margin: 10px auto; display: block; font-family: monospace; }
+    .back { display: block; text-align: center; margin-top: 15px; font-family: Arial, sans-serif; }
+  </style>
+</head>
+<body>
+  <a class="back" href="index.html">← Back to All Games</a>
+  <canvas width="400" height="500" class="codehs-editor-canvas"></canvas>
+  <textarea id="console" readonly></textarea>
+
+  <script>
+    window.onload = function() {
+      setSize(400, 100);
+      var NUM_LINES = 400;
+
+      function start() {
+          drawBarcode(generateBarcode(NUM_LINES));
+      }
+      function drawBarcode(barcode) {
+          for(var i=0;i<barcode.length;i++){
+              if(barcode[i]==true){
+                  var line=new Line(i,0,i,400);
+                  line.setColor(Color.black);
+                  line.setLineWidth(1);
+                  add(line);
+              }
+          }
+      }
+      function generateBarcode(lines) {
+          var barcode = [];
+          for (var i = 0; i < lines; i++) {
+              barcode[i] = Randomizer.nextBoolean(0.3);
+          }
+          return barcode;
+      }
+
+      if (typeof start === 'function') {
+        start();
+      }
+    };
+  </script>
+</body>
+</html>
