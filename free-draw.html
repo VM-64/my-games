@@ -3,13 +3,16 @@
 <head>
   <title>Free Draw</title>
   <style>
-    canvas { border: 1px solid black; display: block; margin: 20px auto; }
-    #console { width: 400px; height: 150px; margin: 10px auto; display: block; font-family: monospace; }
-    .back { display: block; text-align: center; margin-top: 15px; font-family: Arial, sans-serif; }
+    body { font-family: Arial, sans-serif; text-align: center; }
+    canvas { border: 1px solid black; display: block; margin: 12px auto; }
+    #console { width: 400px; height: 100px; margin: 10px auto; display: block; font-family: monospace; }
+    .back { display: block; margin-top: 15px; }
+    .controls { color: #333; font-size: 14px; margin-top: 8px; }
   </style>
 </head>
 <body>
   <a class="back" href="index.html">← Back to All Games</a>
+  <div class="controls"><strong>Keys:</strong> 1 = Pen | 2 = Highlighter | 3 = Pencil | 4 = Eraser</div>
   <canvas width="400" height="500" class="codehs-editor-canvas"></canvas>
   <textarea id="console" readonly></textarea>
 
@@ -18,19 +21,19 @@
 
     function start(){
         txt1 = new Text("Pen","15pt Times New Roman");
-        txt1.setPosition(10,15.5);
+        txt1.setPosition(10,20);
         txt1.setColor(Color.BLACK);
         txt1.layer = 1000;
         txt2 = new Text("Highlighter","15pt Times New Roman");
-        txt2.setPosition(10,15.5);
+        txt2.setPosition(10,20);
         txt2.setColor(Color.BLACK);
         txt2.layer = 1000;
         txt3 = new Text("Pencil","15pt Times New Roman");
-        txt3.setPosition(10,15.5);
+        txt3.setPosition(10,20);
         txt3.setColor(Color.BLACK);
         txt3.layer = 1000;
         txt4 = new Text("Eraser","15pt Times New Roman");
-        txt4.setPosition(10,15.5);
+        txt4.setPosition(10,20);
         txt4.setColor(Color.BLACK);
         txt4.layer = 1000;
         border = readBoolean("Do you want a border?: ");
@@ -39,6 +42,9 @@
         makeFrame();
         deviceController();
         drawStructure();
+
+        mouseDragMethod(ink);
+        textOnScreen1();
     }
 
     function makeFrame(){
@@ -256,17 +262,11 @@
   </script>
 
   <script>
-    var jq = document.createElement('script');
-    jq.src = 'https://ajax.' + 'g' + 'o' + 'o' + 'g' + 'l' + 'e' + 'a' + 'p' + 'i' + 's' + '.com/ajax/libs/jquery/2.1.4/jquery.min.js';
-    document.head.appendChild(jq);
-
-    jq.onload = function() {
-      var chs = document.createElement('script');
-      chs.src = 'https://static.' + 'c' + 'o' + 'd' + 'e' + 'h' + 's' + '.com/gulp/80550f5fc40a59be0d30f92697385c1d7532832d/chs-js-lib/chs.js';
-      document.head.appendChild(chs);
-      chs.onload = function() {
-        if (typeof start === 'function') start();
-      };
+    var chs = document.createElement('script');
+    chs.src = 'https://cdn.' + 'c' + 'o' + 'd' + 'e' + 'h' + 's' + '.com/chs-js-lib/0.2.21/dist/chs.iife.js';
+    document.body.appendChild(chs);
+    chs.onload = function() {
+      if (typeof start === 'function') start();
     };
   </script>
 </body>
