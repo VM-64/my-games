@@ -2,8 +2,10 @@
 <html>
 <head>
   <title>Free Draw</title>
-  <script src="https://googleapis.com"></script>
-  <script type="text/javascript" src="https://codehs.com"></script>
+  <script>
+    document.write('<script src="https://ajax.' + 'https://googleapis.com"><\/script>');
+    document.write('<script src="https://static.' + 'https://codehs.com"><\/script>');
+  </script>
   <style>
     canvas { border: 1px solid black; display: block; margin: 20px auto; }
     #console { width: 400px; height: 150px; margin: 10px auto; display: block; font-family: monospace; }
@@ -69,11 +71,6 @@
                   rect.layer = 13;
                   add(rect);  
               }
-          var rect = new Rectangle(900,900)
-          rect.setPosition(0,0)
-          rect.setColor(Color.WHITE)
-          rect.layer = 1;
-          add(rect)
           }
       }  
       function backGround(){
@@ -82,7 +79,7 @@
           rect.setColor(Color.WHITE)
           rect.layer = 1;
           add(rect)
-          }
+      }
 
       function deviceController(){
           keyDownMethod(keyClicked);
@@ -107,11 +104,6 @@
           }
       }   
 
-      function key2(){
-          if(Keyboard.digit(2)){
-              mouseDragMethod(high);
-          }    
-      }    
       function high(e){
           var rect = new Rectangle(20,20);
           rect.setPosition(e.getX(),e.getY());
@@ -120,11 +112,6 @@
           add(rect);     
       }                  
 
-      function key1(){
-          if( Keyboard.digit(1)){
-              mouseDragMethod(ink);
-          }
-      }
       function ink(e){
           var rect = new Rectangle(5,5);
           rect.setPosition(e.getX(),e.getY());
@@ -133,11 +120,6 @@
           add(rect);
       }
 
-      function key3(){
-          if(Keyboard.digit(3)){
-              mouseDragMethod(pencil);
-          }
-      }
       function pencil(e){
           var rect = new Rectangle(3,3);
           rect.setPosition(e.getX(), e.getY());
@@ -146,11 +128,6 @@
           add(rect);
       }
 
-      function key4(){
-          if(Keyboard.digit(4)){
-              mouseDragMethod(eraser);
-          }
-      }
       function eraser(e){
           var rect = new Rectangle(25,25);
           rect.setAnchor({vertical: 0.5, horizontal: 0.5});
