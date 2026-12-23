@@ -59,7 +59,3 @@ A rapid dice-rolling simulation.
 While the underlying JavaScript source code is my own independent work, certain gameplay concepts and mechanics (such as the number-guessing game) were inspired by educational assignments from the CodeHS curriculum. The HTML/CSS wrappers used to run these JavaScript files in a standalone browser were structured with AI assistance for GitHub Pages deployment.
 
 This repository and its contents are intended solely for personal, portfolio, and educational demonstrations. They are not affiliated with, endorsed by, or officially connected to CodeHS. All trademarks and copyrights belonging to CodeHS remain the property of their respective owners.
-Use code with caution.
-4. Click Commit changes... > Commit changes to save your README.md.
-Once you save index.html and README.md and turn on GitHub Pages, let me know how your live site looks or if any game gives you trouble when you test it!
-AI responses may include mistakes. Learn more
