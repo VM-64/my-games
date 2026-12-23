@@ -3,270 +3,277 @@
 <head>
   <title>Free Draw</title>
   <style>
-    body { font-family: Arial, sans-serif; text-align: center; }
-    canvas { border: 1px solid black; display: block; margin: 12px auto; }
-    #console { width: 400px; height: 100px; margin: 10px auto; display: block; font-family: monospace; }
-    .back { display: block; margin-top: 15px; }
-    .controls { color: #333; font-size: 14px; margin-top: 8px; }
+    body { font-family: Arial, sans-serif; text-align: center; margin: 0; padding: 15px; }
+    canvas { border: 1px solid black; display: block; margin: 10px auto; cursor: crosshair; touch-action: none; }
+    #console { width: 400px; height: 80px; margin: 8px auto; display: block; font-family: monospace; }
+    .back { display: block; margin-bottom: 10px; }
+    .toolbar { margin: 8px auto; }
+    .toolbar button { padding: 6px 10px; margin: 2px; font-weight: bold; cursor: pointer; border-radius: 4px; border: 1px solid #888; background: #f4f4f4; }
+    .toolbar button:hover { background: #e0e0e0; }
   </style>
 </head>
 <body>
   <a class="back" href="index.html">← Back to All Games</a>
-  <div class="controls"><strong>Keys:</strong> 1 = Pen | 2 = Highlighter | 3 = Pencil | 4 = Eraser</div>
+  <div class="toolbar">
+    <button onclick="selectTool(1)">1. Pen</button>
+    <button onclick="selectTool(2)">2. Highlighter</button>
+    <button onclick="selectTool(3)">3. Pencil</button>
+    <button onclick="selectTool(4)">4. Eraser</button>
+    <button onclick="toggleBorder()">Toggle Border</button>
+  </div>
   <canvas width="400" height="500" class="codehs-editor-canvas"></canvas>
   <textarea id="console" readonly></textarea>
 
   <script>
-    let txt1, txt2, txt3, txt4, border;
+    let txt1, txt2, txt3, txt4;
+    let borderOn = false;
+    let borderParts = [];
+    let currentBrush = null;
 
-    function start(){
-        txt1 = new Text("Pen","15pt Times New Roman");
-        txt1.setPosition(10,20);
-        txt1.setColor(Color.BLACK);
-        txt1.layer = 1000;
-        txt2 = new Text("Highlighter","15pt Times New Roman");
-        txt2.setPosition(10,20);
-        txt2.setColor(Color.BLACK);
-        txt2.layer = 1000;
-        txt3 = new Text("Pencil","15pt Times New Roman");
-        txt3.setPosition(10,20);
-        txt3.setColor(Color.BLACK);
-        txt3.layer = 1000;
-        txt4 = new Text("Eraser","15pt Times New Roman");
-        txt4.setPosition(10,20);
-        txt4.setColor(Color.BLACK);
-        txt4.layer = 1000;
-        border = readBoolean("Do you want a border?: ");
+    function start() {
+      txt1 = new Text("Pen", "15pt Times New Roman");
+      txt1.setPosition(10, 22);
+      txt1.setColor(Color.BLACK);
+      txt1.layer = 1000;
 
-        backGround();
-        makeFrame();
-        deviceController();
-        drawStructure();
+      txt2 = new Text("Highlighter", "15pt Times New Roman");
+      txt2.setPosition(10, 22);
+      txt2.setColor(Color.BLACK);
+      txt2.layer = 1000;
 
-        mouseDragMethod(ink);
-        textOnScreen1();
+      txt3 = new Text("Pencil", "15pt Times New Roman");
+      txt3.setPosition(10, 22);
+      txt3.setColor(Color.BLACK);
+      txt3.layer = 1000;
+
+      txt4 = new Text("Eraser", "15pt Times New Roman");
+      txt4.setPosition(10, 22);
+      txt4.setColor(Color.BLACK);
+      txt4.layer = 1000;
+
+      backGround();
+      drawStructure();
+      selectTool(1);
+
+      window.addEventListener("keydown", function(e) {
+        if (e.key === "1") selectTool(1);
+        if (e.key === "2") selectTool(2);
+        if (e.key === "3") selectTool(3);
+        if (e.key === "4") selectTool(4);
+      });
+
+      const canvas = document.querySelector("canvas");
+      canvas.addEventListener("touchmove", function(e) {
+        e.preventDefault();
+        if (!currentBrush) return;
+        const rect = canvas.getBoundingClientRect();
+        const touch = e.touches[0];
+        const fakeEvent = {
+          getX: function() { return touch.clientX - rect.left; },
+          getY: function() { return touch.clientY - rect.top; }
+        };
+        currentBrush(fakeEvent);
+      }, { passive: false });
     }
 
-    function makeFrame(){
-        if( border == true ){
-            for (var i=0;i<2; i++) {
-                let rect=new Rectangle(getWidth(),20);
-                rect.setColor("Brown");
-                rect.layer = 13;
-                add(rect);
-                rect.setPosition(0,0);
-                rect = new Rectangle(getWidth(),20);
-                rect.setPosition(0,460);
-                rect.setColor("Brown");
-                rect.layer = 13;
-                add(rect);  
-            }
-            for (var i=0;i<2;i++){
-                let rect=new Rectangle(20,getHeight());
-                rect.setPosition(0,0);
-                rect.setColor("Brown");
-                rect.layer = 13;
-                add(rect);  
-                rect=new Rectangle(20,getHeight());
-                rect.setPosition(380,0);
-                rect.setColor("Brown");
-                rect.layer = 13;
-                add(rect);  
-            }
+    function toggleBorder() {
+      borderOn = !borderOn;
+      if (borderOn) {
+        let top = new Rectangle(getWidth(), 20);
+        top.setPosition(0, 0);
+        top.setColor("Brown");
+        top.layer = 80;
+        add(top);
+
+        let bottom = new Rectangle(getWidth(), 20);
+        bottom.setPosition(0, 480);
+        bottom.setColor("Brown");
+        bottom.layer = 80;
+        add(bottom);
+
+        let left = new Rectangle(20, getHeight());
+        left.setPosition(0, 0);
+        left.setColor("Brown");
+        left.layer = 80;
+        add(left);
+
+        let right = new Rectangle(20, getHeight());
+        right.setPosition(380, 0);
+        right.setColor("Brown");
+        right.layer = 80;
+        add(right);
+
+        borderParts = [top, bottom, left, right];
+      } else {
+        for (let i = 0; i < borderParts.length; i++) {
+          remove(borderParts[i]);
         }
-    }  
-
-    function backGround(){
-        var rect = new Rectangle(900,900);
-        rect.setPosition(0,0);
-        rect.setColor(Color.WHITE);
-        rect.layer = 1;
-        add(rect);
+        borderParts = [];
+      }
     }
 
-    function deviceController(){
-        keyDownMethod(keyClicked);
-    }  
-
-    function keyClicked(e){
-        if( e.keyCode==Keyboard.digit(2)){
-            mouseDragMethod(high); 
-            textOnScreen2();
-        }   
-        if(e.keyCode==Keyboard.digit(3)){
-            mouseDragMethod(pencil); 
-            textOnScreen3();
-        }   
-        if(e.keyCode==Keyboard.digit(1)){
-            mouseDragMethod(ink);
-            textOnScreen1();
-        }
-        if(e.keyCode==Keyboard.digit(4)){
-            mouseDragMethod(eraser);
-            textOnScreen4();
-        }
-    }   
-
-    function high(e){
-        var rect = new Rectangle(20,20);
-        rect.setPosition(e.getX(),e.getY());
-        rect.setColor(Color.YELLOW);
-        rect.setOpacity(0.1);
-        add(rect);     
-    }                  
-
-    function ink(e){
-        var rect = new Rectangle(5,5);
-        rect.setPosition(e.getX(),e.getY());
-        rect.setColor(Color.BLACK);
-        rect.setOpacity(0.9);
-        add(rect);
+    function backGround() {
+      var rect = new Rectangle(900, 900);
+      rect.setPosition(0, 0);
+      rect.setColor(Color.WHITE);
+      rect.layer = 1;
+      add(rect);
     }
 
-    function pencil(e){
-        var rect = new Rectangle(3,3);
-        rect.setPosition(e.getX(), e.getY());
-        rect.setColor(Color.GRAY);
-        rect.setOpacity(0.9);
-        add(rect);
+    function selectTool(num) {
+      if (num === 1) { currentBrush = ink; mouseDragMethod(ink); textOnScreen1(); }
+      if (num === 2) { currentBrush = high; mouseDragMethod(high); textOnScreen2(); }
+      if (num === 3) { currentBrush = pencil; mouseDragMethod(pencil); textOnScreen3(); }
+      if (num === 4) { currentBrush = eraser; mouseDragMethod(eraser); textOnScreen4(); }
     }
 
-    function eraser(e){
-        var rect = new Rectangle(25,25);
-        rect.setAnchor({vertical: 0.5, horizontal: 0.5});
-        rect.setPosition(e.getX(), e.getY());
-        rect.setColor(Color.WHITE);
-        add(rect);
+    function high(e) {
+      var rect = new Rectangle(20, 20);
+      rect.setPosition(e.getX(), e.getY());
+      rect.setColor(Color.YELLOW);
+      rect.setOpacity(0.1);
+      rect.layer = 50;
+      add(rect);
     }
 
-    function inkStructure(){
-        var rect = new Rectangle(20,40);
-        rect.setPosition(10,450);
-        rect.setColor(Color.BLACK);
-        rect.layer = 15;
-        add(rect);
-        var rect = new Rectangle(13,13);
-        rect.setPosition(14,443);
-        rect.setRotation(45);
-        rect.setColor(Color.BLACK);
-        rect.layer = 15;
-        add(rect);
-        let line = new Line(11,451,29, 451);
-        line.setPosition(11,451);
-        line.setColor("gray");
-        line.setLineWidth(5);
-        line.layer = 100;
-        add(line);
+    function ink(e) {
+      var rect = new Rectangle(5, 5);
+      rect.setPosition(e.getX(), e.getY());
+      rect.setColor(Color.BLACK);
+      rect.setOpacity(0.9);
+      rect.layer = 50;
+      add(rect);
     }
 
-    function makePencil(){
-        var rect = new Rectangle(13,13);
-        rect.setPosition(111.6,442.8);
-        rect.setRotation(45);
-        rect.setColor("#F5CE98");
-        rect.layer = 100;
-        add(rect);
-        var rect = new Rectangle(5,5);
-        rect.setPosition(115.58,441.3);
-        rect.setRotation(45);
-        rect.setColor("#736868");
-        rect.layer = 100;
-        add(rect);
-        var rect = new Rectangle(8,8);
-        rect.setPosition(115,444.5);
-        rect.setColor("#F5CE98");
-        rect.layer = 100;
-        add(rect);
-        var rect = new Rectangle(7,100);
-        rect.setPosition(114,450);
-        rect.setColor("#FFAF1F");
-        rect.layer = 100;
-        add(rect);
-        var rect = new Rectangle(7,100);
-        rect.setPosition(109,450);
-        rect.setColor("#EBA13B");
-        rect.layer = 100;
-        add(rect);
-        var rect = new Rectangle(7,100);
-        rect.setPosition(121,450);
-        rect.setColor("#EBA13B");
-        rect.layer = 100;
-        add(rect);
+    function pencil(e) {
+      var rect = new Rectangle(3, 3);
+      rect.setPosition(e.getX(), e.getY());
+      rect.setColor(Color.GRAY);
+      rect.setOpacity(0.9);
+      rect.layer = 50;
+      add(rect);
     }
 
-    function makeEraser(){
-        var rect = new Rectangle(21,100);
-        rect.setPosition(150,440);
-        rect.setColor("#E3A3A3");
-        rect.layer = 100;
-        add(rect);
-        var rect = new Rectangle(21,100);
-        rect.setPosition(150,450);
-        rect.setColor("#E3A3A3");
-        rect.layer = 100;
-        add(rect);
+    function eraser(e) {
+      var rect = new Rectangle(25, 25);
+      rect.setAnchor({ vertical: 0.5, horizontal: 0.5 });
+      rect.setPosition(e.getX(), e.getY());
+      rect.setColor(Color.WHITE);
+      rect.layer = 50;
+      add(rect);
     }
 
-    function makeHighLighter(){
-        var rect = new Rectangle(20,100);
-        rect.setPosition(50,459);
-        rect.setColor(Color.GRAY);
-        rect.layer = 100;
-        add(rect);
-        var circle = new Circle(10);
-        circle.setPosition(59.9,458);
-        circle.setColor(Color.GRAY);
-        circle.layer = 100;
-        add(circle);
-        var rect = new Rectangle(10,10);
-        rect.setPosition(54.5,440);
-        rect.setColor(Color.YELLOW);
-        rect.layer = 100;
-        add(rect);
+    function inkStructure() {
+      var rect = new Rectangle(20, 40);
+      rect.setPosition(10, 450);
+      rect.setColor(Color.BLACK);
+      rect.layer = 90;
+      add(rect);
+      var tip = new Rectangle(13, 13);
+      tip.setPosition(14, 443);
+      tip.setRotation(45);
+      tip.setColor(Color.BLACK);
+      tip.layer = 90;
+      add(tip);
+      let line = new Line(11, 451, 29, 451);
+      line.setPosition(11, 451);
+      line.setColor("gray");
+      line.setLineWidth(5);
+      line.layer = 100;
+      add(line);
     }
 
-    function drawStructure(){
-        makeHighLighter();
-        makePencil();
-        makeEraser();
-        inkStructure();
+    function makePencil() {
+      var rect = new Rectangle(13, 13);
+      rect.setPosition(111.6, 442.8);
+      rect.setRotation(45);
+      rect.setColor("#F5CE98");
+      rect.layer = 100;
+      add(rect);
+      var lead = new Rectangle(5, 5);
+      lead.setPosition(115.58, 441.3);
+      lead.setRotation(45);
+      lead.setColor("#736868");
+      lead.layer = 100;
+      add(lead);
+      var neck = new Rectangle(8, 8);
+      neck.setPosition(115, 444.5);
+      neck.setColor("#F5CE98");
+      neck.layer = 100;
+      add(neck);
+      var b1 = new Rectangle(7, 100);
+      b1.setPosition(114, 450);
+      b1.setColor("#FFAF1F");
+      b1.layer = 100;
+      add(b1);
+      var b2 = new Rectangle(7, 100);
+      b2.setPosition(109, 450);
+      b2.setColor("#EBA13B");
+      b2.layer = 100;
+      add(b2);
+      var b3 = new Rectangle(7, 100);
+      b3.setPosition(121, 450);
+      b3.setColor("#EBA13B");
+      b3.layer = 100;
+      add(b3);
     }
 
-    function textOnScreen1(){
-        add(txt1);
-        remove(txt4);
-        remove(txt2);
-        remove(txt3);
+    function makeEraser() {
+      var rect = new Rectangle(21, 100);
+      rect.setPosition(150, 440);
+      rect.setColor("#E3A3A3");
+      rect.layer = 100;
+      add(rect);
+      var rect2 = new Rectangle(21, 100);
+      rect2.setPosition(150, 450);
+      rect2.setColor("#E3A3A3");
+      rect2.layer = 100;
+      add(rect2);
     }
 
-    function textOnScreen2(){
-        add(txt2);
-        remove(txt1);
-        remove(txt4);
-        remove(txt3);
+    function makeHighLighter() {
+      var rect = new Rectangle(20, 100);
+      rect.setPosition(50, 459);
+      rect.setColor(Color.GRAY);
+      rect.layer = 100;
+      add(rect);
+      var circle = new Circle(10);
+      circle.setPosition(59.9, 458);
+      circle.setColor(Color.GRAY);
+      circle.layer = 100;
+      add(circle);
+      var tip = new Rectangle(10, 10);
+      tip.setPosition(54.5, 440);
+      tip.setColor(Color.YELLOW);
+      tip.layer = 100;
+      add(tip);
     }
 
-    function textOnScreen3(){
-        add(txt3);
-        remove(txt1);
-        remove(txt2);
-        remove(txt4);
+    function drawStructure() {
+      makeHighLighter();
+      makePencil();
+      makeEraser();
+      inkStructure();
     }
 
-    function textOnScreen4(){
-        add(txt4);
-        remove(txt1);
-        remove(txt2);
-        remove(txt3);
-    }
+    function textOnScreen1() { add(txt1); remove(txt4); remove(txt2); remove(txt3); }
+    function textOnScreen2() { add(txt2); remove(txt1); remove(txt4); remove(txt3); }
+    function textOnScreen3() { add(txt3); remove(txt1); remove(txt2); remove(txt4); }
+    function textOnScreen4() { add(txt4); remove(txt1); remove(txt2); remove(txt3); }
   </script>
 
   <script>
-    var chs = document.createElement('script');
-    chs.src = 'https://cdn.' + 'c' + 'o' + 'd' + 'e' + 'h' + 's' + '.com/chs-js-lib/0.2.21/dist/chs.iife.js';
-    document.body.appendChild(chs);
-    chs.onload = function() {
-      if (typeof start === 'function') start();
+    var jq = document.createElement('script');
+    jq.src = 'https://ajax.' + 'g' + 'o' + 'o' + 'g' + 'l' + 'e' + 'a' + 'p' + 'i' + 's' + '.com/ajax/libs/jquery/2.1.4/jquery.min.js';
+    document.head.appendChild(jq);
+
+    jq.onload = function() {
+      var chs = document.createElement('script');
+      chs.src = 'https://static.' + 'c' + 'o' + 'd' + 'e' + 'h' + 's' + '.com/gulp/80550f5fc40a59be0d30f92697385c1d7532832d/chs-js-lib/chs.js';
+      document.head.appendChild(chs);
+      chs.onload = function() {
+        if (typeof start === 'function') start();
+      };
     };
   </script>
 </body>
