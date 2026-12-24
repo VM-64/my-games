@@ -1,24 +1,26 @@
 # play-js-games
 
-A collection of five browser-based mini-games and graphics tools developed in JavaScript.
+A collection of playable browser mini-games built with JavaScript.
 
-**Live Demo:** [https://vm-64.github.io/play-js-games/](https://github.io)
+**Play Online:** [https://github.io](https://github.io)
 
-## Projects
+## Games
 
-* **Free Draw** – An interactive drawing canvas featuring custom-rendered tools and opacity blending. Use keys `1`–`4` to switch between Pen, Highlighter, Pencil, and Eraser, and click and drag to draw.
-* **Cookie Clicker** – An incremental clicker game with real-time score tracking.
-* **Guess The Number** – A high-low number guessing game (1–100) utilizing browser prompts and console feedback.
-* **Coin Flip** – A probability-based guessing game with live streak tracking. Enter `-1` to exit.
-* **Guess The Password** – A riddle-based password challenge with dynamic hints.
+* **Free Draw** – A simple drawing canvas.
+* **Cookie Clicker** – A classic clicking game.
+* **Guess The Number** – A number guessing game.
+* **Coin Flip** – A heads-or-tails chance game.
+* **Guess The Password** – A password puzzle game.
 
-## Local Setup
+## Running Locally
 
-1. Clone or download the repository.
-2. Open `index.html` in a web browser to launch the main menu, or open any individual `.html` file directly.
+1. Download or clone this repository.
+2. Open `index.html` in any web browser to pick a game, or open any `.html` file directly.
 
-*(To run the standalone JavaScript in a CodeHS environment, copy the contents inside the `<script>` tags of any game file into a standard CodeHS JavaScript Graphics sandbox.)*
+## Credits & Disclaimer
 
-## Attribution & Disclaimer
+Game logic written by Vaibhav Madhurakavi, with AI used for debugging, improvements, and HTML/CSS setup. Some ideas were inspired by introductory coding exercises; this project is for personal portfolio use and is not affiliated with any educational platform.
 
-All core JavaScript game logic was independently coded by Vaibhav Madhurakavi, with AI utilized for debugging and HTML/CSS setup. Certain game mechanics were inspired by introductory CodeHS coursework; this repository is intended strictly for educational and portfolio purposes and is not affiliated with or endorsed by CodeHS.
+## License
+
+This project is licensed under the [MIT License](LICENSE).
