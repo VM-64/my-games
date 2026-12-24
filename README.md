@@ -1,7 +1,7 @@
 # my-games
 # JavaScript Mini-Games Collection
 
-A collection of 8 interactive browser games and graphics tools created, developed, and coded independently in JavaScript by **Vaibhav Madhurakavi**.
+A collection of 5 interactive browser games and graphics tools created, developed, and coded independently in JavaScript by **Vaibhav Madhurakavi**.
 
 🌐 **Playable Website:** Coming soon!
 
@@ -20,10 +20,6 @@ An interactive digital drawing app with custom-drawn tools, opacity blending, an
 An interactive clicker game with real-time score tracking.
 * **How to run & play:** Click anywhere on the canvas to earn clicks and watch your score counter climb.
 
-### 3. Cover Up The Canvas
-A generative art canvas where every click spawns colorful shapes.
-* **How to run & play:** Click repeatedly anywhere on the canvas to place randomly colored rectangles until the screen is covered.
-
 ### 4. Guess The Number
 A classic high-low number guessing game.
 * **How to run & play:** Enter a whole number between **1** and **100** into the pop-up prompt. Read the console hints (*"too high"* or *"too low"*) until you guess the secret number.
@@ -38,14 +34,6 @@ A probability guessing game with a live win-streak tracker.
 ### 6. Guess The Password
 A riddle-style password guessing challenge.
 * **How to run & play:** Read the pop-up prompt carefully and type the exact secret password to win (pay close attention to the hint if you get it wrong).
-
-### 7. Robotic Mood Tester
-A randomized color mood generator.
-* **How to run & play:** Load the page to generate a random mood square, then check the console key below the canvas to see what emotion the robot is feeling.
-
-### 8. How Long Will This Game Run?
-A rapid dice-rolling simulation.
-* **How to run & play:** Open the game and watch the console automatically roll a 6-sided die and print the results.
 
 ---
 
