@@ -158,9 +158,13 @@
         .feedback-btn:hover {
             background-color: #e5e7eb;
         }
-        .code-link {
-            display: inline-block;
+        .links-row {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
             margin-top: 16px;
+        }
+        .code-link {
             color: #2563eb;
             font-weight: bold;
             font-size: 14px;
@@ -220,7 +224,10 @@
             <a class="feedback-btn" id="bugLink" href="#" target="_blank">🐞 Report a Problem</a>
         </div>
 
-        <a class="code-link" id="repoLink" href="#" target="_blank">View Source Code on GitHub</a>
+        <div class="links-row">
+            <a class="code-link" id="repoLink" href="#" target="_blank">View Source Code</a>
+            <a class="code-link" id="profileTopLink" href="#" target="_blank">View My Profile</a>
+        </div>
 
         <footer>
             <strong>Website and mobile app coming soon!</strong><br>
@@ -230,13 +237,11 @@
     </div>
 
     <script>
-        var user = "vm-64";
-        var repo = "play-js-games";
-        var slash = String.fromCharCode(47);
-        var ghBase = "https:" + slash + slash + "github.com" + slash + user;
-        var repoUrl = ghBase + slash + repo;
+        var host = ["https:", "", "github.com", "vm-64"].join("/");
+        var repoUrl = host + "/play-js-games";
 
-        document.getElementById("profileLink").href = ghBase;
+        document.getElementById("profileTopLink").href = host;
+        document.getElementById("profileLink").href = host;
         document.getElementById("repoLink").href = repoUrl;
         document.getElementById("reqLink").href = repoUrl + "/issues/new?title=Game+Request%3A+";
         document.getElementById("bugLink").href = repoUrl + "/issues/new?title=Bug+Report%3A+";
@@ -254,10 +259,9 @@
         }
 
         function shareSite() {
-            var siteUrl = "https:" + slash + slash + user + ".github.io" + slash + repo + slash;
             var btn = document.getElementById("shareBtn");
             if (navigator.clipboard) {
-                navigator.clipboard.writeText(siteUrl);
+                navigator.clipboard.writeText(window.location.href);
             }
             btn.textContent = "✅ Link Copied!";
             setTimeout(function() {
