@@ -2,7 +2,7 @@
 
 A collection of five browser-based mini-games and graphics tools developed in JavaScript.
 
-**Live Demo:** [vm-64.github.io/my-games](https://github.io)
+**Live Demo:** [https://vm-64.github.io/play-js-games/](https://github.io)
 
 ## Projects
 
@@ -21,4 +21,4 @@ A collection of five browser-based mini-games and graphics tools developed in Ja
 
 ## Attribution & Disclaimer
 
-All core JavaScript game logic was independently coded by Vaibhav Madhurakavi, with AI utilized for debugging and HTML/CSS wrapper setup. Certain game mechanics were inspired by introductory CodeHS coursework; this repository is intended strictly for educational and portfolio purposes and is not affiliated with or endorsed by CodeHS.
+All core JavaScript game logic was independently coded by Vaibhav Madhurakavi, with AI utilized for debugging and HTML/CSS setup. Certain game mechanics were inspired by introductory CodeHS coursework; this repository is intended strictly for educational and portfolio purposes and is not affiliated with or endorsed by CodeHS.
