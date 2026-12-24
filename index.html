@@ -6,70 +6,175 @@
     <title>Play JS Games</title>
     <style>
         * {
+            box-sizing: border-box;
             touch-action: manipulation;
         }
         body {
             font-family: Arial, sans-serif;
-            background-color: #f4f4f9;
             margin: 0;
-            padding: 40px 20px;
+            padding: 36px 16px;
+            min-height: 100vh;
             display: flex;
-            flex-direction: column;
+            justify-content: center;
             align-items: center;
             text-align: center;
+            background: linear-gradient(-45deg, #1e3a8a, #3b82f6, #0d9488, #4f46e5);
+            background-size: 400% 400%;
+            animation: gradientBG 12s ease infinite;
+            overflow-x: hidden;
         }
-        .container {
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .floating-icons {
+            position: fixed;
+            top: 0;
+            left: 0;
             width: 100%;
-            max-width: 420px;
-            background: white;
-            padding: 30px 24px;
-            border-radius: 12px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .floating-icons span {
+            position: absolute;
+            font-size: 32px;
+            opacity: 0.22;
+            animation: floatUp 10s linear infinite;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(105vh) rotate(0deg); }
+            100% { transform: translateY(-15vh) rotate(360deg); }
+        }
+        .card {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 410px;
+            background: rgba(255, 255, 255, 0.96);
+            padding: 28px 22px;
+            border-radius: 16px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
         }
         h1 {
-            margin: 0 0 8px 0;
-            color: #1e293b;
+            margin: 0 0 6px 0;
+            color: #111827;
+            font-size: 28px;
         }
         p {
-            margin: 0 0 24px 0;
-            color: #64748b;
+            margin: 0 0 20px 0;
+            color: #4b5563;
             font-size: 15px;
         }
-        .game-list {
+        .menu {
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: 11px;
         }
-        .game-btn {
+        .btn {
             display: block;
             padding: 14px;
             background-color: #2563eb;
-            color: white;
+            color: #ffffff;
             text-decoration: none;
-            font-size: 17px;
+            font-size: 16px;
             font-weight: bold;
-            border-radius: 8px;
+            border-radius: 10px;
+            transition: transform 0.15s ease, background-color 0.15s ease;
         }
-        .game-btn:hover {
+        .btn:hover {
             background-color: #1d4ed8;
+            transform: translateY(-2px);
         }
-        .repo-link {
-            display: inline-block;
-            margin-top: 20px;
-            color: #2563eb;
+        .btn:active {
+            transform: scale(0.98);
+        }
+        .star-btn {
+            background: linear-gradient(90deg, #d97706, #f59e0b);
+            box-shadow: 0 4px 10px rgba(217, 119, 6, 0.3);
+        }
+        .star-btn:hover {
+            background: linear-gradient(90deg, #b45309, #d97706);
+        }
+        .coming-soon {
+            display: block;
+            padding: 14px;
+            background-color: #e5e7eb;
+            color: #6b7280;
+            font-size: 15px;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: default;
+        }
+        .action-row {
+            display: flex;
+            gap: 10px;
+            margin-top: 12px;
+        }
+        .random-btn, .share-btn {
+            flex: 1;
+            padding: 12px 8px;
+            color: white;
+            border: none;
+            border-radius: 10px;
             font-size: 14px;
             font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.15s ease, background-color 0.15s ease;
+        }
+        .random-btn {
+            background-color: #10b981;
+        }
+        .random-btn:hover {
+            background-color: #059669;
+            transform: translateY(-2px);
+        }
+        .share-btn {
+            background-color: #6366f1;
+        }
+        .share-btn:hover {
+            background-color: #4f46e5;
+            transform: translateY(-2px);
+        }
+        .feedback-row {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .feedback-btn {
+            flex: 1;
+            padding: 10px 8px;
+            background-color: #f3f4f6;
+            color: #374151;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: background-color 0.15s ease;
+        }
+        .feedback-btn:hover {
+            background-color: #e5e7eb;
+        }
+        .code-link {
+            display: inline-block;
+            margin-top: 16px;
+            color: #2563eb;
+            font-weight: bold;
+            font-size: 14px;
             text-decoration: none;
         }
-        .repo-link:hover {
+        .code-link:hover {
             text-decoration: underline;
         }
         footer {
-            margin-top: 20px;
-            padding-top: 16px;
-            border-top: 1px solid #e2e8f0;
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px solid #e5e7eb;
             font-size: 12px;
-            color: #64748b;
+            color: #6b7280;
             line-height: 1.5;
         }
         footer a {
@@ -83,26 +188,80 @@
 </head>
 <body>
 
-    <div class="container">
-        <h1>Play JS Games</h1>
-        <p>Choose a game below to play in your browser:</p>
+    <div class="floating-icons">
+        <span style="left: 10%; animation-delay: 0s;">🍪</span>
+        <span style="left: 28%; animation-delay: 3s;">🎨</span>
+        <span style="left: 50%; animation-delay: 1.5s;">🔢</span>
+        <span style="left: 72%; animation-delay: 4.5s;">🪙</span>
+        <span style="left: 88%; animation-delay: 2s;">🔐</span>
+    </div>
 
-        <div class="game-list">
-            <a class="game-btn" href="guess-number.html">Guess The Number</a>
-            <a class="game-btn" href="coin-flip.html">Coin Flip Game</a>
-            <a class="game-btn" href="guess-password.html">Guess The Password</a>
-            <a class="game-btn" href="cookie-clicker.html">Cookie Clicker</a>
-            <a class="game-btn" href="free-draw.html">Free Draw</a>
+    <div class="card">
+        <h1>🕹️ Play JS Games</h1>
+        <p>Pick a mini-game below to play right in your browser:</p>
+
+        <div class="menu">
+            <a class="btn star-btn" href="cookie-clicker.html">★ Cookie Clicker</a>
+            <a class="btn star-btn" href="free-draw.html">★ Free Draw</a>
+            <a class="btn" href="guess-number.html">Guess The Number</a>
+            <a class="btn" href="coin-flip.html">Coin Flip Game</a>
+            <a class="btn" href="guess-password.html">Guess The Password</a>
+            <div class="coming-soon">Coming Soon</div>
+            <div class="coming-soon">Coming Soon</div>
         </div>
 
-        <a class="repo-link" href="https://github.com" target="_blank">View Source Code on GitHub</a>
+        <div class="action-row">
+            <button class="random-btn" onclick="playRandom()">🎲 Random Game</button>
+            <button class="share-btn" id="shareBtn" onclick="shareSite()">🔗 Share Site</button>
+        </div>
+
+        <div class="feedback-row">
+            <a class="feedback-btn" id="reqLink" href="#" target="_blank">💡 Request a Game</a>
+            <a class="feedback-btn" id="bugLink" href="#" target="_blank">🐞 Report a Problem</a>
+        </div>
+
+        <a class="code-link" id="repoLink" href="#" target="_blank">View Source Code on GitHub</a>
 
         <footer>
-            <strong>A full website and mobile app are coming soon!</strong><br>
-            Follow me for more fun activities on <a href="https://github.com" target="_blank">GitHub (@vm-64)</a>.<br><br>
-            Game logic written by Vaibhav Madhurakavi, with AI used for debugging, improvements, and HTML/CSS setup. Inspired by introductory coding exercises; for personal portfolio use and not affiliated with CodeHS.
+            <strong>Website and mobile app coming soon!</strong><br>
+            Follow <a id="profileLink" href="#" target="_blank">@vm-64 on GitHub</a> for more projects.<br><br>
+            Created by Vaibhav Madhurakavi, with AI help for debugging and page setup. Not affiliated with CodeHS.
         </footer>
     </div>
+
+    <script>
+        var user = "vm-64";
+        var repo = "play-js-games";
+        var ghBase = "https://github.com" + user;
+        var repoUrl = ghBase + "/" + repo;
+
+        document.getElementById("profileLink").href = ghBase;
+        document.getElementById("repoLink").href = repoUrl;
+        document.getElementById("reqLink").href = repoUrl + "/issues/new?title=Game+Request%3A+";
+        document.getElementById("bugLink").href = repoUrl + "/issues/new?title=Bug+Report%3A+";
+
+        function playRandom() {
+            var games = [
+                "cookie-clicker.html",
+                "free-draw.html",
+                "guess-number.html",
+                "coin-flip.html",
+                "guess-password.html"
+            ];
+            var pick = Math.floor(Math.random() * games.length);
+            window.location.href = games[pick];
+        }
+
+        function shareSite() {
+            var siteUrl = "https://" + user + ".github.io/" + repo + "/";
+            navigator.clipboard.writeText(siteUrl);
+            var btn = document.getElementById("shareBtn");
+            btn.textContent = "✅ Link Copied!";
+            setTimeout(function() {
+                btn.textContent = "🔗 Share Site";
+            }, 2000);
+        }
+    </script>
 
 </body>
 </html>
