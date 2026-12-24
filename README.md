@@ -1,28 +1,28 @@
 # play-js-games
 
-A collection of playable browser mini-games built with JavaScript.
+Browser mini-games built with JavaScript.
 
-**Play Online:** [https://github.io](https://github.io)
+**Play Here:** [https://vm-64.github.io/play-js-games/](https://vm-64.github.io/play-js-games/)
 
-## Games
+## Included Games
 
-* **Free Draw** – A simple drawing canvas.
-* **Cookie Clicker** – A classic clicking game.
-* **Guess The Number** – A number guessing game.
-* **Coin Flip** – A heads-or-tails chance game.
-* **Guess The Password** – A password puzzle game.
+* **Free Draw** – Simple sketching board.
+* **Cookie Clicker** – Classic clicking game.
+* **Guess The Number** – Number guessing challenge.
+* **Coin Flip** – Heads-or-tails chance game.
+* **Guess The Password** – Password puzzle game.
 
-## Running Locally
+## Run on Your Computer
 
-1. Download or clone this repository.
-2. Open `index.html` in any web browser to pick a game, or open any `.html` file directly.
+1. Download this repository.
+2. Open `index.html` in any web browser.
 
-## Credits & Disclaimer
+## Credits
 
-Game logic written by Vaibhav Madhurakavi, with AI used for debugging, improvements, and HTML/CSS setup. Some ideas were inspired by introductory coding exercises; this project is for personal portfolio use and is not affiliated with any educational platform.
+Built by Vaibhav Madhurakavi, with AI help for debugging and layout setup. For personal portfolio use only; not affiliated with CodeHS.
 
-Follow me for more projects on [GitHub (@vm-64)](https://github.com) — a full website and mobile app are coming soon!
+Follow [@vm-64 on GitHub](https://github.com) for future updates.
 
 ## License
 
-This project is licensed under the [MIT License](LICENSE).
+Licensed under the [MIT License](LICENSE).
