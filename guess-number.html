@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Guess The Number</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f4f4f4;
+        }
+        canvas {
+            border: 2px solid #333;
+            background-color: white;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="game" width="400" height="400"></canvas>
+
+    <script>
+        var canvas = document.getElementById("game");
+        var ctx = canvas.getContext("2d");
+        var shapes = new Array();
+
+        var Color = {
+            WHITE: "white", BLACK: "black", RED: "red", BLUE: "blue",
+            GREEN: "green", GRAY: "gray", YELLOW: "yellow", BROWN: "brown"
+        };
+
+        var Keyboard = {
+            BACKSPACE: 8,
+            ENTER: 13,
+            digit: function(n) { return 48 + n; }
+        };
+
+        var Randomizer = {
+            nextInt: function(min, max) {
+                return Math.floor(Math.random() * (max - min + 1)) + min;
+            }
+        };
+
+        function getWidth() { return canvas.width; }
+        function getHeight() { return canvas.height; }
+
+        function Rectangle(w, h) {
+            this.x = 0; this.y = 0; this.w = w; this.h = h; this.color = "black";
+            this.setPosition = function(x, y) { this.x = x; this.y = y; render(); };
+            this.setColor = function(c) { this.color = c; render(); };
+            this.draw = function() {
+                ctx.fillStyle = this.color;
+                ctx.fillRect(this.x, this.y, this.w, this.h);
+            };
+        }
+
+        function Text(text, font) {
+            this.x = 0; this.y = 0; this.text = text; this.font = font; this.color = "black";
+            this.setPosition = function(x, y) { this.x = x; this.y = y; render(); };
+            this.setColor = function(c) { this.color = c; render(); };
+            this.setText = function(t) { this.text = t; render(); };
+            this.getText = function() { return this.text; };
+            this.getWidth = function() {
+                ctx.font = this.font;
+                return ctx.measureText(this.text).width;
+            };
+            this.draw = function() {
+                ctx.fillStyle = this.color;
+                ctx.font = this.font;
+                ctx.fillText(this.text, this.x, this.y);
+            };
+        }
+
+        function add(shape) {
+            shapes.push(shape);
+            render();
+        }
+
+        function render() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (var i = 0; i < shapes.length; i++) {
+                shapes.at(i).draw();
+            }
+        }
+
+        function mouseClickMethod(fn) {
+            canvas.addEventListener("click", function(e) {
+                var rect = canvas.getBoundingClientRect();
+                fn({
+                    getX: function() { return e.clientX - rect.left; },
+                    getY: function() { return e.clientY - rect.top; }
+                });
+            });
+        }
+
+        function keyDownMethod(fn) {
+            window.addEventListener("keydown", function(e) { fn(e); });
+        }
+
+        var secretNum;
+        var tries = 0;
+        var best = 0;
+        var gameOver = false;
+
+        var scoreText;
+        var message;
+        var typed;
+
+        function start() {
+            var title = new Text("Guess The Number (1 - 100)", "16pt Arial");
+            title.setPosition(65, 42);
+            add(title);
+
+            scoreText = new Text("Tries: 0   Best: 0", "12pt Arial");
+            scoreText.setPosition(125, 74);
+            add(scoreText);
+
+            var box = new Rectangle(340, 115);
+            box.setPosition(30, 95);
+            box.setColor(Color.GRAY);
+            add(box);
+
+            message = new Text("Type a whole number 1 - 100", "15pt Arial");
+            message.setPosition(55, 160);
+            message.setColor(Color.WHITE);
+            add(message);
+
+            var inputBox = new Rectangle(220, 45);
+            inputBox.setPosition(30, 232);
+            inputBox.setColor(Color.GRAY);
+            add(inputBox);
+
+            typed = new Text("Use your keyboard to type here", "11pt Arial");
+            typed.setPosition(36, 260);
+            typed.setColor(Color.WHITE);
+            add(typed);
+
+            var guessButton = new Rectangle(110, 45);
+            guessButton.setPosition(260, 232);
+            guessButton.setColor(Color.BLUE);
+            add(guessButton);
+
+            var guessWord = new Text("Guess", "14pt Arial");
+            guessWord.setPosition(285, 262);
+            guessWord.setColor(Color.WHITE);
+            add(guessWord);
+
+            var endButton = new Rectangle(165, 45);
+            endButton.setPosition(30, 298);
+            endButton.setColor(Color.RED);
+            add(endButton);
+
+            var endWord = new Text("End Game", "13pt Arial");
+            endWord.setPosition(70, 326);
+            endWord.setColor(Color.WHITE);
+            add(endWord);
+
+            var playButton = new Rectangle(165, 45);
+            playButton.setPosition(205, 298);
+            playButton.setColor(Color.GREEN);
+            add(playButton);
+
+            var playWord = new Text("Play", "13pt Arial");
+            playWord.setPosition(270, 326);
+            playWord.setColor(Color.WHITE);
+            add(playWord);
+
+            secretNum = Randomizer.nextInt(1, 100);
+            mouseClickMethod(clickStuff);
+            keyDownMethod(typeStuff);
+        }
+
+        function typeStuff(e) {
+            if (gameOver == false) {
+                var text = typed.getText();
+
+                if (text == "Use your keyboard to type here") {
+                    text = "";
+                }
+
+                if (e.keyCode == Keyboard.BACKSPACE) {
+                    typed.setText("Use your keyboard to type here");
+                }
+
+                for (var i = 0; i <= 9; i++) {
+                    if (e.keyCode == Keyboard.digit(i)) {
+                        typed.setText(text + i);
+                    }
+                }
+            }
+        }
+
+        function clickStuff(e) {
+            var x = e.getX();
+            var y = e.getY();
+
+            if (x >= 205 && x <= 370 && y >= 298 && y <= 343) {
+                secretNum = Randomizer.nextInt(1, 100);
+                tries = 0;
+                gameOver = false;
+                typed.setText("Use your keyboard to type here");
+                message.setText("Type a whole number 1 - 100");
+                scoreText.setText("Tries: 0   Best: " + best);
+            }
+
+            if (gameOver == false) {
+                if (x >= 30 && x <= 195 && y >= 298 && y <= 343) {
+                    gameOver = true;
+                    message.setText("Game Over!");
+                }
+
+                if (x >= 260 && x <= 370 && y >= 232 && y <= 277) {
+                    checkGuess();
+                }
+            }
+        }
+
+        function checkGuess() {
+            var text = typed.getText();
+            typed.setText("Use your keyboard to type here");
+
+            if (text == "Use your keyboard to type here") {
+                message.setText("Enter a whole number!");
+            }
+
+            if (text != "Use your keyboard to type here") {
+                var guess = Number(text);
+
+                if (guess < 1 || guess > 100) {
+                    message.setText("Must be 1 to 100!");
+                }
+
+                if (guess >= 1 && guess <= 100) {
+                    tries++;
+
+                    if (guess > secretNum) {
+                        message.setText(guess + " is too high!");
+                    }
+
+                    if (guess < secretNum) {
+                        message.setText(guess + " is too low!");
+                    }
+
+                    if (guess == secretNum) {
+                        gameOver = true;
+                        message.setText("Right! Got it in " + tries + "!");
+
+                        if (best == 0 || tries < best) {
+                            best = tries;
+                        }
+                    }
+
+                    scoreText.setText("Tries: " + tries + "   Best: " + best);
+                }
+            }
+        }
+
+        start();
+    </script>
+</body>
+</html>
