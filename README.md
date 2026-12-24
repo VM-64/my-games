@@ -1,49 +1,24 @@
 # my-games
-# JavaScript Mini-Games Collection
 
-A collection of 5 interactive browser games and graphics tools created, developed, and coded independently in JavaScript by **Vaibhav Madhurakavi**.
+A collection of five browser-based mini-games and graphics tools developed in JavaScript.
 
-🌐 **Playable Website:** Coming soon!
+**Live Demo:** [vm-64.github.io/my-games](https://github.io)
 
----
+## Projects
 
-## Featured Projects & How to Play
+* **Free Draw** – An interactive drawing canvas featuring custom-rendered tools and opacity blending. Use keys `1`–`4` to switch between Pen, Highlighter, Pencil, and Eraser, and click and drag to draw.
+* **Cookie Clicker** – An incremental clicker game with real-time score tracking.
+* **Guess The Number** – A high-low number guessing game (1–100) utilizing browser prompts and console feedback.
+* **Coin Flip** – A probability-based guessing game with live streak tracking. Enter `-1` to exit.
+* **Guess The Password** – A riddle-based password challenge with dynamic hints.
 
-### 1. Free Draw *(Featured)*
-An interactive digital drawing app with custom-drawn tools, opacity blending, and keyboard controls.
-* **How to run & play:** 
-  1. When the pop-up asks *"Do you want a border?"*, type `true` or `false` (or click OK/Cancel).
-  2. Press number keys **`1`**, **`2`**, **`3`**, or **`4`** on your keyboard to switch tools (**`1`** = Pen, **`2`** = Highlighter, **`3`** = Pencil, **`4`** = Eraser).
-  3. Click and drag your mouse across the white canvas to draw.
+## Local Setup
 
-### 2. Cookie Clicker *(Featured)*
-An interactive clicker game with real-time score tracking.
-* **How to run & play:** Click anywhere on the canvas to earn clicks and watch your score counter climb.
+1. Clone or download the repository.
+2. Open `index.html` in a web browser to launch the main menu, or open any individual `.html` file directly.
 
-### 4. Guess The Number
-A classic high-low number guessing game.
-* **How to run & play:** Enter a whole number between **1** and **100** into the pop-up prompt. Read the console hints (*"too high"* or *"too low"*) until you guess the secret number.
+*(To run the standalone JavaScript in a CodeHS environment, copy the contents inside the `<script>` tags of any game file into a standard CodeHS JavaScript Graphics sandbox.)*
 
-### 5. Coin Flip Game
-A probability guessing game with a live win-streak tracker.
-* **How to run & play:** 
-  1. Type `Heads` or `Tails` in the first prompt.
-  2. Check the console output to see what the coin landed on, then answer `true` or `false` to *"Did you get it right?"* to build your streak.
-  3. Type `-1` to end the game.
+## Attribution & Disclaimer
 
-### 6. Guess The Password
-A riddle-style password guessing challenge.
-* **How to run & play:** Read the pop-up prompt carefully and type the exact secret password to win (pay close attention to the hint if you get it wrong).
-
----
-
-## Running Locally or on GitHub Pages
-* **Online:** Enable **Settings > Pages > Branch: `main`** in this repository to play directly in any web browser via `index.html`.
-* **In CodeHS:** Copy the JavaScript inside the `<script>` tags of any `.html` file and paste it into a standard CodeHS JavaScript Graphics sandbox.
-
----
-
-## About & Attribution
-While the underlying JavaScript source code is my own independent work, certain gameplay concepts and mechanics (such as the number-guessing game) were inspired by educational assignments from the CodeHS curriculum. The HTML/CSS wrappers used to run these JavaScript files in a standalone browser were structured with AI assistance for GitHub Pages deployment.
-
-This repository and its contents are intended solely for personal, portfolio, and educational demonstrations. They are not affiliated with, endorsed by, or officially connected to CodeHS. All trademarks and copyrights belonging to CodeHS remain the property of their respective owners.
+All core JavaScript game logic was independently coded by Vaibhav Madhurakavi, with AI utilized for debugging and HTML/CSS wrapper setup. Certain game mechanics were inspired by introductory CodeHS coursework; this repository is intended strictly for educational and portfolio purposes and is not affiliated with or endorsed by CodeHS.
