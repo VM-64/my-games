@@ -232,8 +232,9 @@
     <script>
         var user = "vm-64";
         var repo = "play-js-games";
-        var ghBase = "https://github.com" + user;
-        var repoUrl = ghBase + "/" + repo;
+        var slash = String.fromCharCode(47);
+        var ghBase = "https:" + slash + slash + "github.com" + slash + user;
+        var repoUrl = ghBase + slash + repo;
 
         document.getElementById("profileLink").href = ghBase;
         document.getElementById("repoLink").href = repoUrl;
@@ -253,9 +254,11 @@
         }
 
         function shareSite() {
-            var siteUrl = "https://" + user + ".github.io/" + repo + "/";
-            navigator.clipboard.writeText(siteUrl);
+            var siteUrl = "https:" + slash + slash + user + ".github.io" + slash + repo + slash;
             var btn = document.getElementById("shareBtn");
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(siteUrl);
+            }
             btn.textContent = "✅ Link Copied!";
             setTimeout(function() {
                 btn.textContent = "🔗 Share Site";
@@ -265,3 +268,4 @@
 
 </body>
 </html>
+
