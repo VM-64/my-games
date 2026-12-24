@@ -1,4 +1,4 @@
-# my-games
+# play-js-games
 
 A collection of five browser-based mini-games and graphics tools developed in JavaScript.
 
