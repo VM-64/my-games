@@ -17,18 +17,18 @@
     :root {
       --accent: #3b82f6;
       --accent-glow: rgba(59, 130, 246, 0.45);
-      --card-bg: rgba(15, 23, 42, 0.88);
-      --surface: rgba(30, 41, 59, 0.85);
-      --surface-2: rgba(51, 65, 85, 0.65);
+      --card-bg: rgba(15, 23, 42, 0.9);
+      --surface: rgba(30, 41, 59, 0.88);
+      --surface-2: rgba(51, 65, 85, 0.7);
       --text: #f8fafc;
       --muted: #94a3b8;
-      --border: rgba(148, 163, 184, 0.2);
+      --border: rgba(148, 163, 184, 0.22);
       --ring-color: #3b82f6;
       --bg-grad: linear-gradient(-45deg, #0f172a, #1e3a8a, #0f766e, #312e81);
       --radius: 14px;
     }
     body.light-cards {
-      --card-bg: rgba(255, 255, 255, 0.95);
+      --card-bg: rgba(255, 255, 255, 0.96);
       --surface: rgba(241, 245, 249, 0.96);
       --surface-2: rgba(226, 232, 240, 0.92);
       --text: #0f172a;
@@ -46,6 +46,12 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
       color: var(--text);
     }
+    html.page-scroll-locked, body.page-scroll-locked {
+      overflow: hidden !important;
+      touch-action: none !important;
+      overscroll-behavior: none !important;
+      height: 100% !important;
+    }
     body {
       background: var(--bg-grad);
       background-size: 350% 350%;
@@ -61,12 +67,8 @@
       display: none !important;
     }
     @media (prefers-reduced-motion: reduce) {
-      body {
-        animation: none !important;
-      }
-      .bg-particles {
-        display: none !important;
-      }
+      body { animation: none !important; }
+      .bg-particles { display: none !important; }
     }
     body.playing-mode {
       background: #090d14 !important;
@@ -115,7 +117,7 @@
       flex-wrap: wrap;
       gap: 10px;
       padding: 9px 16px;
-      background: rgba(9, 13, 22, 0.9);
+      background: rgba(9, 13, 22, 0.92);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid rgba(255, 255, 255, 0.1);
       color: #f8fafc;
@@ -125,6 +127,7 @@
       align-items: center;
       gap: 12px;
       flex-wrap: wrap;
+      position: relative;
     }
     .brand {
       display: flex;
@@ -139,19 +142,50 @@
       font-size: 22px;
       line-height: 1;
     }
+    .search-wrap {
+      position: relative;
+    }
     .nav-search {
       background: rgba(30, 41, 59, 0.92);
       color: #f8fafc;
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 999px;
       padding: 6px 14px;
       font-size: 13px;
-      width: 210px;
+      width: 225px;
       outline: none;
     }
     .nav-search:focus {
       border-color: var(--accent);
       box-shadow: 0 0 0 2px var(--accent-glow);
+    }
+    .search-dropdown {
+      position: absolute;
+      top: 38px;
+      left: 0;
+      width: 310px;
+      max-height: 320px;
+      overflow-y: auto;
+      background: #0f172a;
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      padding: 6px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.6);
+      z-index: 80;
+    }
+    .search-hit {
+      padding: 8px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 12.5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      color: #f8fafc;
+    }
+    .search-hit:hover {
+      background: rgba(59, 130, 246, 0.22);
     }
     .profile-pill {
       display: flex;
@@ -190,7 +224,7 @@
     .prof-top {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       font-size: 12.5px;
       font-weight: 800;
     }
@@ -257,7 +291,7 @@
     .wrap {
       position: relative;
       z-index: 1;
-      max-width: 1040px;
+      max-width: 1120px;
       margin: 0 auto;
       padding: 16px;
     }
@@ -269,6 +303,40 @@
       gap: 7px;
       flex-wrap: wrap;
       align-items: center;
+    }
+    .home-layout {
+      display: grid;
+      grid-template-columns: 1fr 220px;
+      gap: 14px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .home-layout {
+        grid-template-columns: 1fr;
+      }
+      .nav-search {
+        width: 100%;
+      }
+    }
+    .backpack-card {
+      background: var(--card-bg);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.15s;
+      backdrop-filter: blur(10px);
+    }
+    .backpack-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+    .explorer-svg {
+      width: 78px;
+      height: 78px;
+      margin: 0 auto 8px;
+      display: block;
     }
     .banner {
       border-radius: 12px;
@@ -294,14 +362,24 @@
       color: #fff;
     }
     .banner.school {
-      background: rgba(15, 23, 42, 0.75);
+      background: rgba(15, 23, 42, 0.78);
       color: #cbd5e1;
       font-size: 11.5px;
       padding: 6px 12px;
     }
-    .banner.lock {
-      background: rgba(185, 28, 28, 0.94);
-      color: #fff;
+    .study-lock-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(9, 13, 22, 0.97);
+      backdrop-filter: blur(14px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      color: #f8fafc;
     }
     .panel {
       background: var(--card-bg);
@@ -313,16 +391,13 @@
     }
     .console-strip {
       display: grid;
-      grid-template-columns: 1.4fr 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 14px;
+      grid-template-columns: 1.3fr 1fr 1fr;
+      gap: 11px;
+      margin-bottom: 13px;
     }
-    @media (max-width: 820px) {
+    @media (max-width: 780px) {
       .console-strip {
         grid-template-columns: 1fr;
-      }
-      .nav-search {
-        width: 100%;
       }
     }
     .strip-card {
@@ -394,7 +469,7 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 13px;
     }
     .tabs {
       display: flex;
@@ -431,14 +506,14 @@
     }
     .game-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-      gap: 13px;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
     }
     .game-card {
       background: var(--card-bg);
       border: 2px solid var(--border);
       border-radius: var(--radius);
-      padding: 15px;
+      padding: 14px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -461,7 +536,7 @@
       gap: 8px;
     }
     .card-icon {
-      font-size: 34px;
+      font-size: 32px;
       line-height: 1;
     }
     .badge {
@@ -482,13 +557,14 @@
       border: 1px solid rgba(245, 158, 11, 0.4);
     }
     .card-title {
-      font-size: 16.5px;
+      font-size: 16px;
       font-weight: 800;
       margin: 2px 0;
     }
     .card-sub {
       font-size: 12px;
       color: var(--muted);
+      line-height: 1.4;
     }
     .card-actions {
       display: flex;
@@ -503,7 +579,7 @@
       border-radius: 8px;
       padding: 7px 9px;
       cursor: pointer;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
     }
     .icon-only.fav-on {
@@ -562,35 +638,42 @@
       align-items: center;
       justify-content: center;
       background: transparent;
-      padding: 4px 0;
+      padding: 6px 0;
       position: relative;
     }
-    .canvas-frame {
-      position: relative;
+    .console-housing {
+      background: linear-gradient(165deg, #1e293b, #0f172a);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 20px;
+      padding: 12px;
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.1);
       display: inline-flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: center;
+      gap: 8px;
+      max-width: 100%;
+    }
+    .console-housing.bezel-glow {
+      border-color: var(--accent);
+      box-shadow: 0 0 32px var(--accent-glow), 0 20px 50px rgba(0, 0, 0, 0.7);
+    }
+    .console-housing.bezel-none {
+      background: transparent;
+      border: none;
+      padding: 0;
+      box-shadow: none;
+    }
+    .canvas-inner {
+      position: relative;
       border-radius: 12px;
       overflow: hidden;
-      background: #000;
-      transition: box-shadow 0.2s, border 0.2s;
-    }
-    .canvas-frame.bezel-console {
-      border: 4px solid #334155;
-      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.65);
-    }
-    .canvas-frame.bezel-glow {
-      border: 3px solid var(--accent);
-      box-shadow: 0 0 28px var(--accent-glow);
-    }
-    .canvas-frame.bezel-none {
-      border: none;
-      border-radius: 4px;
+      background: #020617;
+      border: 1px solid rgba(255, 255, 255, 0.08);
     }
     #game, #gameIframe {
       display: block;
       outline: none;
-      background: #000;
+      background: #020617;
       max-width: 100%;
     }
     #game {
@@ -599,13 +682,10 @@
     #game.pixelated {
       image-rendering: pixelated;
     }
-    #game.scroll-locked {
-      touch-action: none;
-    }
     .pause-overlay {
       position: absolute;
       inset: 0;
-      background: rgba(9, 13, 22, 0.86);
+      background: rgba(9, 13, 22, 0.88);
       backdrop-filter: blur(6px);
       display: flex;
       flex-direction: column;
@@ -620,12 +700,16 @@
       flex-direction: column;
       align-items: center;
       gap: 8px;
-      margin-top: 10px;
+      margin-top: 12px;
       width: 100%;
+      background: #111827;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 10px 12px;
     }
     .dpad-grid {
       display: grid;
-      grid-template-columns: repeat(3, 48px);
+      grid-template-columns: repeat(3, 50px);
       gap: 5px;
       justify-content: center;
     }
@@ -636,7 +720,7 @@
       background: #1e293b;
       color: #fff;
       font-weight: 800;
-      font-size: 15px;
+      font-size: 14px;
       cursor: pointer;
       user-select: none;
     }
@@ -689,7 +773,7 @@
       text-align: left;
     }
     footer {
-      max-width: 1040px;
+      max-width: 1120px;
       margin: 22px auto 0;
       padding: 16px;
       border-top: 1px solid var(--border);
@@ -754,7 +838,7 @@
     }
     .modal {
       width: 100%;
-      max-width: 660px;
+      max-width: 680px;
       max-height: 88vh;
       overflow-y: auto;
       background: var(--card-bg);
@@ -791,7 +875,7 @@
     }
     .shop-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
       gap: 8px;
       margin-bottom: 14px;
     }
@@ -804,7 +888,7 @@
       flex-direction: column;
       gap: 6px;
       justify-content: space-between;
-      font-size: 12.5px;
+      font-size: 12px;
     }
     .shop-item.equipped {
       border-color: var(--accent);
@@ -891,22 +975,36 @@
 <body>
   <div class="bg-particles" id="bgParticles" aria-hidden="true"></div>
 
+  <div class="study-lock-screen hidden" id="studyLockOverlay">
+    <div style="font-size:58px;margin-bottom:10px;">🔒</div>
+    <h1 style="margin:0 0 8px;">Study Focus Lock Active</h1>
+    <p style="color:#94a3b8;max-width:420px;margin:0 0 18px;">
+      The entire arcade is locked so you can focus on schoolwork or homework without distractions.
+    </p>
+    <div id="studyLockClock" style="font-size:44px;font-weight:800;letter-spacing:2px;margin-bottom:20px;">00:00</div>
+    <button class="btn sec" onclick="endStudyLock()">Unlock Arcade Early</button>
+  </div>
+
   <nav class="navbar">
     <div class="nav-left">
-      <div class="brand" onclick="goHome()" title="Play JS Games Home">
+      <div class="brand" onclick="goHome()" title="Go to Home Screen">
         <span class="brand-logo" id="siteLogoBadge">🕹️</span>
         <span id="siteTitleText">Play JS Games</span>
       </div>
-      <input class="nav-search" id="searchInput" type="search" placeholder="Search games or >cmd (Ctrl+K)" aria-label="Search games or run command">
+      <div class="search-wrap">
+        <input class="nav-search" id="searchInput" type="search" placeholder="Search games, shop, help... (Ctrl+K)" aria-label="Search everything on the site">
+        <div class="search-dropdown hidden" id="globalSearchResults"></div>
+      </div>
     </div>
 
-    <div class="profile-pill" id="profilePill" onclick="openModal('shopModal')" title="Open Profile & Token Shop">
+    <div class="profile-pill" id="profilePill" onclick="openModal('shopModal')" title="Open Profile & Shop">
       <div class="avatar-ring" id="navAvatarRing"><span id="navAvatarIcon">🕹️</span></div>
       <div class="prof-meta">
         <div class="prof-top">
           <span id="navGamertag">PlayerOne</span>
           <span class="rank-badge" id="navRankTag">Bronze</span>
           <span id="streakMultBadge" class="rank-badge hidden" style="background:#f59e0b;color:#000;">1.25x XP</span>
+          <span id="xpBoostBadge" class="rank-badge hidden" style="background:#22c55e;color:#000;">2x XP</span>
         </div>
         <div class="prof-sub">
           <span id="navLevel">LVL 1</span>
@@ -918,102 +1016,123 @@
     </div>
 
     <div class="nav-controls">
-      <canvas id="waveCanvas" width="48" height="22" title="Live Synth Audio Waveform"></canvas>
-      <button class="nav-btn" id="btnMusic" onclick="cycleMusic()" title="Cycle Synth Music">🎵 Silent</button>
-      <button class="nav-btn" id="btnSfx" onclick="toggleSfx()" title="Mute/Unmute SFX">🔊</button>
+      <canvas id="waveCanvas" width="44" height="22" title="Live Music Visualizer"></canvas>
+      <button class="nav-btn" id="btnMusic" onclick="cycleMusic()" title="Cycle Background Music">🎵 Silent</button>
+      <button class="nav-btn" id="btnSfx" onclick="toggleSfx()" title="Mute or Unmute Sound Effects">🔊 SFX On</button>
       <button class="nav-btn" onclick="openModal('shopModal')">🛍️ Shop</button>
       <button class="nav-btn" onclick="openModal('questsModal')">🎯 Quests</button>
-      <button class="nav-btn" onclick="openModal('wrappedModal')">📊 Wrapped</button>
-      <button class="nav-btn" id="btnPortfolioMode" onclick="togglePortfolioMode()" title="Portfolio & Academic Info (Shift+H)">🎓 Info</button>
+      <button class="nav-btn" onclick="openModal('wrappedModal')">📊 Stats</button>
+      <button class="nav-btn" id="btnPortfolioMode" onclick="togglePortfolioMode()">🎓 Portfolio</button>
     </div>
   </nav>
 
   <main class="wrap">
     <div class="banner school hidden" id="schoolReminder">
-      <span>🎓 Personal CS Portfolio &amp; Break Arcade — please respect school &amp; teacher rules during class hours.</span>
+      <span>🎓 Personal CS Portfolio &amp; Break Arcade — please follow school and teacher rules during class hours.</span>
       <button class="btn sm sec" onclick="this.parentElement.classList.add('hidden')">Dismiss</button>
     </div>
     <div class="banner hidden" id="offlineBadge">
-      <span>📡 Offline Mode — Local games &amp; saves still work!</span>
-    </div>
-    <div class="banner lock hidden" id="studyLockBanner">
-      <span>🔒 Study Focus Lock Active (<span id="studyLockClock">00:00</span>)</span>
-      <button class="btn sm sec" onclick="endStudyLock()">Unlock</button>
+      <span>📡 Offline Mode — Local games and saves still work!</span>
     </div>
     <div class="banner challenge hidden" id="challengeBanner">
       <span id="challengeText"></span>
       <div class="row-flex">
-        <button class="btn sm" style="background:#0f172a;" id="btnAcceptChal">⚔️ Accept</button>
-        <button class="btn sm sec" onclick="dismissChallenge()">✕</button>
+        <button class="btn sm" style="background:#0f172a;" id="btnAcceptChal">Accept Challenge</button>
+        <button class="btn sm sec" onclick="dismissChallenge()">Dismiss</button>
       </div>
     </div>
     <div class="banner referral hidden" id="referralBanner">
       <span id="referralText"></span>
-      <button class="btn sm sec" onclick="this.parentElement.classList.add('hidden')">Nice!</button>
+      <button class="btn sm sec" onclick="this.parentElement.classList.add('hidden')">Close</button>
     </div>
     <div class="banner hidden" id="updateAlert">
       <span id="updateText"></span>
       <div class="row-flex">
-        <button class="btn sm" onclick="openModal('versionModal')">What's New</button>
-        <button class="btn sm sec" onclick="dismissUpdateAlert()">✕</button>
+        <button class="btn sm" onclick="openModal('versionModal')">View Changes</button>
+        <button class="btn sm sec" onclick="dismissUpdateAlert()">Close</button>
       </div>
     </div>
     <div class="banner hidden" id="welcomeTour">
-      <span>👋 <strong>Welcome!</strong> Pick a game to play, earn 1 🪙/min actively for the Shop, and challenge friends!</span>
+      <span>👋 <strong>Welcome!</strong> Play games to earn 1 Coin per active minute, customize your console in the Shop, and click the Explorer Backpack on the right to see everything you own.</span>
       <button class="btn sm" onclick="dismissTour()">Got it</button>
     </div>
 
     <section id="homeView">
-      <div class="console-strip">
-        <div class="panel strip-card">
-          <div class="row-flex" style="flex-wrap:nowrap;">
-            <div class="hero-icon" id="jumpIcon">🍪</div>
-            <div>
-              <div style="font-size:10.5px;font-weight:800;color:var(--accent);text-transform:uppercase;">▶ Jump Back In</div>
-              <div style="font-size:16px;font-weight:800;" id="jumpTitle">Cookie Clicker</div>
-              <div style="font-size:11.5px;color:var(--muted);" id="jumpMeta">0 min played</div>
+      <div class="home-layout">
+        <div>
+          <div class="console-strip">
+            <div class="panel strip-card">
+              <div class="row-flex" style="flex-wrap:nowrap;">
+                <div class="hero-icon" id="jumpIcon">🍪</div>
+                <div>
+                  <div style="font-size:10.5px;font-weight:800;color:var(--accent);text-transform:uppercase;">Jump Back In</div>
+                  <div style="font-size:16px;font-weight:800;" id="jumpTitle">Cookie Clicker</div>
+                  <div style="font-size:11.5px;color:var(--muted);" id="jumpMeta">0 min played</div>
+                </div>
+              </div>
+              <button class="btn sm" id="btnJumpResume">Resume</button>
+            </div>
+
+            <div class="panel strip-card">
+              <div>
+                <div style="font-size:11px;color:var(--muted);font-weight:700;">Daily Login Streak</div>
+                <div style="font-size:16px;font-weight:800;"><span id="streakVal">1</span> Days <span id="shieldCountBadge" style="font-size:11px;"></span></div>
+                <div id="recentTrophiesStrip" style="font-size:11px;color:var(--muted);margin-top:2px;">0/8 Trophies</div>
+              </div>
+              <button class="btn gold sm" id="btnClaimDaily" onclick="claimDaily()">Claim +2 Coins</button>
+            </div>
+
+            <div class="panel strip-card">
+              <div>
+                <div style="font-size:11px;font-weight:800;color:#fbbf24;">2x Coins Today</div>
+                <div style="font-size:15px;font-weight:800;" id="gotdTitle">Loading...</div>
+              </div>
+              <button class="btn sm" id="btnPlayGotd">Play 2x</button>
             </div>
           </div>
-          <button class="btn sm" id="btnJumpResume">▶ Play</button>
-        </div>
 
-        <div class="panel strip-card">
-          <div>
-            <div style="font-size:11px;color:var(--muted);font-weight:700;">🔥 Daily Streak</div>
-            <div style="font-size:16px;font-weight:800;"><span id="streakVal">1</span> Days <span id="shieldCountBadge" style="font-size:11px;"></span></div>
-            <div id="recentTrophiesStrip" style="font-size:11px;color:var(--muted);margin-top:2px;">🏆 0/8 Trophies</div>
+          <div class="toolbar">
+            <div class="tabs" id="filterTabs">
+              <button class="tab-btn active" data-cat="all">All Games</button>
+              <button class="tab-btn" data-cat="fav">Favorites</button>
+              <button class="tab-btn" data-cat="featured">Featured</button>
+              <button class="tab-btn" data-cat="puzzle">Puzzle</button>
+              <button class="tab-btn" data-cat="arcade">Arcade</button>
+            </div>
+            <div class="row-flex">
+              <input class="input" id="homeChalCodeInput" placeholder="Enter Challenge Code" style="width:165px;padding:6px 10px;font-size:12px;">
+              <button class="btn sm" onclick="redeemChallengeCode('homeChalCodeInput')">Join Code</button>
+              <button class="btn sec sm" onclick="launchRoulette()">Random Game</button>
+              <button class="btn sec sm" onclick="copyShareSite()">Share Link</button>
+              <button class="btn sec sm" onclick="toggleCalm()" id="btnCalmQuick">Calm Mode</button>
+            </div>
           </div>
-          <button class="btn gold sm" id="btnClaimDaily" onclick="claimDaily()">+2 🪙</button>
-        </div>
 
-        <div class="panel strip-card">
-          <div>
-            <div style="font-size:11px;font-weight:800;color:#fbbf24;">🌟 2x Tokens Today</div>
-            <div style="font-size:15px;font-weight:800;" id="gotdTitle">Loading...</div>
+          <div class="game-grid" id="gameGrid"></div>
+          <div id="gamepadStatus" style="font-size:11.5px;color:var(--muted);margin-top:12px;text-align:center;">
+            Controller Ready: Connect Xbox/PS gamepad to navigate • Keys 1–5 launch • Press ? for shortcuts
           </div>
-          <button class="btn sm" id="btnPlayGotd">Play 2x</button>
         </div>
-      </div>
 
-      <div class="toolbar">
-        <div class="tabs" id="filterTabs">
-          <button class="tab-btn active" data-cat="all">All</button>
-          <button class="tab-btn" data-cat="fav">★ Favorites</button>
-          <button class="tab-btn" data-cat="featured">Featured</button>
-          <button class="tab-btn" data-cat="puzzle">Puzzle</button>
-          <button class="tab-btn" data-cat="arcade">Arcade</button>
-        </div>
-        <div class="row-flex">
-          <button class="btn sm" onclick="launchRoulette()">🎲 Random</button>
-          <button class="btn sec sm" onclick="playNextUnplayed()">✨ Try Next</button>
-          <button class="btn sec sm" onclick="copyShareSite()">🔗 Share</button>
-          <button class="btn sec sm" onclick="toggleCalm()" id="btnCalmQuick" title="Calm Mode (No motion)">🌿</button>
-        </div>
-      </div>
-
-      <div class="game-grid" id="gameGrid"></div>
-      <div id="gamepadStatus" style="font-size:11.5px;color:var(--muted);margin-top:12px;text-align:center;">
-        🎮 Connect Xbox/PS controller to navigate • Keys 1–5 launch • Press ? for shortcuts
+        <aside class="backpack-card" id="backpackBtn" onclick="openModal('backpackModal')" title="Click to open your Explorer Backpack with all your stats & owned items">
+          <svg class="explorer-svg" viewBox="0 0 100 100" aria-hidden="true">
+            <rect x="18" y="38" width="20" height="32" rx="6" fill="#d97706" stroke="#f59e0b" stroke-width="2.5"/>
+            <rect x="21" y="46" width="14" height="10" rx="3" fill="#b45309"/>
+            <circle cx="54" cy="24" r="14" fill="#fde68a" stroke="#f59e0b" stroke-width="2"/>
+            <circle cx="50" cy="22" r="2" fill="#0f172a"/>
+            <circle cx="59" cy="22" r="2" fill="#0f172a"/>
+            <path d="M50 28 Q54.5 32 59 28" stroke="#0f172a" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <rect x="38" y="38" width="32" height="34" rx="8" fill="#3b82f6" stroke="#60a5fa" stroke-width="2"/>
+            <line x1="46" y1="72" x2="46" y2="90" stroke="#94a3b8" stroke-width="7" stroke-linecap="round"/>
+            <line x1="62" y1="72" x2="62" y2="90" stroke="#94a3b8" stroke-width="7" stroke-linecap="round"/>
+          </svg>
+          <div style="font-weight:800;font-size:15px;margin-bottom:4px;">Player Backpack</div>
+          <div style="font-size:12px;color:var(--muted);margin-bottom:10px;">Click to view all your stats &amp; everything you bought</div>
+          <div id="sideBackpackSummary" style="font-size:12px;font-weight:700;background:var(--surface);padding:8px;border-radius:10px;border:1px solid var(--border);">
+            Loading...
+          </div>
+          <button class="btn sm" style="width:100%;justify-content:center;margin-top:10px;">Open Backpack</button>
+        </aside>
       </div>
     </section>
 
@@ -1029,7 +1148,8 @@
         <hr style="border:none;border-top:1px solid var(--border);margin:14px 0;">
         <div class="row-flex">
           <button class="btn" onclick="openModal('archModal')">💻 CS Architecture &amp; Diagnostics</button>
-          <button class="btn sec" onclick="openModal('versionModal')">🆕 Version History</button>
+          <button class="btn sec" onclick="openModal('versionModal')">🆕 Changelog</button>
+          <button class="btn sec" onclick="openModal('helpModal')">❓ Site Help Guide</button>
           <button class="btn sec" onclick="openModal('termsModal')">📜 Terms &amp; School Policy</button>
           <button class="btn sec" onclick="window.print()">🖨️ Print Summary</button>
         </div>
@@ -1044,24 +1164,25 @@
           <select class="input" id="gameSwitcher" style="padding:4px 8px;font-size:12px;" aria-label="Switch active game"></select>
         </div>
         <div class="row-flex">
-          <span class="pill-stat" id="nextTokenPill">🪙 +1 in 1:00</span>
-          <span class="pill-stat hidden" id="breakTimerPill">☕ 5:00</span>
-          <button class="btn sec sm" id="btnPauseGame" onclick="togglePause()">⏸ Pause</button>
-          <button class="btn sec sm" onclick="restartGame()">🔄 Restart</button>
-          <button class="btn sm" onclick="challengeCurrentGame()">⚔️ Challenge</button>
-          <button class="btn sec sm" onclick="openCodeViewer()">&lt;/&gt; Code</button>
-          <button class="btn sec sm" onclick="toggleToolsDrawer()">⚙️ Tools</button>
+          <span class="pill-stat hidden" id="activeChalPill" style="background:#991b1b;border-color:#ef4444;"></span>
+          <span class="pill-stat" id="nextTokenPill">1 Coin in 1:00</span>
+          <span class="pill-stat hidden" id="breakTimerPill">Break 5:00</span>
+          <button class="btn sec sm" id="btnPauseGame" onclick="togglePause()">Pause</button>
+          <button class="btn sec sm" onclick="restartGame()">Restart</button>
+          <button class="btn sm" onclick="challengeCurrentGame()">Challenge</button>
+          <button class="btn sec sm" onclick="openCodeViewer()">View Code</button>
+          <button class="btn sec sm" onclick="toggleToolsDrawer()">Tools</button>
         </div>
       </div>
 
       <div class="tools-drawer hidden" id="playerToolsDrawer">
-        <button class="btn sec sm" onclick="startBreakTimer()">☕ 5m Break</button>
+        <button class="btn sec sm" onclick="startBreakTimer()">Start 5m Break</button>
         <button class="btn sec sm" id="btnCanvasSize" onclick="toggleCanvasSize()">Size: 400px</button>
-        <button class="btn sec sm" id="btnPixelMode" onclick="togglePixelMode()">Pixel</button>
-        <button class="btn sec sm" id="btnBezelMode" onclick="cycleBezel()">Frame</button>
-        <button class="btn sec sm" onclick="toggleTheaterDim()">Dim Bar</button>
-        <button class="btn sec sm" onclick="takeSnapshot()">📷 Snap PNG</button>
-        <button class="btn sec sm" onclick="toggleDevHud()">🛠️ Dev HUD</button>
+        <button class="btn sec sm" id="btnPixelMode" onclick="togglePixelMode()">Crisp Pixels</button>
+        <button class="btn sec sm" id="btnBezelMode" onclick="cycleBezel()">Console Frame</button>
+        <button class="btn sec sm" onclick="toggleTheaterDim()">Dim Top Bar</button>
+        <button class="btn sec sm" onclick="takeSnapshot()">Take Screenshot</button>
+        <button class="btn sec sm" onclick="toggleDevHud()">Developer HUD</button>
       </div>
 
       <div class="banner hidden" id="gameErrorBanner" style="background:#7f1d1d;color:#fecaca;border-color:#ef4444;">
@@ -1069,33 +1190,46 @@
         <button class="btn sm sec" onclick="this.parentElement.classList.add('hidden')">Dismiss</button>
       </div>
 
+      <div class="banner hidden" id="passwordDailyBox" style="background:linear-gradient(90deg,#065f46,#047857);color:#fff;border-color:#10b981;">
+        <div>
+          <strong>Daily Task: Guess The Password Jackpot!</strong><br>
+          <span style="font-size:12px;">Solve today's password puzzle once to claim <strong>125 Coins</strong> — enough to buy the most expensive item in every shop section!</span>
+        </div>
+        <button class="btn gold sm" id="btnClaimPasswordWin" onclick="claimDailyPasswordJackpot()">I Solved It! (+125 Coins)</button>
+      </div>
+
       <div class="canvas-stage">
-        <div class="canvas-frame bezel-console" id="canvasFrame">
-          <canvas id="game" width="400" height="480" tabindex="0"></canvas>
-          <iframe id="gameIframe" class="hidden" width="400" height="480" style="border:none;" title="Fallback HTML Game"></iframe>
-          <div class="pause-overlay hidden" id="pauseOverlay">
-            <div style="font-size:26px;font-weight:800;">⏸ Game Paused</div>
-            <div style="font-size:13px;color:#cbd5e1;">Active token timer is paused while away.</div>
-            <button class="btn" id="btnUnpauseOverlay" onclick="togglePause()">▶ Resume (P)</button>
+        <div class="console-housing" id="canvasFrame">
+          <div class="canvas-inner">
+            <canvas id="game" width="400" height="480" tabindex="0"></canvas>
+            <iframe id="gameIframe" class="hidden" width="400" height="480" style="border:none;" title="Game Viewport"></iframe>
+            <div class="pause-overlay hidden" id="pauseOverlay">
+              <div style="font-size:26px;font-weight:800;">Game Paused</div>
+              <div style="font-size:13px;color:#cbd5e1;">Active coin timer is paused while away.</div>
+              <button class="btn" id="btnUnpauseOverlay" onclick="togglePause()">Resume (P)</button>
+            </div>
           </div>
+          <div style="font-size:11px;color:#94a3b8;font-weight:700;letter-spacing:0.6px;">PLAY JS CONSOLE • 400×480</div>
         </div>
 
         <div class="mobile-bridge" id="mobileControlsWrap">
-          <div class="row-flex" style="justify-content:center;">
-            <button class="btn sm" id="btnMobileKeys" onclick="focusMobileKeyboard()">⌨️ Phone Keyboard</button>
-            <button class="btn sec sm" onclick="toggleVirtualDpad()">🕹️ On-Screen D-Pad</button>
-            <button class="btn sec sm" id="btnScrollLock" onclick="toggleCanvasScrollLock()">📌 Lock Scroll</button>
+          <div class="row-flex" style="justify-content:center;width:100%;">
+            <input class="input" id="mobileTextEntry" type="text" placeholder="Type guess or letters here..." style="width:195px;background:#1e293b;color:#fff;font-size:13px;" aria-label="Type text for game">
+            <button class="btn sm" onclick="sendMobileEntry()">Send / Enter</button>
+            <button class="btn sec sm" id="btnMobileKeys" onclick="focusMobileKeyboard()">Phone Keyboard</button>
+            <button class="btn sec sm" onclick="toggleVirtualDpad()">On-Screen Keypad</button>
+            <button class="btn sec sm" id="btnScrollLock" onclick="toggleCanvasScrollLock()">Lock Page Scroll</button>
           </div>
-          <input id="mobileKeyInput" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;" aria-label="Virtual mobile game keyboard">
+          <input id="mobileKeyInput" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;" aria-label="Direct keyboard bridge">
           <div id="virtualDpad" class="hidden" style="margin-top:6px;">
             <div class="dpad-grid">
-              <div></div><button class="dpad-btn" data-key="ArrowUp">▲</button><div></div>
-              <button class="dpad-btn" data-key="ArrowLeft">◀</button><button class="dpad-btn" data-key="ArrowDown">▼</button><button class="dpad-btn" data-key="ArrowRight">▶</button>
+              <div></div><button class="dpad-btn" data-key="ArrowUp">Up</button><div></div>
+              <button class="dpad-btn" data-key="ArrowLeft">Left</button><button class="dpad-btn" data-key="ArrowDown">Down</button><button class="dpad-btn" data-key="ArrowRight">Right</button>
             </div>
             <div class="row-flex" style="justify-content:center;margin-top:6px;">
-              <button class="dpad-btn" style="padding:0 14px;font-size:12px;" data-key="Backspace">⌫ Back</button>
-              <button class="dpad-btn" style="padding:0 14px;font-size:12px;" data-key=" ">Space</button>
-              <button class="dpad-btn" style="padding:0 14px;font-size:12px;" data-key="Enter">↵ Enter</button>
+              <button class="dpad-btn" style="padding:0 12px;font-size:12px;" data-key="Backspace">Backspace</button>
+              <button class="dpad-btn" style="padding:0 12px;font-size:12px;" data-key=" ">Space</button>
+              <button class="dpad-btn" style="padding:0 14px;font-size:12px;background:var(--accent);" data-key="Enter">Enter / Guess</button>
             </div>
           </div>
         </div>
@@ -1103,17 +1237,21 @@
 
       <div class="below-canvas">
         <div class="dark-box">
-          <div style="font-weight:800;margin-bottom:6px;">🏅 My Best &amp; Local Rivals</div>
+          <div style="font-weight:800;margin-bottom:6px;">Personal Best &amp; Challenge Code</div>
           <div style="display:flex;gap:6px;margin-bottom:8px;">
             <input class="input" id="bestInput" placeholder="Save your best score/streak..." style="flex:1;background:#1e293b;color:#fff;">
             <button class="btn sm gold" onclick="savePersonalBest()">Save</button>
+          </div>
+          <div style="display:flex;gap:6px;margin-bottom:8px;">
+            <input class="input" id="inGameChalCodeInput" placeholder="Enter friend's Challenge Code..." style="flex:1;background:#1e293b;color:#fff;">
+            <button class="btn sm" onclick="redeemChallengeCode('inGameChalCodeInput')">Join</button>
           </div>
           <div id="bestHistoryList" style="font-size:12px;color:#cbd5e1;margin-bottom:6px;">No scores saved yet.</div>
           <div id="rivalsList" style="font-size:11.5px;color:#94a3b8;"></div>
         </div>
 
         <div class="dark-box">
-          <div style="font-weight:800;margin-bottom:4px;">📝 Controls, Notes &amp; Snaps</div>
+          <div style="font-weight:800;margin-bottom:4px;">Controls, Scratchpad &amp; Screenshots</div>
           <div id="controlsTipText" style="font-size:12px;color:#94a3b8;margin-bottom:6px;"></div>
           <textarea class="input" id="scratchpadInput" rows="2" placeholder="Scratchpad notes (saved per game)..." style="width:100%;background:#1e293b;color:#fff;font-size:12px;"></textarea>
           <div class="snap-strip" id="snapGallery"></div>
@@ -1122,8 +1260,8 @@
 
       <div class="dev-hud hidden" id="devHudPanel">
         <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px;align-items:center;">
-          <div><strong>🛠️ Live CS Diagnostics</strong> • FPS: <span id="hudFps">60</span> • Session: <span id="hudSession">0:00</span> • DPR: <span id="hudDpr">1x</span></div>
-          <canvas id="sparkCanvas" width="120" height="24" style="background:#020617;border:1px solid #334155;border-radius:4px;" title="30-frame latency histogram"></canvas>
+          <div><strong>Live CS Diagnostics</strong> • FPS: <span id="hudFps">60</span> • Session: <span id="hudSession">0:00</span> • DPR: <span id="hudDpr">1x</span></div>
+          <canvas id="sparkCanvas" width="120" height="24" style="background:#020617;border:1px solid #334155;border-radius:4px;"></canvas>
         </div>
         <div>Pointer: <span id="hudPointer">(0, 0)</span> • Last Key: <span id="hudKeys">None</span> • Gamepad: <span id="hudGamepad">Idle</span></div>
         <div id="hudConsoleLog" style="margin-top:6px;max-height:70px;overflow:auto;color:#93c5fd;border-top:1px solid #1e293b;padding-top:5px;">Console hook ready.</div>
@@ -1133,17 +1271,18 @@
 
   <footer>
     <div class="row-flex" style="justify-content:center;margin-bottom:8px;">
+      <button class="foot-btn" onclick="openModal('helpModal')">❓ Help &amp; Site Guide</button> •
+      <button class="foot-btn" onclick="openModal('termsModal')">📜 Terms &amp; School Policy</button> •
       <button class="foot-btn" onclick="openModal('archModal')">💻 CS Architecture</button> •
       <button class="foot-btn" onclick="openModal('versionModal')">🆕 Changelog</button> •
-      <button class="foot-btn" onclick="openModal('termsModal')">📜 Terms &amp; School Policy</button> •
       <button class="foot-btn" onclick="openModal('installModal')">📲 Install App</button> •
       <button class="foot-btn" onclick="openModal('shortcutsModal')">⌨️ Shortcuts</button>
     </div>
     <strong>Website and mobile app coming soon!</strong> •
     <a href="https://github.com/vm-64/play-js-games" target="_blank" rel="noopener noreferrer">View Source Code</a> •
     <a href="https://github.com/vm-64" target="_blank" rel="noopener noreferrer">@vm-64 on GitHub</a> •
-    <a href="https://github.com/vm-64/play-js-games/issues/new?title=Game+Request%3A+" target="_blank" rel="noopener noreferrer">💡 Request a Game</a> •
-    <a href="https://github.com/vm-64/play-js-games/issues/new?title=Bug+Report%3A+" target="_blank" rel="noopener noreferrer">🐞 Report a Problem</a><br>
+    <a href="https://github.com/vm-64/play-js-games/issues/new?title=Game+Request%3A+" target="_blank" rel="noopener noreferrer">Request a Game</a> •
+    <a href="https://github.com/vm-64/play-js-games/issues/new?title=Bug+Report%3A+" target="_blank" rel="noopener noreferrer">Report a Problem</a><br>
     Built by <strong>Vaibhav Madhurakavi</strong>, with AI help for debugging and layout setup. For personal portfolio use only; not affiliated with CodeHS.
   </footer>
 
@@ -1151,39 +1290,67 @@
     <span id="toastIcon">🏆</span><span id="toastText">Notification</span>
   </div>
 
+  <div class="modal-bg" id="backpackModal" role="dialog" aria-modal="true" aria-label="Player Backpack and Inventory">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>🎒 Explorer Backpack — Stats &amp; Inventory</h2>
+        <button class="close-x" onclick="closeModal('backpackModal')">&times;</button>
+      </div>
+      <div id="backpackStatsGrid" class="shop-grid"></div>
+      <strong>Everything You Bought &amp; Unlocked</strong>
+      <p style="font-size:12px;color:var(--muted);margin:4px 0 10px;">Click any owned item below to equip it right away.</p>
+      <div id="backpackItemsGrid" class="shop-grid"></div>
+    </div>
+  </div>
+
   <div class="modal-bg" id="shopModal" role="dialog" aria-modal="true" aria-label="Console Profile and Token Shop">
     <div class="modal">
       <div class="modal-head">
-        <h2>🛍️ Console Profile &amp; Token Shop (<span id="shopTokens">0</span> 🪙)</h2>
+        <h2>🛍️ Profile &amp; Token Shop (<span id="shopTokens">0</span> Coins)</h2>
         <button class="close-x" onclick="closeModal('shopModal')">&times;</button>
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
-        <input class="input" id="editGamertag" maxlength="16" placeholder="Gamertag">
-        <input class="input" id="editBio" maxlength="36" placeholder="Bio / Status quote">
+        <input class="input" id="editGamertag" maxlength="16" placeholder="Your Gamertag">
+        <input class="input" id="editBio" maxlength="36" placeholder="Status Quote">
       </div>
       <div class="row-flex" style="margin-bottom:12px;">
-        <input class="input" id="editTabTitle" maxlength="28" placeholder="Custom Browser Tab Title" style="flex:1;">
+        <input class="input" id="editTabTitle" maxlength="28" placeholder="Browser Tab Title" style="flex:1;">
         <button class="btn sm" onclick="saveProfileEdits()">Save Profile</button>
-        <button class="btn sec sm" id="btnToggleDark" onclick="toggleCardAppearance()">☀️/🌙 Cards</button>
-      </div>
-      <div class="row-flex" style="margin-bottom:12px;background:var(--surface);padding:10px;border-radius:10px;">
-        <button class="btn gold sm" onclick="openMysteryCrate()">🎲 Open Mystery Crate (5 🪙)</button>
-        <button class="btn sec sm" onclick="buyStreakShield()">🛡️ Streak Shield (10 🪙)</button>
-        <div class="row-flex" style="font-size:12px;">
-          <input type="color" id="customAccentInput" value="#3b82f6" style="width:30px;height:26px;border:none;background:none;cursor:pointer;">
-          <button class="btn sec sm" id="btnBuyAccent" onclick="applyOrBuyAccent()">Accent (12 🪙)</button>
-        </div>
-        <span id="crateResult" style="font-size:12px;font-weight:700;"></span>
+        <button class="btn sec sm" id="btnToggleDark" onclick="toggleCardAppearance()">Light/Dark Cards</button>
       </div>
 
-      <strong>💫 Avatar Ring Frames</strong>
+      <strong>Power-Ups &amp; Perks</strong>
+      <div class="shop-grid" style="margin-top:6px;">
+        <div class="shop-item">
+          <div><strong>Mystery Crate</strong><div style="font-size:11px;color:var(--muted);">Awards a random locked cosmetic, +150 XP, or an +8 Coin jackpot.</div></div>
+          <button class="btn gold sm" onclick="openMysteryCrate()">Open (5 Coins)</button>
+        </div>
+        <div class="shop-item">
+          <div><strong>Streak Shield</strong><div style="font-size:11px;color:var(--muted);">Automatically protects your daily login streak if you miss a day.</div></div>
+          <button class="btn sec sm" onclick="buyStreakShield()">Buy (10 Coins)</button>
+        </div>
+        <div class="shop-item">
+          <div><strong>2x XP Booster</strong><div style="font-size:11px;color:var(--muted);">Doubles all XP earned for your next 10 active minutes of play.</div></div>
+          <button class="btn sec sm" onclick="buyXpBooster()">Buy (15 Coins)</button>
+        </div>
+        <div class="shop-item">
+          <div><strong>Custom Accent Color</strong><div style="font-size:11px;color:var(--muted);">Unlocks a custom color picker for buttons, XP bars, and highlights.</div></div>
+          <div class="row-flex">
+            <input type="color" id="customAccentInput" value="#3b82f6" style="width:28px;height:26px;border:none;background:none;cursor:pointer;">
+            <button class="btn sec sm" id="btnBuyAccent" onclick="applyOrBuyAccent()">Unlock (12)</button>
+          </div>
+        </div>
+      </div>
+      <div id="crateResult" style="font-size:12px;font-weight:700;margin-bottom:10px;color:var(--accent);"></div>
+
+      <strong>Avatar Ring Frames (Glowing border around your profile icon)</strong>
       <div class="shop-grid" id="ringsList"></div>
 
-      <strong>🎨 Animated Themes (Secret Konami Code: ↑↑↓↓←→←→BA)</strong>
+      <strong>Animated Console Themes (Changes home screen backdrop)</strong>
       <div class="shop-grid" id="themesList"></div>
 
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-        <strong>🎵 Web Audio Procedural Synth Tracks</strong>
+        <strong>Web Audio Synth Tracks (Built-in music while browsing/playing)</strong>
         <select class="input" id="tempoSelect" onchange="changeTempo(this.value)" style="padding:4px 8px;font-size:12px;">
           <option value="0.85">Chill (0.85x)</option>
           <option value="1" selected>Normal (1.0x)</option>
@@ -1192,7 +1359,7 @@
       </div>
       <div class="shop-grid" id="musicList"></div>
 
-      <strong>🔖 Site &amp; Dynamic Tab Logos</strong>
+      <strong>Site &amp; Browser Tab Logos (Changes your site icon &amp; browser tab icon)</strong>
       <div class="shop-grid" id="logosList"></div>
       <div id="customEmojiBox" class="row-flex hidden" style="margin-bottom:12px;">
         <input class="input" id="customEmojiInput" maxlength="4" placeholder="Paste any emoji (e.g. ⚡)" style="width:170px;">
@@ -1200,13 +1367,13 @@
       </div>
 
       <div style="border-top:1px solid var(--border);padding-top:10px;margin-top:8px;">
-        <strong>💾 Loadouts, Cross-Device Save Transfer &amp; Reset</strong>
+        <strong>Loadouts, Cross-Device Save Transfer &amp; Reset</strong>
         <div class="row-flex" style="margin:8px 0;" id="presetBtns"></div>
         <div class="row-flex" style="margin-bottom:8px;">
-          <button class="btn sec sm" onclick="exportSaveCode()">📋 Copy Save Code</button>
-          <button class="btn sec sm" onclick="importSaveCode()">📥 Import Save Code</button>
-          <button class="btn sec sm" onclick="downloadJsonBackup()">⬇️ .json Backup</button>
-          <label class="btn sec sm" style="cursor:pointer;">⬆️ Restore .json<input type="file" id="jsonFileInput" accept=".json" class="hidden" onchange="restoreJsonFile(event)"></label>
+          <button class="btn sec sm" onclick="exportSaveCode()">Copy Save Code</button>
+          <button class="btn sec sm" onclick="importSaveCode()">Import Save Code</button>
+          <button class="btn sec sm" onclick="downloadJsonBackup()">Download .json</button>
+          <label class="btn sec sm" style="cursor:pointer;">Restore .json<input type="file" id="jsonFileInput" accept=".json" class="hidden" onchange="restoreJsonFile(event)"></label>
         </div>
         <div class="row-flex">
           <input class="input" id="resetGuardInput" placeholder="Type RESET to wipe data" style="width:165px;font-size:12px;">
@@ -1224,12 +1391,12 @@
       </div>
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
         <strong>Daily Quests</strong>
-        <button class="btn sec sm" id="btnRerollQuest" onclick="rerollDailyQuest()">🎲 Swap 1 Quest (1/day)</button>
+        <button class="btn sec sm" id="btnRerollQuest" onclick="rerollDailyQuest()">Swap 1 Quest (1/day)</button>
       </div>
       <div id="dailyQuestsList" style="display:flex;flex-direction:column;gap:7px;margin-bottom:12px;"></div>
-      <strong>📅 Weekly Mastery Goal</strong>
+      <strong>Weekly Mastery Goal</strong>
       <div id="weeklyQuestBox" style="margin:6px 0 14px;"></div>
-      <strong>🏆 Console Trophies</strong>
+      <strong>Console Trophies</strong>
       <div class="shop-grid" id="trophiesList" style="margin-top:8px;"></div>
     </div>
   </div>
@@ -1243,17 +1410,17 @@
       <div id="wrappedPersona" style="background:linear-gradient(90deg,var(--accent),#6366f1);color:#fff;padding:12px;border-radius:12px;margin-bottom:12px;font-weight:800;"></div>
       <div class="shop-grid" id="wrappedGrid"></div>
       <div class="row-flex" style="margin-top:10px;">
-        <button class="btn" onclick="copyWrappedStats()">📋 Copy Stats</button>
-        <button class="btn gold" onclick="downloadPngCard()">📸 Download PNG Card</button>
-        <button class="btn sec" onclick="copyShareCardUrl()">🔗 Copy ?card= URL</button>
-        <button class="btn sec" onclick="nativeShareWrapped()">📤 Mobile Share</button>
+        <button class="btn" onclick="copyWrappedStats()">Copy Stats</button>
+        <button class="btn gold" onclick="downloadPngCard()">Download PNG Card</button>
+        <button class="btn sec" onclick="copyShareCardUrl()">Copy Profile Link</button>
+        <button class="btn sec" onclick="nativeShareWrapped()">Mobile Share</button>
       </div>
     </div>
   </div>
 
   <div class="modal-bg" id="rouletteModal" role="dialog" aria-modal="true" aria-label="Random Game Roulette">
     <div class="modal" style="max-width:340px;text-align:center;">
-      <h2 style="margin-top:0;">🎲 Picking Random Game...</h2>
+      <h2 style="margin-top:0;">Picking Random Game...</h2>
       <div id="rouletteIcon" style="font-size:64px;margin:14px 0;">🕹️</div>
       <div id="rouletteName" style="font-size:19px;font-weight:800;">Spinning!</div>
     </div>
@@ -1262,13 +1429,13 @@
   <div class="modal-bg" id="codeModal" role="dialog" aria-modal="true" aria-label="Live Source Code Viewer">
     <div class="modal" style="max-width:760px;">
       <div class="modal-head">
-        <h2>&lt;/&gt; Live Source Code</h2>
+        <h2>Live Source Code</h2>
         <button class="close-x" onclick="closeModal('codeModal')">&times;</button>
       </div>
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
         <span id="codeMeta" style="font-size:12px;color:var(--muted);"></span>
         <div class="row-flex">
-          <button class="btn sm" onclick="copyFetchedCode()">📋 Copy Code</button>
+          <button class="btn sm" onclick="copyFetchedCode()">Copy Code</button>
           <a class="btn sec sm" id="btnOpenRawGh" href="#" target="_blank" rel="noopener noreferrer">View on GitHub</a>
         </div>
       </div>
@@ -1276,7 +1443,7 @@
     </div>
   </div>
 
-  <div class="modal-bg" id="versionModal" role="dialog" aria-modal="true" aria-label="Version History">
+  <div class="modal-bg" id="versionModal" role="dialog" aria-modal="true" aria-label="Changelog">
     <div class="modal">
       <div class="modal-head">
         <h2>🆕 Changelog &amp; Improvements</h2>
@@ -1295,9 +1462,9 @@
       <p style="font-size:13px;line-height:1.55;margin-top:0;">
         <strong>Single-Page Vanilla JS Console:</strong> Runs standalone games on top of a custom OOP <code>codehs.js</code> canvas graphics layer with 60 FPS <code>requestAnimationFrame</code> rendering, normalized mouse/touch/Gamepad/mobile-keyboard input, procedural Web Audio synthesis, offscreen <code>&lt;canvas&gt;</code> PNG trading card generation, and a zero-server <code>localStorage</code> engine.
       </p>
-      <strong>🧪 System Self-Check</strong> (<span id="storageBytesText">0 B</span> used)
+      <strong>System Self-Check</strong> (<span id="storageBytesText">0 B</span> used)
       <div id="diagGrid" style="margin:8px 0 12px;"></div>
-      <strong>🧪 Test Unlisted Game File or Generate <code>GAMES</code> Entry</strong>
+      <strong>Test Unlisted Game File or Generate <code>GAMES</code> Entry</strong>
       <div class="row-flex" style="margin:6px 0;">
         <input class="input" id="unlistedInput" placeholder="Test .js (e.g. pong.js)" style="width:155px;">
         <button class="btn sec sm" onclick="launchUnlisted()">Run .js</button>
@@ -1310,8 +1477,48 @@
         <button class="btn sm" onclick="genGameSnippet()">Generate</button>
       </div>
       <pre class="code-pre" id="snippetOutput" style="max-height:65px;margin-bottom:10px;">Fill fields above to generate a GAMES entry.</pre>
-      <strong>🔍 Live Save Schema</strong>
+      <strong>Live Save Schema</strong>
       <pre class="code-pre" id="jsonSchemaViewer" style="max-height:130px;"></pre>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="helpModal" role="dialog" aria-modal="true" aria-label="Help and Site Guide">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>❓ Help &amp; Complete Site Guide</h2>
+        <button class="close-x" onclick="closeModal('helpModal')">&times;</button>
+      </div>
+      <div style="font-size:13px;line-height:1.65;">
+        <p style="margin-top:0;">Everything you need to know about using <strong>Play JS Games</strong>:</p>
+        <div class="shop-item" style="margin-bottom:8px;">
+          <strong>1. Earning Coins &amp; Leveling Up</strong>
+          <span>Every 60 seconds of active play (moving mouse, tapping, or typing) earns <strong>1 Coin + 60 XP</strong>. If you switch tabs or go idle for 25 seconds, the timer pauses automatically. Playing today's <strong>2x Game</strong> doubles coins!</span>
+        </div>
+        <div class="shop-item" style="margin-bottom:8px;">
+          <strong>2. Daily Password Jackpot</strong>
+          <span>Solving <em>Guess The Password</em> is a special Daily Task. Once you crack the answer for the day, click <strong>I Solved It!</strong> above the canvas to earn <strong>125 Coins</strong>—enough for the top item in every Shop section.</span>
+        </div>
+        <div class="shop-item" style="margin-bottom:8px;">
+          <strong>3. Player Backpack &amp; Shop</strong>
+          <span>Click the <strong>Explorer with a Backpack</strong> on the right side of the home screen to inspect all your stats and equip anything you've bought. Visit the <strong>Shop</strong> to unlock Avatar Rings, Themes, Synth Music, Tab Logos, Streak Shields, and 2x XP Boosters.</span>
+        </div>
+        <div class="shop-item" style="margin-bottom:8px;">
+          <strong>4. Short Challenge Codes</strong>
+          <span>Click <strong>Challenge</strong> on any game to generate a unique short code (like <code>C0-500-4K9A</code>) and link. Paste a friend's code into the <strong>Enter Challenge Code</strong> box on Home or inside a game. Each code can only be used once.</span>
+        </div>
+        <div class="shop-item" style="margin-bottom:8px;">
+          <strong>5. Playing on Phone or Tablet</strong>
+          <span>Under any game, use the <strong>Type guess or letters here...</strong> bar + <strong>Send / Enter</strong>, or open the <strong>On-Screen Keypad</strong> for Arrow keys, Space, Backspace, and Enter. Use <strong>Lock Page Scroll</strong> if swiping moves the page.</span>
+        </div>
+        <div class="shop-item" style="margin-bottom:8px;">
+          <strong>6. Universal Search Bar</strong>
+          <span>Type anything into the top search bar to find games, shop items, trophies, or help topics—or type commands like <code>&gt;shop</code>, <code>&gt;backpack</code>, <code>&gt;help</code>, or <code>&gt;wrapped</code>.</span>
+        </div>
+        <div class="shop-item">
+          <strong>7. Study Focus Lock</strong>
+          <span>Open <strong>Terms &amp; School Policy</strong> to start a 10m or 25m <strong>Study Focus Lock</strong>. It locks the entire website behind a focus screen until your timer finishes.</span>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -1331,23 +1538,23 @@
         <strong>MIT License &amp; AS-IS Disclaimer:</strong> Licensed under the MIT License. Software is provided "AS IS", without warranty of any kind, express or implied.
       </p>
       <div class="row-flex" style="border-top:1px solid var(--border);padding-top:10px;">
-        <strong style="font-size:12.5px;">📚 Optional Self-Lock Study Focus Timer:</strong>
-        <button class="btn sm sec" onclick="startStudyLock(10)">🔒 10m Focus Lock</button>
-        <button class="btn sm sec" onclick="startStudyLock(25)">🔒 25m Focus Lock</button>
+        <strong style="font-size:12.5px;">Full-Screen Study Focus Lock:</strong>
+        <button class="btn sm sec" onclick="startStudyLock(10)">Lock 10 Minutes</button>
+        <button class="btn sm sec" onclick="startStudyLock(25)">Lock 25 Minutes</button>
       </div>
     </div>
   </div>
 
   <div class="modal-bg" id="shortcutsModal" role="dialog" aria-modal="true" aria-label="Keyboard and Gamepad Shortcuts">
     <div class="modal" style="max-width:460px;">
-      <div class="modal-head"><h2>⌨️ Shortcuts &amp; Controls</h2><button class="close-x" onclick="closeModal('shortcutsModal')">&times;</button></div>
+      <div class="modal-head"><h2>Keyboard &amp; Gamepad Shortcuts</h2><button class="close-x" onclick="closeModal('shortcutsModal')">&times;</button></div>
       <div style="font-size:13px;line-height:1.7;">
-        • <code>Ctrl+K</code> / <code>Cmd+K</code>: Focus Search or run <code>&gt;shop</code>, <code>&gt;wrapped</code>, <code>&gt;code</code><br>
+        • <code>Ctrl+K</code> / <code>Cmd+K</code>: Focus Search or run <code>&gt;shop</code>, <code>&gt;help</code>, <code>&gt;backpack</code><br>
         • <code>1</code>–<code>9</code>: Launch game card from Home screen<br>
         • <code>Esc</code>: Close open modal or return to Home menu<br>
         • <code>P</code>: Pause / Unpause active game &amp; coin timer<br>
         • <code>Shift+H</code> or <code>Shift+B</code>: Toggle Portfolio Overview Mode<br>
-        • <code>↑↑↓↓←→←→BA</code>: Secret Retro Matrix Theme + 10 🪙<br>
+        • <code>↑↑↓↓←→←→BA</code>: Secret Retro Matrix Theme + 10 Coins<br>
         • <strong>Gamepad:</strong> D-Pad/Stick navigates tiles, Button A launches
       </div>
     </div>
@@ -1355,66 +1562,76 @@
 
   <div class="modal-bg" id="installModal" role="dialog" aria-modal="true" aria-label="Install App Guide">
     <div class="modal" style="max-width:460px;">
-      <div class="modal-head"><h2>📲 Install Play JS Games</h2><button class="close-x" onclick="closeModal('installModal')">&times;</button></div>
+      <div class="modal-head"><h2>Install Play JS Games</h2><button class="close-x" onclick="closeModal('installModal')">&times;</button></div>
       <div id="installGuideBody" style="font-size:13px;line-height:1.6;"></div>
     </div>
   </div>
 
   <div class="modal-bg" id="sharedCardModal" role="dialog" aria-modal="true" aria-label="Shared Player Card">
     <div class="modal" style="max-width:420px;text-align:center;">
-      <div class="modal-head"><h2>🪪 Shared Gamer Card</h2><button class="close-x" onclick="closeModal('sharedCardModal')">&times;</button></div>
+      <div class="modal-head"><h2>Shared Gamer Card</h2><button class="close-x" onclick="closeModal('sharedCardModal')">&times;</button></div>
       <div id="sharedCardBody"></div>
     </div>
   </div>
 
   <script>
-    const APP_VERSION = "v1.6";
+    const APP_VERSION = "v1.7";
     const GAMES = [
-      { file: "cookie-clicker.js", name: "Cookie Clicker", icon: "🍪", category: "featured arcade", badge: "★ Featured", featured: true, needsKeyboard: false, algo: "Exponential Scaling O(1)", controls: "Click or tap the cookie and buy upgrades." },
-      { file: "free-draw.js", name: "Free Draw", icon: "🎨", category: "featured arcade", badge: "★ Featured", featured: true, needsKeyboard: false, algo: "2D Canvas Stroke State", controls: "Click/drag or touch to paint on the canvas." },
-      { file: "guess-number.js", name: "Guess The Number", icon: "🔢", category: "puzzle", badge: "Puzzle", featured: false, needsKeyboard: true, algo: "Binary Search O(log n)", controls: "Type digits + Enter (use Phone Keyboard on mobile)." },
-      { file: "coin-flip.js", name: "Coin Flip Game", icon: "🪙", category: "arcade", badge: "Arcade", featured: false, needsKeyboard: false, algo: "Uniform PRNG Distribution", controls: "Click or tap to flip and track win streaks." },
-      { file: "guess-password.js", name: "Guess The Password", icon: "🔐", category: "puzzle", badge: "Puzzle", featured: false, needsKeyboard: true, algo: "String Prefix Validation", controls: "Type guesses + Enter / Backspace." }
+      { file: "cookie-clicker.js", name: "Cookie Clicker", icon: "🍪", category: "featured arcade", badge: "Featured", featured: true, needsKeyboard: false, algo: "Exponential Scaling", desc: "Incremental clicker: bake cookies, buy upgrades, and scale production.", controls: "Click or tap the cookie and buy upgrades." },
+      { file: "free-draw.js", name: "Free Draw", icon: "🎨", category: "featured arcade", badge: "Featured", featured: true, needsKeyboard: false, algo: "2D Canvas Sketching", desc: "Creative studio: draw freely on the HTML5 canvas with mouse or touch.", controls: "Click/drag or touch to paint on the canvas." },
+      { file: "guess-number.js", name: "Guess The Number", icon: "🔢", category: "puzzle", badge: "Puzzle", featured: false, needsKeyboard: true, algo: "Binary Search Logic", desc: "Deduction puzzle: narrow down the secret number in as few guesses as possible.", controls: "Type digits + Enter (or use the text bar / keypad below)." },
+      { file: "coin-flip.js", name: "Coin Flip Game", icon: "🪙", category: "arcade", badge: "Arcade", featured: false, needsKeyboard: false, algo: "Random Probability", desc: "Luck & odds game: predict heads or tails and build a winning streak.", controls: "Click, tap, or press Enter to flip the coin." },
+      { file: "guess-password.js", name: "Guess The Password", icon: "🔐", category: "puzzle", badge: "Daily Task", featured: false, needsKeyboard: true, algo: "Daily Codebreaker", desc: "Daily Jackpot: crack the password once per day for 125 Bonus Coins!", controls: "Type characters + Enter / Backspace (or use Phone Keyboard below)." }
     ];
 
     const RINGS = [
-      { id: "blue", name: "Blue Ring", color: "#3b82f6", cost: 0 },
-      { id: "emerald", name: "Emerald Glow", color: "#10b981", cost: 8 },
-      { id: "purple", name: "Cyber Purple", color: "#a855f7", cost: 12 },
-      { id: "gold", name: "Champion Gold", color: "#f59e0b", cost: 18 }
+      { id: "blue", name: "Blue Ring", color: "#3b82f6", cost: 0, desc: "Clean starter blue ring around your avatar." },
+      { id: "emerald", name: "Emerald Glow", color: "#10b981", cost: 8, desc: "Bright emerald neon glow around your avatar." },
+      { id: "purple", name: "Cyber Purple", color: "#a855f7", cost: 12, desc: "Vibrant purple console ring frame." },
+      { id: "gold", name: "Champion Gold", color: "#f59e0b", cost: 18, desc: "Prestigious gold champion avatar border." },
+      { id: "crimson", name: "Crimson Inferno", color: "#ef4444", cost: 24, desc: "Fiery red competitive border." },
+      { id: "aurora", name: "Prismatic Cyan", color: "#06b6d4", cost: 30, desc: "Ultra-bright cyan aurora ring." }
     ];
 
     const THEMES = [
-      { id: "navy", name: "Console Navy", grad: "linear-gradient(-45deg,#0f172a,#1e3a8a,#0f766e,#312e81)", cost: 0 },
-      { id: "green", name: "Console Green", grad: "linear-gradient(-45deg,#052e16,#065f46,#10b981,#0f172a)", cost: 8 },
-      { id: "sunset", name: "Sunset Glow", grad: "linear-gradient(-45deg,#7c2d12,#db2777,#f59e0b,#4c1d95)", cost: 10 },
-      { id: "space", name: "Midnight Space", grad: "linear-gradient(-45deg,#020617,#1e1b4b,#312e81,#0f172a)", cost: 12 },
-      { id: "neon", name: "Cyber Neon", grad: "linear-gradient(-45deg,#090d16,#be185d,#06b6d4,#4f46e5)", cost: 15 },
-      { id: "royal", name: "Royal Gold", grad: "linear-gradient(-45deg,#1c1917,#78350f,#d97706,#292524)", cost: 22 },
-      { id: "matrix", name: "Retro Matrix", grad: "linear-gradient(-45deg,#021a08,#052e16,#166534,#000000)", cost: 999, secret: true }
+      { id: "navy", name: "Console Navy", grad: "linear-gradient(-45deg,#0f172a,#1e3a8a,#0f766e,#312e81)", cost: 0, desc: "Default deep navy and teal gradient." },
+      { id: "green", name: "Console Green", grad: "linear-gradient(-45deg,#052e16,#065f46,#10b981,#0f172a)", cost: 8, desc: "Classic green console dashboard gradient." },
+      { id: "sunset", name: "Sunset Glow", grad: "linear-gradient(-45deg,#7c2d12,#db2777,#f59e0b,#4c1d95)", cost: 10, desc: "Warm sunset orange, pink, and violet sky." },
+      { id: "space", name: "Midnight Space", grad: "linear-gradient(-45deg,#020617,#1e1b4b,#312e81,#0f172a)", cost: 12, desc: "Deep cosmic indigo night backdrop." },
+      { id: "arctic", name: "Arctic Frost", grad: "linear-gradient(-45deg,#0c4a6e,#0284c7,#38bdf8,#0f172a)", cost: 14, desc: "Crisp icy blue winter gradient." },
+      { id: "neon", name: "Cyber Neon", grad: "linear-gradient(-45deg,#090d16,#be185d,#06b6d4,#4f46e5)", cost: 15, desc: "High-energy synthwave magenta & cyan." },
+      { id: "ember", name: "Volcano Ember", grad: "linear-gradient(-45deg,#450a0a,#991b1b,#ea580c,#1c1917)", cost: 20, desc: "Smoldering red and volcanic orange." },
+      { id: "royal", name: "Royal Gold", grad: "linear-gradient(-45deg,#1c1917,#78350f,#d97706,#292524)", cost: 22, desc: "Luxury dark bronze and gold gradient." },
+      { id: "matrix", name: "Retro Matrix", grad: "linear-gradient(-45deg,#021a08,#052e16,#166534,#000000)", cost: 999, secret: true, desc: "Secret hacker green unlocked via Konami Code." }
     ];
 
     const MUSIC_TRACKS = [
-      { id: "silent", name: "Silent", cost: 0 },
-      { id: "lofi", name: "Chill Lo-Fi", cost: 0 },
-      { id: "8bit", name: "8-Bit Arcade", cost: 10 },
-      { id: "synth", name: "Synthwave", cost: 15 }
+      { id: "silent", name: "Silent", cost: 0, desc: "No background music." },
+      { id: "lofi", name: "Chill Lo-Fi", cost: 0, desc: "Soft sine-wave study chords." },
+      { id: "8bit", name: "8-Bit Arcade", cost: 10, desc: "Classic retro square-wave chiptune loop." },
+      { id: "space", name: "Space Ambient", cost: 12, desc: "Dreamy floating cosmic arpeggios." },
+      { id: "synth", name: "Synthwave", cost: 15, desc: "Driving retro sawtooth bassline." },
+      { id: "boss", name: "Cyber Boss", cost: 18, desc: "Fast high-intensity boss battle synth." },
+      { id: "jazz", name: "Retro Jazz", cost: 20, desc: "Smooth walking bass and warm tones." },
+      { id: "victory", name: "Victory Chiptune", cost: 25, desc: "Upbeat adventure anthem loop." }
     ];
 
     const LOGOS = [
-      { id: "arcade", icon: "🕹️", name: "Arcade", cost: 0 },
-      { id: "controller", icon: "🎮", name: "Controller", cost: 0 },
-      { id: "alien", icon: "👾", name: "Alien", cost: 6 },
-      { id: "rocket", icon: "🚀", name: "Rocket", cost: 8 },
-      { id: "crown", icon: "👑", name: "Crown", cost: 14 },
-      { id: "flame", icon: "🔥", name: "Flame", cost: 16 },
-      { id: "custom", icon: "✨", name: "Any Emoji", cost: 35 }
+      { id: "arcade", icon: "🕹️", name: "Arcade", cost: 0, desc: "Classic arcade joystick icon." },
+      { id: "controller", icon: "🎮", name: "Controller", cost: 0, desc: "Modern console controller icon." },
+      { id: "alien", icon: "👾", name: "Alien", cost: 6, desc: "Retro pixel space invader icon." },
+      { id: "rocket", icon: "🚀", name: "Rocket", cost: 8, desc: "Space launch rocket icon." },
+      { id: "crown", icon: "👑", name: "Crown", cost: 14, desc: "Royal champion crown icon." },
+      { id: "flame", icon: "🔥", name: "Flame", cost: 16, desc: "Hot streak flame icon." },
+      { id: "diamond", icon: "💎", name: "Diamond", cost: 20, desc: "Sparkling diamond prestige icon." },
+      { id: "trophy", icon: "🏆", name: "Trophy", cost: 24, desc: "Golden arcade winner trophy." },
+      { id: "custom", icon: "✨", name: "Any Emoji", cost: 35, desc: "Unlocks input to use any emoji as your tab logo." }
     ];
 
     const TROPHIES = [
       { id: "first", icon: "🚀", name: "First Boot", desc: "Launch your first JS game" },
       { id: "explorer", icon: "🧭", name: "Full Catalog", desc: "Play all 5 core games" },
-      { id: "chatter", icon: "🪙", name: "Minute Earner", desc: "Earn your first active token" },
+      { id: "chatter", icon: "🪙", name: "Minute Earner", desc: "Earn your first active coin" },
       { id: "streak3", icon: "🔥", name: "3-Day Grinder", desc: "Reach a 3-day login streak" },
       { id: "crate", icon: "🎲", name: "Lucky Pull", desc: "Open a Mystery Crate" },
       { id: "konami", icon: "🕶️", name: "Matrix Hacker", desc: "Enter the secret Konami Code" },
@@ -1423,6 +1640,7 @@
     ];
 
     const VERSION_HISTORY = [
+      { v: "v1.7", title: "Backpack, Short Challenge Codes & Universal Search", notes: "Added clickable Explorer Backpack with stats & owned items, unique non-repeating Challenge Codes, full-screen Study Lock, Page Scroll Lock, 8 synth tracks, Help Guide, and Daily Password 125-coin Jackpot." },
       { v: "v1.6", title: "Console Dashboard, Shop & Wrapped", notes: "Added search bar in header, clean game stage, W3C Gamepad navigation, procedural Web Audio + waveform, PNG Trading Card, and School AUP Shield." },
       { v: "v1.5", title: "Cross-Device Mobile Controls", notes: "Added synthetic mobile keyboard bridge, on-screen D-Pad, and canvas scroll-lock for touchscreens." },
       { v: "v1.4", title: "Live Source Viewer & Error Catcher", notes: "Added syntax-highlighted code viewer and runtime error catching." },
@@ -1436,19 +1654,10 @@
     const memStore = {};
 
     function lsGet(k) {
-      try {
-        return localStorage.getItem(k);
-      } catch (e) {
-        return memStore[k] || null;
-      }
+      try { return localStorage.getItem(k); } catch (e) { return memStore[k] || null; }
     }
-
     function lsSet(k, v) {
-      try {
-        localStorage.setItem(k, v);
-      } catch (e) {
-        memStore[k] = v;
-      }
+      try { localStorage.setItem(k, v); } catch (e) { memStore[k] = v; }
     }
 
     function defaultState() {
@@ -1463,8 +1672,10 @@
         xp: 0,
         streak: 1,
         streakShields: 0,
+        xpBoostMins: 0,
         lastLogin: "",
         lastClaim: "",
+        lastPasswordClaim: "",
         sfxOn: true,
         musicId: "silent",
         tempo: 1,
@@ -1489,6 +1700,7 @@
         bestHistory: {},
         rivals: {},
         notes: {},
+        usedChallengeCodes: [],
         trophies: [],
         questsDate: "",
         questSwappedDate: "",
@@ -1604,13 +1816,18 @@
     const SCALES = {
       lofi: [261.6, 329.6, 392, 493.9, 329.6, 392, 440, 392],
       "8bit": [523, 659, 784, 659, 880, 784, 659, 587],
-      synth: [130.8, 130.8, 196, 174.6, 155.6, 155.6, 233.1, 196]
+      space: [220, 277.2, 329.6, 440, 493.9, 440, 329.6, 277.2],
+      synth: [130.8, 130.8, 196, 174.6, 155.6, 155.6, 233.1, 196],
+      boss: [146.8, 174.6, 220, 207.6, 196, 174.6, 164.8, 220],
+      jazz: [196, 246.9, 293.6, 349.2, 329.6, 293.6, 246.9, 220],
+      victory: [392, 493.9, 587.3, 783.9, 659.2, 783.9, 987.7, 783.9]
     };
 
     function startMusicLoop() {
       clearInterval(musicTimer);
       if (state.musicId === "silent") return;
-      const ms = Math.round(320 / (state.tempo || 1));
+      const baseMs = state.musicId === "boss" ? 210 : state.musicId === "space" ? 420 : 320;
+      const ms = Math.round(baseMs / (state.tempo || 1));
       musicTimer = setInterval(() => {
         if (document.hidden || !audioCtx || audioCtx.state !== "running") return;
         const seq = SCALES[state.musicId] || SCALES.lofi;
@@ -1619,7 +1836,11 @@
         try {
           const o = audioCtx.createOscillator();
           const g = audioCtx.createGain();
-          o.type = state.musicId === "8bit" ? "square" : state.musicId === "synth" ? "sawtooth" : "sine";
+          o.type = (state.musicId === "8bit" || state.musicId === "victory")
+            ? "square"
+            : (state.musicId === "synth" || state.musicId === "boss")
+              ? "sawtooth"
+              : "sine";
           o.frequency.setValueAtTime(f, audioCtx.currentTime);
           g.gain.setValueAtTime(0.035, audioCtx.currentTime);
           g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.25);
@@ -1636,11 +1857,9 @@
       if (c) {
         const ctx = c.getContext("2d");
         ctx.clearRect(0, 0, c.width, c.height);
-        const bars = 10;
+        const bars = 9;
         const data = analyser ? new Uint8Array(analyser.frequencyBinCount) : null;
-        if (data && state.musicId !== "silent") {
-          analyser.getByteFrequencyData(data);
-        }
+        if (data && state.musicId !== "silent") analyser.getByteFrequencyData(data);
         for (let i = 0; i < bars; i++) {
           const v = (data && state.musicId !== "silent") ? Math.max(3, (data[i % data.length] / 255) * 18) : 3;
           ctx.fillStyle = state.musicId === "silent" ? "#475569" : (state.accentUnlocked ? state.accent : "#3b82f6");
@@ -1658,12 +1877,13 @@
       el.classList.add("show");
       if (chime) playChime("click");
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove("show"), 2800);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 3000);
     }
 
     function addRewards(tok, baseXp, reason) {
       const oldLvl = getLevelInfo(state.xp).lvl;
-      const xpGain = Math.round(baseXp * getStreakMult());
+      const boostMult = state.xpBoostMins > 0 ? 2 : 1;
+      const xpGain = Math.round(baseXp * getStreakMult() * boostMult);
       state.tokens += tok;
       state.lifetimeTokens += tok;
       state.xp += xpGain;
@@ -1673,10 +1893,11 @@
         playChime("trophy");
         showToast(`Level Up! Reached LVL ${newLvl}${newLvl % 5 === 0 ? " (Milestone!)" : ""}`, "⬆️", false);
       } else if (reason) {
-        showToast(`${reason} (+${tok} 🪙, +${xpGain} XP)`, "🪙", false);
+        showToast(`${reason} (+${tok} Coins, +${xpGain} XP)`, "🪙", false);
       }
       saveState();
       updateNavbar();
+      if (!isPlaying) renderHomeExtras();
     }
 
     function unlockTrophy(id) {
@@ -1704,7 +1925,7 @@
         } else if (state.lastLogin) {
           if (state.streakShields > 0 && state.streak > 1) {
             state.streakShields -= 1;
-            setTimeout(() => showToast("🛡️ Streak Shield protected your streak!", "🛡️"), 500);
+            setTimeout(() => showToast("Streak Shield protected your streak!", "🛡️"), 500);
           } else {
             state.streak = 1;
           }
@@ -1733,7 +1954,7 @@
         { id: "q2games", text: "Play 2 different games today", prog: Math.min(2, state.dailyGames.length), target: 2, reward: 2 },
         { id: "q2min", text: "Play actively for 2 minutes today", prog: Math.min(120, state.dailySec), target: 120, fmt: "s", reward: 3 },
         { id: "qgotd", text: `Play today's 2x Game (${gotd.name})`, prog: state.dailyGames.includes(gotd.file) ? 1 : 0, target: 1, reward: 2 },
-        { id: "qbest", text: "Save a Personal Best in any game", prog: Object.keys(state.bestScores).length > 0 ? 1 : 0, target: 1, reward: 2 }
+        { id: "qpass", text: "Solve today's Guess The Password Daily Task", prog: state.lastPasswordClaim === getTodayStr() ? 1 : 0, target: 1, reward: 5 }
       ];
     }
 
@@ -1772,6 +1993,19 @@
       addRewards(bonus, 50, "Daily Streak Claimed");
       playChime("coin");
       renderHomeExtras();
+    }
+
+    function claimDailyPasswordJackpot() {
+      const today = getTodayStr();
+      if (state.lastPasswordClaim === today) {
+        showToast("Already claimed today's Password Jackpot! Come back tomorrow.", "🔐");
+        return;
+      }
+      state.lastPasswordClaim = today;
+      addRewards(125, 300, "Daily Password Jackpot");
+      playChime("trophy");
+      document.getElementById("btnClaimPasswordWin").disabled = true;
+      document.getElementById("btnClaimPasswordWin").textContent = "Claimed Today (125 Coins)";
     }
 
     function applyAppearance() {
@@ -1814,6 +2048,7 @@
       document.getElementById("navXpText").textContent = state.xp + " XP";
       document.getElementById("navXpFill").style.width = info.pct + "%";
       document.getElementById("navTokens").textContent = state.tokens;
+
       const mb = document.getElementById("streakMultBadge");
       const mult = getStreakMult();
       if (mult > 1) {
@@ -1822,9 +2057,17 @@
       } else {
         mb.classList.add("hidden");
       }
+      const xb = document.getElementById("xpBoostBadge");
+      if (state.xpBoostMins > 0) {
+        xb.textContent = `2x XP (${state.xpBoostMins}m)`;
+        xb.classList.remove("hidden");
+      } else {
+        xb.classList.add("hidden");
+      }
+
       const tr = MUSIC_TRACKS.find(m => m.id === state.musicId) || MUSIC_TRACKS[0];
       document.getElementById("btnMusic").textContent = "🎵 " + tr.name;
-      document.getElementById("btnSfx").textContent = state.sfxOn ? "🔊" : "🔇";
+      document.getElementById("btnSfx").textContent = state.sfxOn ? "🔊 SFX On" : "🔇 Muted";
     }
 
     let activeCategory = "all";
@@ -1841,13 +2084,17 @@
       document.getElementById("btnPlayGotd").onclick = () => launchGame(gotd.file);
 
       document.getElementById("streakVal").textContent = state.streak;
-      document.getElementById("shieldCountBadge").textContent = state.streakShields > 0 ? `• 🛡️ x${state.streakShields}` : "";
+      document.getElementById("shieldCountBadge").textContent = state.streakShields > 0 ? `• ${state.streakShields} Shield` : "";
       const claimBtn = document.getElementById("btnClaimDaily");
       const claimed = state.lastClaim === getTodayStr();
       claimBtn.disabled = claimed;
-      claimBtn.textContent = claimed ? "✅ Claimed" : `Claim +${Math.min(5, 1 + state.streak)} 🪙`;
+      claimBtn.textContent = claimed ? "Claimed Today" : `Claim +${Math.min(5, 1 + state.streak)} Coins`;
 
-      document.getElementById("recentTrophiesStrip").textContent = `🏆 ${state.trophies.length}/${TROPHIES.length} Trophies Unlocked`;
+      document.getElementById("recentTrophiesStrip").textContent = `${state.trophies.length}/${TROPHIES.length} Trophies Unlocked`;
+
+      const ownedCount = state.ownedRings.length + state.ownedThemes.length + state.ownedMusic.length + state.ownedLogos.length;
+      const info = getLevelInfo(state.xp);
+      document.getElementById("sideBackpackSummary").innerHTML = `${info.rank} • LVL ${info.lvl}<br>${state.tokens} Coins • ${ownedCount} Items Owned`;
     }
 
     let visibleGames = [];
@@ -1860,7 +2107,7 @@
         if (activeCategory === "puzzle" && !g.category.includes("puzzle")) return false;
         if (activeCategory === "arcade" && !g.category.includes("arcade")) return false;
         if (q && !q.startsWith(">")) {
-          return g.name.toLowerCase().includes(q) || g.category.includes(q) || g.algo.toLowerCase().includes(q);
+          return g.name.toLowerCase().includes(q) || g.category.includes(q) || g.desc.toLowerCase().includes(q);
         }
         return true;
       });
@@ -1874,9 +2121,9 @@
         const best = state.bestScores[g.file];
         const isDaily = g.file === gotd.file;
         const badgeHtml = isDaily
-          ? '<span class="badge featured">🌟 2x Today</span>'
+          ? '<span class="badge featured">2x Coins Today</span>'
           : g.featured
-            ? '<span class="badge featured">★ Featured</span>'
+            ? '<span class="badge featured">Featured</span>'
             : `<span class="badge">${g.badge}</span>`;
 
         const card = document.createElement("div");
@@ -1889,13 +2136,13 @@
               ${badgeHtml}
             </div>
             <div class="card-title">${g.name}</div>
-            <div class="card-sub">${g.controls}</div>
-            ${best ? `<div style="margin-top:6px;"><span class="badge best">🏅 Best: ${escHtml(best)}</span></div>` : ""}
+            <div class="card-sub">${g.desc}</div>
+            ${best ? `<div style="margin-top:6px;"><span class="badge best">Best: ${escHtml(best)}</span></div>` : ""}
           </div>
           <div class="card-actions">
-            <button class="btn sm" style="flex:1;justify-content:center;" onclick="launchGame('${g.file}')">▶ Play</button>
-            <button class="icon-only ${isFav ? "fav-on" : ""}" onclick="toggleFavorite('${g.file}')" title="Favorite">${isFav ? "★" : "☆"}</button>
-            <button class="icon-only" onclick="copyChallengeUrl('${g.file}')" title="Challenge Friend">⚔️</button>
+            <button class="btn sm" style="flex:1;justify-content:center;" onclick="launchGame('${g.file}')">Play</button>
+            <button class="icon-only ${isFav ? "fav-on" : ""}" onclick="toggleFavorite('${g.file}')" title="Favorite this game">${isFav ? "★ Fav" : "☆ Fav"}</button>
+            <button class="icon-only" onclick="copyChallengeUrl('${g.file}')" title="Create Challenge Code">Challenge</button>
           </div>
         `;
         grid.appendChild(card);
@@ -1904,9 +2151,107 @@
       for (let i = 0; i < 2; i++) {
         const c = document.createElement("div");
         c.className = "game-card coming-card";
-        c.innerHTML = `<div style="font-size:26px;">🚧</div><div style="font-weight:800;">Coming Soon</div>`;
+        c.innerHTML = `<div style="font-size:26px;">🚧</div><div style="font-weight:800;">Coming Soon</div><div style="font-size:11.5px;color:var(--muted);">Ready for new JS games</div>`;
         grid.appendChild(c);
       }
+    }
+
+    function renderGlobalSearch(query) {
+      const box = document.getElementById("globalSearchResults");
+      const q = query.trim().toLowerCase();
+      if (!q || q.startsWith(">")) {
+        box.classList.add("hidden");
+        return;
+      }
+      const hits = [];
+      GAMES.forEach(g => {
+        if (g.name.toLowerCase().includes(q) || g.desc.toLowerCase().includes(q) || g.category.includes(q)) {
+          hits.push({ label: `Game: ${g.icon} ${g.name}`, tag: "Play", fn: () => launchGame(g.file) });
+        }
+      });
+      [...RINGS, ...THEMES, ...MUSIC_TRACKS, ...LOGOS].forEach(it => {
+        if (!it.secret && (it.name.toLowerCase().includes(q) || (it.desc && it.desc.toLowerCase().includes(q)))) {
+          hits.push({ label: `Shop: ${it.name}`, tag: `${it.cost} Coins`, fn: () => openModal("shopModal") });
+        }
+      });
+      TROPHIES.forEach(t => {
+        if (t.name.toLowerCase().includes(q) || t.desc.toLowerCase().includes(q)) {
+          hits.push({ label: `Trophy: ${t.icon} ${t.name}`, tag: "Quests", fn: () => openModal("questsModal") });
+        }
+      });
+      const pages = [
+        { k: "backpack inventory owned stats", label: "Explorer Backpack (Stats & Owned Items)", tag: "Open", fn: () => openModal("backpackModal") },
+        { k: "help guide how to coins keyboard challenge", label: "Help & Site Guide", tag: "Help", fn: () => openModal("helpModal") },
+        { k: "wrapped stats summary png card", label: "Arcade Wrapped & PNG Card", tag: "Stats", fn: () => openModal("wrappedModal") },
+        { k: "terms policy school privacy mit license study lock", label: "Terms, MIT License & School Policy", tag: "Policy", fn: () => openModal("termsModal") },
+        { k: "architecture diagnostics codehs code test", label: "CS Architecture & Diagnostics", tag: "CS", fn: () => openModal("archModal") },
+        { k: "version history changelog updates", label: "Changelog & Updates", tag: "Docs", fn: () => openModal("versionModal") }
+      ];
+      pages.forEach(p => {
+        if (p.k.includes(q) || p.label.toLowerCase().includes(q)) {
+          hits.push({ label: p.label, tag: p.tag, fn: p.fn });
+        }
+      });
+
+      if (!hits.length) {
+        box.innerHTML = `<div class="search-hit" style="color:var(--muted);">No matches found for "${escHtml(q)}"</div>`;
+      } else {
+        box.innerHTML = "";
+        hits.slice(0, 8).forEach(h => {
+          const d = document.createElement("div");
+          d.className = "search-hit";
+          d.innerHTML = `<span>${escHtml(h.label)}</span><span class="badge">${escHtml(h.tag)}</span>`;
+          d.onclick = () => {
+            box.classList.add("hidden");
+            h.fn();
+          };
+          box.appendChild(d);
+        });
+      }
+      box.classList.remove("hidden");
+    }
+
+    function renderBackpackModal() {
+      const info = getLevelInfo(state.xp);
+      const mins = Math.floor(state.totalPlaySec / 60);
+      const stats = [
+        ["Gamertag", state.gamertag],
+        ["Rank & Level", `${info.rank} (LVL ${info.lvl})`],
+        ["Coins & XP", `${state.tokens} Coins • ${state.xp} XP`],
+        ["Login Streak", `${state.streak} Days (${state.streakShields} Shields)`],
+        ["Total Playtime", `${mins} min (${state.launched} launches)`],
+        ["Trophies", `${state.trophies.length} / ${TROPHIES.length} Unlocked`]
+      ];
+      const sg = document.getElementById("backpackStatsGrid");
+      sg.innerHTML = "";
+      stats.forEach(([k, v]) => {
+        const d = document.createElement("div");
+        d.className = "shop-item";
+        d.innerHTML = `<div style="font-size:11px;color:var(--muted);">${k}</div><div style="font-size:14px;font-weight:800;">${escHtml(v)}</div>`;
+        sg.appendChild(d);
+      });
+
+      const ig = document.getElementById("backpackItemsGrid");
+      ig.innerHTML = "";
+      const addBackpackItems = (cat, items, ownedIds, activeId, equipFn) => {
+        items.filter(it => ownedIds.includes(it.id)).forEach(it => {
+          const eq = activeId === it.id;
+          const card = document.createElement("div");
+          card.className = "shop-item" + (eq ? " equipped" : "");
+          card.innerHTML = `<div><strong>${it.icon ? it.icon + " " : ""}${it.name}</strong><div style="font-size:11px;color:var(--muted);">${cat} — ${it.desc}</div></div>`;
+          const b = document.createElement("button");
+          b.className = "btn sm " + (eq ? "sec" : "");
+          b.textContent = eq ? "Equipped" : "Equip";
+          b.disabled = eq;
+          b.onclick = () => { equipFn(it.id); renderBackpackModal(); };
+          card.appendChild(b);
+          ig.appendChild(card);
+        });
+      };
+      addBackpackItems("Ring", RINGS, state.ownedRings, state.ringId, id => { state.ringId = id; saveState(); applyAppearance(); });
+      addBackpackItems("Theme", THEMES, state.ownedThemes, state.themeId, id => { state.themeId = id; saveState(); applyAppearance(); });
+      addBackpackItems("Music", MUSIC_TRACKS, state.ownedMusic, state.musicId, id => { state.musicId = id; ensureAudio(); startMusicLoop(); saveState(); updateNavbar(); });
+      addBackpackItems("Logo", LOGOS, state.ownedLogos, state.logoId, id => { state.logoId = id; saveState(); applyAppearance(); });
     }
 
     let currentGameFile = null;
@@ -1921,7 +2266,7 @@
 
     function launchGame(file) {
       if (state.studyLockEnd > Date.now()) {
-        showToast("🔒 Study Lock active! Finish homework or unlock first.", "🔒");
+        showToast("Study Focus Lock active! Unlock first to play.", "🔒");
         return;
       }
       const url = new URL(BASE_URL);
@@ -1934,6 +2279,8 @@
     }
 
     function goHome() {
+      document.documentElement.classList.remove("page-scroll-locked");
+      document.body.classList.remove("page-scroll-locked");
       const url = new URL(BASE_URL);
       const curr = new URLSearchParams(location.search);
       if (curr.has("safe")) url.searchParams.set("safe", curr.get("safe"));
@@ -1955,14 +2302,9 @@
       launchGame(val.endsWith(".js") ? val : val + ".js");
     }
 
-    function playNextUnplayed() {
-      const unplayed = GAMES.find(g => !(state.gameLaunches[g.file] > 0)) || getGOTD();
-      launchGame(unplayed.file);
-    }
-
     function launchRoulette() {
       if (state.studyLockEnd > Date.now()) {
-        showToast("🔒 Study Lock active! Finish homework or unlock first.", "🔒");
+        showToast("Study Focus Lock active!", "🔒");
         return;
       }
       openModal("rouletteModal");
@@ -1999,6 +2341,20 @@
       document.getElementById("playerGameIcon").textContent = meta.icon;
       document.getElementById("playerGameName").textContent = meta.name;
       document.getElementById("controlsTipText").textContent = meta.controls;
+
+      if (file === "guess-password.js") {
+        document.getElementById("passwordDailyBox").classList.remove("hidden");
+        const solvedToday = state.lastPasswordClaim === getTodayStr();
+        const btnP = document.getElementById("btnClaimPasswordWin");
+        btnP.disabled = solvedToday;
+        btnP.textContent = solvedToday ? "Claimed Today (125 Coins)" : "I Solved It! (+125 Coins)";
+      }
+
+      if (activeChallenge && activeChallenge.file === file) {
+        const pill = document.getElementById("activeChalPill");
+        pill.textContent = `Target: ${activeChallenge.score} (vs ${activeChallenge.from})`;
+        pill.classList.remove("hidden");
+      }
 
       state.lastPlayed = file;
       state.launched += 1;
@@ -2105,51 +2461,29 @@
       ifr.style.width = w;
       document.getElementById("btnCanvasSize").textContent = `Size: ${w}`;
       c.classList.toggle("pixelated", !!state.pixelated);
-      document.getElementById("btnPixelMode").textContent = state.pixelated ? "Pixel: ON" : "Pixel";
-      c.classList.toggle("scroll-locked", !!state.scrollLocked);
-      document.getElementById("btnScrollLock").textContent = state.scrollLocked ? "📌 Locked" : "📌 Lock Scroll";
+      document.getElementById("btnPixelMode").textContent = state.pixelated ? "Crisp Pixels: ON" : "Crisp Pixels";
+      document.documentElement.classList.toggle("page-scroll-locked", !!state.scrollLocked && isPlaying);
+      document.body.classList.toggle("page-scroll-locked", !!state.scrollLocked && isPlaying);
+      document.getElementById("btnScrollLock").textContent = state.scrollLocked ? "Page Scroll Locked" : "Lock Page Scroll";
       const frame = document.getElementById("canvasFrame");
-      const bez = ["bezel-console", "bezel-glow", "bezel-none"][state.bezel % 3];
-      frame.className = "canvas-frame " + bez;
+      const bez = ["", "bezel-glow", "bezel-none"][state.bezel % 3];
+      frame.className = "console-housing" + (bez ? " " + bez : "");
     }
 
     function toggleToolsDrawer() {
       document.getElementById("playerToolsDrawer").classList.toggle("hidden");
     }
-
-    function toggleCanvasSize() {
-      state.canvasLarge = !state.canvasLarge;
-      saveState();
-      applyCanvasVisuals();
-    }
-
-    function togglePixelMode() {
-      state.pixelated = !state.pixelated;
-      saveState();
-      applyCanvasVisuals();
-    }
-
-    function cycleBezel() {
-      state.bezel = (state.bezel + 1) % 3;
-      saveState();
-      applyCanvasVisuals();
-    }
-
-    function toggleCanvasScrollLock() {
-      state.scrollLocked = !state.scrollLocked;
-      saveState();
-      applyCanvasVisuals();
-    }
-
-    function toggleTheaterDim() {
-      document.body.classList.toggle("theater-dim");
-    }
+    function toggleCanvasSize() { state.canvasLarge = !state.canvasLarge; saveState(); applyCanvasVisuals(); }
+    function togglePixelMode() { state.pixelated = !state.pixelated; saveState(); applyCanvasVisuals(); }
+    function cycleBezel() { state.bezel = (state.bezel + 1) % 3; saveState(); applyCanvasVisuals(); }
+    function toggleCanvasScrollLock() { state.scrollLocked = !state.scrollLocked; saveState(); applyCanvasVisuals(); }
+    function toggleTheaterDim() { document.body.classList.toggle("theater-dim"); }
 
     function togglePause() {
       if (!isPlaying) return;
       isPaused = !isPaused;
       document.getElementById("pauseOverlay").classList.toggle("hidden", !isPaused);
-      document.getElementById("btnPauseGame").textContent = isPaused ? "▶ Resume" : "⏸ Pause";
+      document.getElementById("btnPauseGame").textContent = isPaused ? "Resume" : "Pause";
     }
 
     function toggleDevHud() {
@@ -2197,14 +2531,12 @@
     function startBreakTimer() {
       breakEnd = Date.now() + 5 * 60 * 1000;
       document.getElementById("breakTimerPill").classList.remove("hidden");
-      showToast("☕ 5-minute break timer started!", "☕");
+      showToast("5-minute break timer started!", "☕");
     }
 
     function startPlayEconomyLoop() {
       ["mousemove", "mousedown", "keydown", "touchstart", "pointerdown"].forEach(ev => {
-        window.addEventListener(ev, () => {
-          lastActivity = Date.now();
-        }, { passive: true });
+        window.addEventListener(ev, () => { lastActivity = Date.now(); }, { passive: true });
       });
 
       setInterval(() => {
@@ -2213,11 +2545,11 @@
           const rem = Math.max(0, Math.ceil((breakEnd - Date.now()) / 1000));
           const m = Math.floor(rem / 60);
           const s = String(rem % 60).padStart(2, "0");
-          document.getElementById("breakTimerPill").textContent = `☕ ${m}:${s}`;
+          document.getElementById("breakTimerPill").textContent = `Break ${m}:${s}`;
           if (rem === 0) {
             breakEnd = 0;
             playChime("trophy");
-            showToast("☕ 5-minute break finished!", "⏰", false);
+            showToast("5-minute break finished!", "⏰", false);
           }
         }
 
@@ -2226,14 +2558,14 @@
         try {
           const other = JSON.parse(lsGet("pjg_active_tab") || "null");
           if (other && other.id !== TAB_ID && Date.now() - other.ts < 3500) {
-            document.getElementById("nextTokenPill").textContent = "⏸ Open in 2 tabs";
+            document.getElementById("nextTokenPill").textContent = "Paused (2 tabs open)";
             return;
           }
           lsSet("pjg_active_tab", JSON.stringify({ id: TAB_ID, ts: Date.now() }));
         } catch (e) {}
 
         if (Date.now() - lastActivity > 25000) {
-          document.getElementById("nextTokenPill").textContent = "💤 AFK Paused";
+          document.getElementById("nextTokenPill").textContent = "AFK Paused";
           return;
         }
 
@@ -2246,11 +2578,12 @@
 
         const left = 60 - state.coinProgressSec;
         const is2x = getGOTD().file === currentGameFile;
-        document.getElementById("nextTokenPill").textContent = `🪙 +${is2x ? 2 : 1} in 0:${String(left).padStart(2, "0")}`;
+        document.getElementById("nextTokenPill").textContent = `+${is2x ? 2 : 1} Coin in 0:${String(left).padStart(2, "0")}`;
         document.getElementById("hudSession").textContent = `${Math.floor(sessionSec / 60)}:${String(sessionSec % 60).padStart(2, "0")}`;
 
         if (state.coinProgressSec >= 60) {
           state.coinProgressSec = 0;
+          if (state.xpBoostMins > 0) state.xpBoostMins -= 1;
           const amt = is2x ? 2 : 1;
           playChime("coin");
           addRewards(amt, 60, is2x ? "2x Daily Play Reward" : "Active Minute Reward");
@@ -2261,63 +2594,73 @@
     }
 
     const SPECIAL_KEYS = { ArrowUp: 38, ArrowDown: 40, ArrowLeft: 37, ArrowRight: 39, Backspace: 8, Enter: 13, " ": 32 };
+    function dispatchGameKey(key) {
+      lastActivity = Date.now();
+      const kc = SPECIAL_KEYS[key] || key.toUpperCase().charCodeAt(0);
+      const code = key === " " ? "Space" : SPECIAL_KEYS[key] ? key : "Key" + key.toUpperCase();
+      ["keydown", "keypress", "keyup"].forEach(type => {
+        const ev = new KeyboardEvent(type, { key, code, keyCode: kc, which: kc, charCode: kc, bubbles: true, cancelable: true });
+        window.dispatchEvent(ev);
+        document.dispatchEvent(ev);
+        const canvas = document.getElementById("game");
+        if (canvas) canvas.dispatchEvent(ev);
+        const ifr = document.getElementById("gameIframe");
+        if (ifr && !ifr.classList.contains("hidden")) {
+          try {
+            ifr.contentWindow.dispatchEvent(ev);
+            ifr.contentDocument.dispatchEvent(ev);
+          } catch (e) {}
+        }
+      });
+      document.getElementById("hudKeys").textContent = `${key} (${kc})`;
+    }
+
+    function sendMobileEntry() {
+      const box = document.getElementById("mobileTextEntry");
+      const val = box.value;
+      for (const ch of val) dispatchGameKey(ch);
+      dispatchGameKey("Enter");
+      box.value = "";
+    }
+
     function setupMobileBridge() {
+      const entry = document.getElementById("mobileTextEntry");
+      entry.addEventListener("keydown", e => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          sendMobileEntry();
+        }
+      });
+
       const inp = document.getElementById("mobileKeyInput");
       const resetSentinel = () => {
         inp.value = " ";
-        try {
-          inp.setSelectionRange(1, 1);
-        } catch (e) {}
+        try { inp.setSelectionRange(1, 1); } catch (e) {}
       };
       resetSentinel();
 
-      const fireKey = (type, key) => {
-        const kc = SPECIAL_KEYS[key] || key.toUpperCase().charCodeAt(0);
-        const code = key === " " ? "Space" : SPECIAL_KEYS[key] ? key : "Key" + key.toUpperCase();
-        const ev = new KeyboardEvent(type, {
-          key,
-          code,
-          keyCode: kc,
-          which: kc,
-          bubbles: true,
-          cancelable: true
-        });
-        window.dispatchEvent(ev);
-        document.dispatchEvent(ev);
-        document.getElementById("game").dispatchEvent(ev);
-        document.getElementById("hudKeys").textContent = `${key} (${kc})`;
-      };
-
       inp.addEventListener("input", e => {
-        lastActivity = Date.now();
         const v = inp.value;
         if (v.length === 0 || e.inputType === "deleteContentBackward") {
-          fireKey("keydown", "Backspace");
-          fireKey("keyup", "Backspace");
+          dispatchGameKey("Backspace");
         } else {
           const raw = e.data || v.replace(/^ /, "");
-          for (const ch of raw) {
-            fireKey("keydown", ch);
-            fireKey("keyup", ch);
-          }
+          for (const ch of raw) dispatchGameKey(ch);
         }
         resetSentinel();
       });
 
       inp.addEventListener("keydown", e => {
         if (e.key === "Enter") {
-          fireKey("keydown", "Enter");
-          fireKey("keyup", "Enter");
+          e.preventDefault();
+          dispatchGameKey("Enter");
         }
       });
 
       document.querySelectorAll(".dpad-btn").forEach(btn => {
         btn.addEventListener("pointerdown", e => {
           e.preventDefault();
-          lastActivity = Date.now();
-          const k = btn.dataset.key;
-          fireKey("keydown", k);
-          setTimeout(() => fireKey("keyup", k), 70);
+          dispatchGameKey(btn.dataset.key);
         });
       });
 
@@ -2331,13 +2674,9 @@
     }
 
     function focusMobileKeyboard() {
-      const inp = document.getElementById("mobileKeyInput");
-      inp.value = " ";
-      inp.focus();
-      try {
-        inp.setSelectionRange(1, 1);
-      } catch (e) {}
-      showToast("⌨️ Type on your phone keyboard!", "⌨️");
+      const box = document.getElementById("mobileTextEntry");
+      box.focus();
+      showToast("Type in the box and tap Send / Enter!", "⌨️");
     }
 
     function toggleVirtualDpad() {
@@ -2366,13 +2705,52 @@
           };
           strip.appendChild(img);
         });
-        showToast("📷 Snapshot saved below (click to download)", "📷");
+        showToast("Screenshot saved below (click to download)", "📷");
       } catch (e) {
         showToast("Could not capture canvas snapshot.", "⚠️");
       }
     }
 
     let activeChallenge = null;
+    function generateChallengeCode(file, score) {
+      const gIdx = Math.max(0, GAMES.findIndex(g => g.file === file));
+      const nonce = (Date.now().toString(36).slice(-2) + Math.random().toString(36).slice(2, 4)).toUpperCase();
+      const safeScore = encodeURIComponent(String(score).replace(/-/g, ""));
+      return `C${gIdx}-${safeScore}-${nonce}`;
+    }
+
+    function redeemChallengeCode(inputId) {
+      const raw = document.getElementById(inputId).value.trim().toUpperCase();
+      if (!raw) return;
+      const m = /^C(\d+)-([^-]+)-([A-Z0-9]{3,6})$/.exec(raw);
+      if (!m) {
+        showToast("Invalid Challenge Code format (example: C0-25-4K9A).", "⚠️");
+        return;
+      }
+      if (state.usedChallengeCodes.includes(raw)) {
+        showToast("You already used this Challenge Code! Ask for a new code.", "🚫");
+        return;
+      }
+      const g = GAMES[Number(m[1])];
+      if (!g) {
+        showToast("Unknown game in Challenge Code.", "⚠️");
+        return;
+      }
+      state.usedChallengeCodes.push(raw);
+      if (state.usedChallengeCodes.length > 50) state.usedChallengeCodes.shift();
+      const target = decodeURIComponent(m[2]);
+      if (!state.rivals[g.file]) state.rivals[g.file] = [];
+      state.rivals[g.file].unshift({ name: `Code ${m[3]}`, score: target });
+      state.rivals[g.file] = state.rivals[g.file].slice(0, 5);
+      saveState();
+
+      const url = new URL(BASE_URL);
+      url.searchParams.set("play", g.file);
+      url.searchParams.set("chal", target);
+      url.searchParams.set("from", "Challenge " + m[3]);
+      location.href = url.toString();
+    }
+
     function savePersonalBest() {
       const val = document.getElementById("bestInput").value.trim();
       if (!val) return;
@@ -2385,10 +2763,10 @@
       renderBestAndRivals();
       document.getElementById("bestInput").value = "";
       if (activeChallenge && activeChallenge.file === currentGameFile) {
-        showToast(`🏅 Saved "${val}" vs ${activeChallenge.from}! Counter-link copied!`, "⚔️");
-        copyChallengeUrl(currentGameFile, val);
+        const code = generateChallengeCode(currentGameFile, val);
+        copyText(code, `Saved "${val}"! Counter-code ${code} copied!`);
       } else {
-        showToast(`🏅 Saved Personal Best: ${val}`, "🏅");
+        showToast(`Saved Personal Best: ${val}`, "🏅");
       }
     }
 
@@ -2399,18 +2777,16 @@
         : "No scores saved yet.";
       const riv = state.rivals[currentGameFile] || [];
       document.getElementById("rivalsList").innerHTML = riv.length
-        ? "⚔️ Friend Rivals: " + riv.map(r => `${escHtml(r.name)}: <strong>${escHtml(r.score)}</strong>`).join(" | ")
+        ? "Rivals: " + riv.map(r => `${escHtml(r.name)}: <strong>${escHtml(r.score)}</strong>`).join(" | ")
         : "";
     }
 
     function copyChallengeUrl(file, customScore) {
       const score = customScore || state.bestScores[file] || prompt("Enter target score/streak to challenge a friend with:", "10");
       if (!score) return;
-      const url = new URL(BASE_URL);
-      url.searchParams.set("play", file);
-      url.searchParams.set("chal", score);
-      url.searchParams.set("from", state.gamertag);
-      copyText(url.toString(), `⚔️ Challenge link copied (Target: ${score})!`);
+      const code = generateChallengeCode(file, score);
+      const shortLink = `${BASE_URL}?c=${encodeURIComponent(code)}`;
+      copyText(`${code} (or open ${shortLink})`, `Challenge Code ${code} copied!`);
       unlockTrophy("chal");
     }
 
@@ -2428,7 +2804,7 @@
       document.getElementById("editBio").value = state.bio;
       document.getElementById("editTabTitle").value = state.tabTitle;
       document.getElementById("customAccentInput").value = state.accent;
-      document.getElementById("btnBuyAccent").textContent = state.accentUnlocked ? "Apply Accent" : "Accent (12 🪙)";
+      document.getElementById("btnBuyAccent").textContent = state.accentUnlocked ? "Apply Color" : "Unlock (12)";
       document.getElementById("tempoSelect").value = String(state.tempo || 1);
 
       const makeShopList = (elId, items, ownedArr, activeId, equipFn, buyFn, extraFn) => {
@@ -2440,10 +2816,16 @@
           const eq = activeId === it.id;
           const card = document.createElement("div");
           card.className = "shop-item" + (eq ? " equipped" : "");
-          card.innerHTML = `<div><strong>${extraFn ? extraFn(it) : ""}${it.name}</strong><div style="font-size:11px;color:var(--muted);">${owned ? (eq ? "Equipped" : "Owned") : it.cost + " 🪙"}</div></div>`;
+          card.innerHTML = `
+            <div>
+              <strong>${extraFn ? extraFn(it) : ""}${it.name}</strong>
+              <div style="font-size:11px;color:var(--muted);margin-top:2px;">${it.desc}</div>
+              <div style="font-size:11px;font-weight:700;margin-top:3px;">${owned ? (eq ? "Currently Equipped" : "Owned") : it.cost + " Coins"}</div>
+            </div>
+          `;
           const b = document.createElement("button");
           b.className = "btn sm " + (eq ? "sec" : owned ? "" : "gold");
-          b.textContent = eq ? "✓ Active" : owned ? "Equip" : `Buy (${it.cost} 🪙)`;
+          b.textContent = eq ? "Active" : owned ? "Equip" : `Buy (${it.cost})`;
           b.onclick = () => owned ? equipFn(it.id) : buyFn(it);
           card.appendChild(b);
           el.appendChild(card);
@@ -2506,7 +2888,7 @@
 
     function buyShopItem(it, ownedArr, onEquip) {
       if (state.tokens < it.cost) {
-        showToast(`Need ${it.cost - state.tokens} more 🪙!`, "🪙");
+        showToast(`Need ${it.cost - state.tokens} more Coins!`, "🪙");
         return;
       }
       state.tokens -= it.cost;
@@ -2517,6 +2899,7 @@
       applyAppearance();
       updateNavbar();
       renderShopModal();
+      if (!isPlaying) renderHomeExtras();
       playChime("coin");
       showToast(`Unlocked ${it.name}!`, "🛍️", false);
     }
@@ -2541,7 +2924,7 @@
       const col = document.getElementById("customAccentInput").value;
       if (!state.accentUnlocked) {
         if (state.tokens < 12) {
-          showToast("Need 12 🪙 to unlock Custom Accent Picker!", "🎨");
+          showToast("Need 12 Coins to unlock Custom Accent Color!", "🎨");
           return;
         }
         state.tokens -= 12;
@@ -2552,12 +2935,12 @@
       applyAppearance();
       updateNavbar();
       renderShopModal();
-      showToast("Custom accent applied!", "🎨");
+      showToast("Custom accent color applied!", "🎨");
     }
 
     function buyStreakShield() {
       if (state.tokens < 10) {
-        showToast("Need 10 🪙 for Streak Shield!", "🛡️");
+        showToast("Need 10 Coins for Streak Shield!", "🛡️");
         return;
       }
       state.tokens -= 10;
@@ -2566,7 +2949,20 @@
       updateNavbar();
       renderShopModal();
       if (!isPlaying) renderHomeExtras();
-      showToast("🛡️ Bought 1 Streak Shield!", "🛡️");
+      showToast("Bought 1 Streak Shield!", "🛡️");
+    }
+
+    function buyXpBooster() {
+      if (state.tokens < 15) {
+        showToast("Need 15 Coins for 2x XP Booster!", "⚡");
+        return;
+      }
+      state.tokens -= 15;
+      state.xpBoostMins += 10;
+      saveState();
+      updateNavbar();
+      renderShopModal();
+      showToast("2x XP Booster active for 10 active minutes!", "⚡");
     }
 
     function equipCustomEmoji() {
@@ -2582,7 +2978,7 @@
 
     function openMysteryCrate() {
       if (state.tokens < 5) {
-        showToast("Need 5 🪙 to open a Mystery Crate!", "🎲");
+        showToast("Need 5 Coins to open a Mystery Crate!", "🎲");
         return;
       }
       state.tokens -= 5;
@@ -2595,19 +2991,19 @@
         const pick = lockedRings[Math.floor(Math.random() * lockedRings.length)];
         state.ownedRings.push(pick.id);
         state.ringId = pick.id;
-        msg = `💫 Won Ring: ${pick.name}!`;
+        msg = `Won Ring: ${pick.name}!`;
       } else if (roll < 0.50 && lockedThemes.length) {
         const pick = lockedThemes[Math.floor(Math.random() * lockedThemes.length)];
         state.ownedThemes.push(pick.id);
         state.themeId = pick.id;
-        msg = `🎨 Won Theme: ${pick.name}!`;
+        msg = `Won Theme: ${pick.name}!`;
       } else if (roll < 0.72) {
         state.tokens += 8;
         state.lifetimeTokens += 8;
-        msg = "💰 JACKPOT! +8 🪙!";
+        msg = "JACKPOT! +8 Coins!";
       } else {
         state.xp += 150;
-        msg = "⚡ +150 Bonus XP!";
+        msg = "+150 Bonus XP!";
       }
       checkCollectorTrophy();
       saveState();
@@ -2667,14 +3063,14 @@
 
     function renderWrappedModal() {
       const w = getWrappedSummary();
-      document.getElementById("wrappedPersona").textContent = `🏅 Playstyle Persona: ${w.persona} — "${state.bio}"`;
+      document.getElementById("wrappedPersona").textContent = `Playstyle Persona: ${w.persona} — "${state.bio}"`;
       const stats = [
         ["Rank & Level", `${w.info.rank} (LVL ${w.info.lvl})`],
         ["#1 Most Played", `${w.topGame.icon} ${w.topGame.name}`],
         ["Total Playtime", `${w.mins} min (${state.totalPlaySec}s)`],
         ["Games Launched", `${state.launched}`],
         ["Games Discovered", `${w.discovered} / ${GAMES.length}`],
-        ["Lifetime Tokens", `${state.lifetimeTokens} 🪙`]
+        ["Lifetime Coins", `${state.lifetimeTokens} Coins`]
       ];
       const g = document.getElementById("wrappedGrid");
       g.innerHTML = "";
@@ -2688,8 +3084,8 @@
 
     function copyWrappedStats() {
       const w = getWrappedSummary();
-      const txt = `🕹️ Play JS Games Wrapped (${state.gamertag})\n🏅 ${w.info.rank} LVL ${w.info.lvl} • ${w.persona}\n⭐ Top Game: ${w.topGame.name}\n⏱️ ${w.mins} mins | 🪙 ${state.lifetimeTokens} Lifetime Tokens | 🏆 ${state.trophies.length}/${TROPHIES.length} Trophies\nPlay free: ${BASE_URL}`;
-      copyText(txt, "📋 Wrapped stats copied!");
+      const txt = `Play JS Games Wrapped (${state.gamertag})\n${w.info.rank} LVL ${w.info.lvl} • ${w.persona}\nTop Game: ${w.topGame.name}\n${w.mins} mins | ${state.lifetimeTokens} Lifetime Coins | ${state.trophies.length}/${TROPHIES.length} Trophies\nPlay free: ${BASE_URL}`;
+      copyText(txt, "Wrapped stats copied!");
     }
 
     function copyShareCardUrl() {
@@ -2702,8 +3098,7 @@
         t: w.topGame.name,
         m: w.mins
       }))));
-      const url = `${BASE_URL}?card=${encodeURIComponent(payload)}`;
-      copyText(url, "🔗 Shareable ?card= profile link copied!");
+      copyText(`${BASE_URL}?card=${encodeURIComponent(payload)}`, "Shareable Profile Link copied!");
     }
 
     function nativeShareWrapped() {
@@ -2749,7 +3144,7 @@
       const boxes = [
         ["TOP GAME", w.topGame.name],
         ["PLAYTIME", w.mins + " min"],
-        ["TOKENS EARNED", state.lifetimeTokens + " total"],
+        ["COINS EARNED", state.lifetimeTokens + " total"],
         ["TROPHIES", `${state.trophies.length}/${TROPHIES.length}`]
       ];
       boxes.forEach(([lbl, val], i) => {
@@ -2772,12 +3167,11 @@
       a.href = c.toDataURL("image/png");
       a.download = `${state.gamertag}-arcade-card.png`;
       a.click();
-      showToast("📸 PNG Gamer Trading Card downloaded!", "📸");
+      showToast("PNG Gamer Trading Card downloaded!", "📸");
     }
 
     function exportSaveCode() {
-      const code = btoa(unescape(encodeURIComponent(JSON.stringify(state))));
-      copyText(code, "📋 Cross-device Save Code copied!");
+      copyText(btoa(unescape(encodeURIComponent(JSON.stringify(state)))), "Cross-device Save Code copied!");
     }
 
     function importSaveCode() {
@@ -2789,12 +3183,9 @@
         saveState();
         applyAppearance();
         updateNavbar();
-        if (!isPlaying) {
-          renderHomeExtras();
-          renderGameGrid();
-        }
+        if (!isPlaying) { renderHomeExtras(); renderGameGrid(); }
         renderShopModal();
-        showToast("📥 Save Code imported successfully!", "✅");
+        showToast("Save Code imported successfully!", "✅");
       } catch (e) {
         showToast("Invalid Save Code.", "⚠️");
       }
@@ -2818,12 +3209,9 @@
           saveState();
           applyAppearance();
           updateNavbar();
-          if (!isPlaying) {
-            renderHomeExtras();
-            renderGameGrid();
-          }
+          if (!isPlaying) { renderHomeExtras(); renderGameGrid(); }
           renderShopModal();
-          showToast("⬆️ .json Backup restored!", "✅");
+          showToast(".json Backup restored!", "✅");
         } catch (e) {
           showToast("Invalid JSON backup file.", "⚠️");
         }
@@ -2853,10 +3241,7 @@
         return;
       }
       fetch(currentGameFile)
-        .then(r => {
-          if (!r.ok) throw new Error(r.status);
-          return r.text();
-        })
+        .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
         .then(code => {
           lastFetchedCode = code;
           const lines = code.split(/\r?\n/);
@@ -2876,13 +3261,7 @@
       while ((m = rx.exec(line)) !== null) {
         out += escHtml(line.slice(last, m.index));
         const t = m[0];
-        const cls = t.startsWith("//")
-          ? "tok-com"
-          : (t[0] === '"' || t[0] === "'")
-            ? "tok-str"
-            : /^\d/.test(t)
-              ? "tok-num"
-              : "tok-kw";
+        const cls = t.startsWith("//") ? "tok-com" : (t[0] === '"' || t[0] === "'") ? "tok-str" : /^\d/.test(t) ? "tok-num" : "tok-kw";
         out += `<span class="${cls}">${escHtml(t)}</span>`;
         last = rx.lastIndex;
       }
@@ -2890,7 +3269,7 @@
     }
 
     function copyFetchedCode() {
-      if (lastFetchedCode) copyText(lastFetchedCode, "📋 Source code copied!");
+      if (lastFetchedCode) copyText(lastFetchedCode, "Source code copied!");
     }
 
     function renderQuestsModal() {
@@ -2909,7 +3288,7 @@
         const b = document.createElement("button");
         b.className = "btn sm " + (done && !claimed ? "gold" : "sec");
         b.disabled = !done || claimed;
-        b.textContent = claimed ? "✅ Claimed" : done ? `Claim +${q.reward} 🪙` : "In Progress";
+        b.textContent = claimed ? "Claimed" : done ? `Claim +${q.reward} Coins` : "In Progress";
         b.onclick = () => claimQuest(q.id, q.reward);
         row.appendChild(b);
         list.appendChild(row);
@@ -2921,7 +3300,7 @@
         <div class="diag-row" style="align-items:center;">
           <span>Play 10 active mins this week (${Math.floor(state.weeklySec / 60)}/10 min)</span>
           <button class="btn sm ${wkDone && !state.weeklyClaimed ? "gold" : "sec"}" ${!wkDone || state.weeklyClaimed ? "disabled" : ""} onclick="claimWeekly()">
-            ${state.weeklyClaimed ? "✅ Claimed" : wkDone ? "Claim +10 🪙" : "+10 🪙"}
+            ${state.weeklyClaimed ? "Claimed" : wkDone ? "Claim +10 Coins" : "+10 Coins"}
           </button>
         </div>
       `;
@@ -2933,7 +3312,7 @@
         const d = document.createElement("div");
         d.className = "shop-item" + (un ? " equipped" : "");
         d.style.opacity = un ? "1" : "0.52";
-        d.innerHTML = `<div><strong>${t.icon} ${t.name}</strong><div style="font-size:11px;color:var(--muted);">${t.desc}</div></div><span style="font-size:11px;font-weight:800;">${un ? "✅ Unlocked" : "🔒 Locked"}</span>`;
+        d.innerHTML = `<div><strong>${t.icon} ${t.name}</strong><div style="font-size:11px;color:var(--muted);">${t.desc}</div></div><span style="font-size:11px;font-weight:800;">${un ? "Unlocked" : "Locked"}</span>`;
         tl.appendChild(d);
       });
     }
@@ -2974,9 +3353,9 @@
       const file = document.getElementById("snippetFile").value.trim() || "new-game.js";
       const icon = document.getElementById("snippetIcon").value.trim() || "🎮";
       const cat = document.getElementById("snippetCat").value;
-      const out = `{ file: "${file}", name: "${title}", icon: "${icon}", category: "${cat}", badge: "${cat === "puzzle" ? "Puzzle" : "Arcade"}", featured: ${cat.includes("featured")}, needsKeyboard: false, algo: "Canvas Logic", controls: "Play on canvas." },`;
+      const out = `{ file: "${file}", name: "${title}", icon: "${icon}", category: "${cat}", badge: "${cat === "puzzle" ? "Puzzle" : "Arcade"}", featured: ${cat.includes("featured")}, needsKeyboard: false, algo: "Canvas Logic", desc: "Playable JS game.", controls: "Play on canvas." },`;
       document.getElementById("snippetOutput").textContent = out;
-      copyText(out, "🧩 GAMES entry copied!");
+      copyText(out, "GAMES entry copied!");
     }
 
     function renderVersionHistory() {
@@ -3008,6 +3387,7 @@
       lastFocusEl = document.activeElement;
       const bg = document.getElementById(id);
       if (id === "shopModal") renderShopModal();
+      else if (id === "backpackModal") renderBackpackModal();
       else if (id === "questsModal") renderQuestsModal();
       else if (id === "wrappedModal") renderWrappedModal();
       else if (id === "archModal") renderArchModal();
@@ -3042,13 +3422,8 @@
         if (focusables.length) {
           const first = focusables[0];
           const last = focusables[focusables.length - 1];
-          if (e.shiftKey && document.activeElement === first) {
-            e.preventDefault();
-            last.focus();
-          } else if (!e.shiftKey && document.activeElement === last) {
-            e.preventDefault();
-            first.focus();
-          }
+          if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+          else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
         }
       }
 
@@ -3065,14 +3440,8 @@
         return;
       }
       if (e.key === "Escape") {
-        if (openModalEl) {
-          closeModal(openModalEl.id);
-          return;
-        }
-        if (isPlaying) {
-          goHome();
-          return;
-        }
+        if (openModalEl) { closeModal(openModalEl.id); return; }
+        if (isPlaying) { goHome(); return; }
       }
       if (e.shiftKey && (e.key === "H" || e.key === "B")) {
         e.preventDefault();
@@ -3081,14 +3450,8 @@
       }
       if (typing) return;
 
-      if (e.key === "?") {
-        openModal("shortcutsModal");
-        return;
-      }
-      if (isPlaying && e.key.toLowerCase() === "p") {
-        togglePause();
-        return;
-      }
+      if (e.key === "?") { openModal("shortcutsModal"); return; }
+      if (isPlaying && e.key.toLowerCase() === "p") { togglePause(); return; }
 
       const kLow = e.key.length === 1 ? e.key.toLowerCase() : e.key;
       if (kLow === KONAMI[konamiPos]) {
@@ -3102,7 +3465,7 @@
             unlockTrophy("konami");
             applyAppearance();
           } else {
-            showToast("🕶️ Matrix Code activated!", "🕶️");
+            showToast("Matrix Code activated!", "🕶️");
           }
         }
       } else {
@@ -3123,7 +3486,7 @@
         const gp = Array.from(pads).find(p => p && p.connected);
         const st = document.getElementById("gamepadStatus");
         if (gp) {
-          st.textContent = `🎮 Controller Connected (${gp.id.slice(0, 22)}) — D-Pad & A ready!`;
+          st.textContent = `Controller Connected (${gp.id.slice(0, 22)}) — D-Pad & A ready!`;
           const now = performance.now();
           const cards = Array.from(document.querySelectorAll(".game-card[data-file]"));
           if (cards.length && now - gpLastMove > 180) {
@@ -3133,13 +3496,8 @@
             const left = (gp.buttons[14] && gp.buttons[14].pressed) || ax < -0.55;
             const down = (gp.buttons[13] && gp.buttons[13].pressed) || ay > 0.55;
             const up = (gp.buttons[12] && gp.buttons[12].pressed) || ay < -0.55;
-            if (right || down) {
-              gpIdx = (gpIdx + 1) % cards.length;
-              gpLastMove = now;
-            } else if (left || up) {
-              gpIdx = (gpIdx - 1 + cards.length) % cards.length;
-              gpLastMove = now;
-            }
+            if (right || down) { gpIdx = (gpIdx + 1) % cards.length; gpLastMove = now; }
+            else if (left || up) { gpIdx = (gpIdx - 1 + cards.length) % cards.length; gpLastMove = now; }
             cards.forEach((c, i) => c.classList.toggle("gp-focus", i === gpIdx));
             if (gp.buttons[0] && gp.buttons[0].pressed && gpIdx >= 0 && cards[gpIdx]) {
               launchGame(cards[gpIdx].dataset.file);
@@ -3155,24 +3513,24 @@
       saveState();
       closeModal("termsModal");
       updateStudyLockUI();
-      showToast(`🔒 Study Focus Lock set for ${mins} minutes!`, "📚");
+      showToast(`Full-screen Study Lock set for ${mins} minutes!`, "🔒");
     }
 
     function endStudyLock() {
       state.studyLockEnd = 0;
       saveState();
       updateStudyLockUI();
-      showToast("🔓 Study lock ended.", "📚");
+      showToast("Study Focus Lock unlocked.", "🔓");
     }
 
     function updateStudyLockUI() {
-      const b = document.getElementById("studyLockBanner");
+      const ov = document.getElementById("studyLockOverlay");
       if (state.studyLockEnd > Date.now()) {
-        b.classList.remove("hidden");
+        ov.classList.remove("hidden");
         const rem = Math.ceil((state.studyLockEnd - Date.now()) / 1000);
         document.getElementById("studyLockClock").textContent = `${Math.floor(rem / 60)}:${String(rem % 60).padStart(2, "0")}`;
       } else {
-        b.classList.add("hidden");
+        ov.classList.add("hidden");
       }
     }
     setInterval(updateStudyLockUI, 1000);
@@ -3203,7 +3561,7 @@
       state.calm = !state.calm;
       saveState();
       applyAppearance();
-      showToast(state.calm ? "🌿 Calm Mode ON" : "✨ Animations ON", "🌿");
+      showToast(state.calm ? "Calm Mode ON" : "Animations ON", "🌿");
     }
 
     function dismissTour() {
@@ -3219,7 +3577,7 @@
     }
 
     function copyShareSite() {
-      copyText(BASE_URL, "🔗 Arcade link copied!");
+      copyText(BASE_URL, "Arcade link copied!");
     }
 
     function copyText(txt, toastMsg) {
@@ -3237,9 +3595,7 @@
       ta.style.opacity = "0";
       document.body.appendChild(ta);
       ta.select();
-      try {
-        document.execCommand("copy");
-      } catch (e) {}
+      try { document.execCommand("copy"); } catch (e) {}
       document.body.removeChild(ta);
       showToast(toastMsg, "📋");
     }
@@ -3265,18 +3621,29 @@
       }
       if (!state.seenTour) document.getElementById("welcomeTour").classList.remove("hidden");
       if (state.seenVersion !== APP_VERSION) {
-        document.getElementById("updateText").textContent = `🆕 Updated to ${APP_VERSION}: Cleaner Console Layout, Header Search & Smart Game Loader!`;
+        document.getElementById("updateText").textContent = `Updated to ${APP_VERSION}: Explorer Backpack, Short Challenge Codes, Universal Search & Full-Screen Study Lock!`;
         document.getElementById("updateAlert").classList.remove("hidden");
       }
 
       const sInp = document.getElementById("searchInput");
-      sInp.addEventListener("input", renderGameGrid);
+      sInp.addEventListener("input", () => {
+        renderGameGrid();
+        renderGlobalSearch(sInp.value);
+      });
+      document.addEventListener("click", e => {
+        if (!e.target.closest(".search-wrap")) {
+          document.getElementById("globalSearchResults").classList.add("hidden");
+        }
+      });
       sInp.addEventListener("keydown", e => {
         if (e.key === "Enter" && sInp.value.trim().startsWith(">")) {
           const cmd = sInp.value.trim().slice(1).toLowerCase();
           sInp.value = "";
+          document.getElementById("globalSearchResults").classList.add("hidden");
           renderGameGrid();
           if (cmd === "shop") openModal("shopModal");
+          else if (cmd === "backpack") openModal("backpackModal");
+          else if (cmd === "help") openModal("helpModal");
           else if (cmd === "quests") openModal("questsModal");
           else if (cmd === "wrapped") openModal("wrappedModal");
           else if (cmd === "arch") openModal("archModal");
@@ -3288,7 +3655,7 @@
           } else if (cmd === "random") launchRoulette();
           else if (cmd === "dark") toggleCardAppearance();
           else if (cmd === "boss") togglePortfolioMode();
-          else showToast("Commands: >shop >quests >wrapped >arch >terms >shortcuts >code >random >dark >boss", "⌨️");
+          else showToast("Commands: >shop >backpack >help >quests >wrapped >arch >terms >random", "⌨️");
         }
       });
 
@@ -3302,11 +3669,21 @@
       });
 
       const params = new URLSearchParams(location.search);
-      const playFile = params.get("play");
-      const chal = params.get("chal");
-      const from = params.get("from");
+      let playFile = params.get("play");
+      let chal = params.get("chal");
+      let from = params.get("from");
+      const shortCode = params.get("c");
       const ref = params.get("ref");
       const card = params.get("card");
+
+      if (shortCode && !playFile) {
+        const m = /^C(\d+)-([^-]+)-([A-Z0-9]{3,6})$/i.exec(shortCode.trim());
+        if (m && GAMES[Number(m[1])]) {
+          playFile = GAMES[Number(m[1])].file;
+          chal = decodeURIComponent(m[2]);
+          from = "Challenge " + m[3].toUpperCase();
+        }
+      }
 
       if (chal && playFile) {
         const sender = from || "A Friend";
@@ -3318,11 +3695,11 @@
           saveState();
         }
         const gName = (GAMES.find(g => g.file === playFile) || {}).name || playFile;
-        document.getElementById("challengeText").textContent = `⚔️ ${sender} challenged you to beat "${chal}" in ${gName}!`;
+        document.getElementById("challengeText").textContent = `${sender} challenged you to beat "${chal}" in ${gName}!`;
         document.getElementById("btnAcceptChal").onclick = () => dismissChallenge();
         document.getElementById("challengeBanner").classList.remove("hidden");
       } else if (ref) {
-        document.getElementById("referralText").textContent = `📣 ${ref} recommended you try this JS game! Play actively to earn coins & build your streak.`;
+        document.getElementById("referralText").textContent = `${ref} recommended you try this JS game! Play actively to earn coins and build your streak.`;
         document.getElementById("referralBanner").classList.remove("hidden");
       }
 
@@ -3348,9 +3725,6 @@
       if (playFile && state.studyLockEnd <= Date.now()) {
         bootPlayer(playFile);
       } else {
-        if (playFile && state.studyLockEnd > Date.now()) {
-          setTimeout(() => showToast("🔒 Study Focus Lock active — game launch blocked!", "🔒"), 300);
-        }
         renderHomeExtras();
         renderGameGrid();
       }
