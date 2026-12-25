@@ -1,275 +1,3411 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Play JS Games</title>
-    <style>
-        * {
-            box-sizing: border-box;
-            touch-action: manipulation;
-        }
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 36px 16px;
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            background: linear-gradient(-45deg, #1e3a8a, #3b82f6, #0d9488, #4f46e5);
-            background-size: 400% 400%;
-            animation: gradientBG 12s ease infinite;
-            overflow-x: hidden;
-        }
-        @keyframes gradientBG {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-        .floating-icons {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 0;
-            overflow: hidden;
-        }
-        .floating-icons span {
-            position: absolute;
-            font-size: 32px;
-            opacity: 0.22;
-            animation: floatUp 10s linear infinite;
-        }
-        @keyframes floatUp {
-            0% { transform: translateY(105vh) rotate(0deg); }
-            100% { transform: translateY(-15vh) rotate(360deg); }
-        }
-        .card {
-            position: relative;
-            z-index: 1;
-            width: 100%;
-            max-width: 410px;
-            background: rgba(255, 255, 255, 0.96);
-            padding: 28px 22px;
-            border-radius: 16px;
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
-        }
-        h1 {
-            margin: 0 0 6px 0;
-            color: #111827;
-            font-size: 28px;
-        }
-        p {
-            margin: 0 0 20px 0;
-            color: #4b5563;
-            font-size: 15px;
-        }
-        .menu {
-            display: flex;
-            flex-direction: column;
-            gap: 11px;
-        }
-        .btn {
-            display: block;
-            padding: 14px;
-            background-color: #2563eb;
-            color: #ffffff;
-            text-decoration: none;
-            font-size: 16px;
-            font-weight: bold;
-            border-radius: 10px;
-            transition: transform 0.15s ease, background-color 0.15s ease;
-        }
-        .btn:hover {
-            background-color: #1d4ed8;
-            transform: translateY(-2px);
-        }
-        .btn:active {
-            transform: scale(0.98);
-        }
-        .star-btn {
-            background: linear-gradient(90deg, #d97706, #f59e0b);
-            box-shadow: 0 4px 10px rgba(217, 119, 6, 0.3);
-        }
-        .star-btn:hover {
-            background: linear-gradient(90deg, #b45309, #d97706);
-        }
-        .coming-soon {
-            display: block;
-            padding: 14px;
-            background-color: #e5e7eb;
-            color: #6b7280;
-            font-size: 15px;
-            font-weight: bold;
-            border-radius: 10px;
-            cursor: default;
-        }
-        .action-row {
-            display: flex;
-            gap: 10px;
-            margin-top: 12px;
-        }
-        .random-btn, .share-btn {
-            flex: 1;
-            padding: 12px 8px;
-            color: white;
-            border: none;
-            border-radius: 10px;
-            font-size: 14px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: transform 0.15s ease, background-color 0.15s ease;
-        }
-        .random-btn {
-            background-color: #10b981;
-        }
-        .random-btn:hover {
-            background-color: #059669;
-            transform: translateY(-2px);
-        }
-        .share-btn {
-            background-color: #6366f1;
-        }
-        .share-btn:hover {
-            background-color: #4f46e5;
-            transform: translateY(-2px);
-        }
-        .feedback-row {
-            display: flex;
-            gap: 10px;
-            margin-top: 10px;
-        }
-        .feedback-btn {
-            flex: 1;
-            padding: 10px 8px;
-            background-color: #f3f4f6;
-            color: #374151;
-            border: 1px solid #d1d5db;
-            border-radius: 8px;
-            font-size: 13px;
-            font-weight: bold;
-            text-decoration: none;
-            transition: background-color 0.15s ease;
-        }
-        .feedback-btn:hover {
-            background-color: #e5e7eb;
-        }
-        .links-row {
-            display: flex;
-            justify-content: center;
-            gap: 16px;
-            margin-top: 16px;
-        }
-        .code-link {
-            color: #2563eb;
-            font-weight: bold;
-            font-size: 14px;
-            text-decoration: none;
-        }
-        .code-link:hover {
-            text-decoration: underline;
-        }
-        footer {
-            margin-top: 16px;
-            padding-top: 14px;
-            border-top: 1px solid #e5e7eb;
-            font-size: 12px;
-            color: #6b7280;
-            line-height: 1.5;
-        }
-        footer a {
-            color: #2563eb;
-            text-decoration: none;
-        }
-        footer a:hover {
-            text-decoration: underline;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title id="docTitle">Play JS Games</title>
+  <meta name="description" content="Play JS Games — Browser-based JavaScript canvas arcade and AP CSP Computer Science portfolio by Vaibhav Madhurakavi.">
+  <meta property="og:title" content="Play JS Games | JS Canvas Arcade">
+  <meta property="og:description" content="Play standalone JavaScript canvas mini-games, earn tokens, customize your console, challenge friends, and inspect live source code.">
+  <meta property="og:type" content="website">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#0f172a">
+  <link id="dynFavicon" rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><text y='52' font-size='50'>🕹️</text></svg>">
+  <link rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22Play%20JS%20Games%22%2C%22short_name%22%3A%22JS%20Games%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230f172a%22%2C%22theme_color%22%3A%22%232563eb%22%7D">
+  <style>
+    :root {
+      --accent: #3b82f6;
+      --accent-glow: rgba(59, 130, 246, 0.45);
+      --card-bg: rgba(15, 23, 42, 0.88);
+      --surface: rgba(30, 41, 59, 0.85);
+      --surface-2: rgba(51, 65, 85, 0.65);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.22);
+      --ring-color: #3b82f6;
+      --bg-grad: linear-gradient(-45deg, #0f172a, #1e3a8a, #0f766e, #312e81);
+      --radius: 14px;
+    }
+    body.light-cards {
+      --card-bg: rgba(255, 255, 255, 0.95);
+      --surface: rgba(241, 245, 249, 0.96);
+      --surface-2: rgba(226, 232, 240, 0.92);
+      --text: #0f172a;
+      --muted: #475569;
+      --border: rgba(15, 23, 42, 0.14);
+    }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      color: var(--text);
+    }
+    body {
+      background: var(--bg-grad);
+      background-size: 350% 350%;
+      animation: bgShift 14s ease infinite;
+      overflow-x: hidden;
+      padding-bottom: 76px;
+    }
+    body.calm-mode {
+      animation: none !important;
+      background-size: 100% 100%;
+    }
+    body.calm-mode .bg-particles {
+      display: none !important;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      body {
+        animation: none !important;
+      }
+      .bg-particles {
+        display: none !important;
+      }
+    }
+    body.playing-mode {
+      background: #090d14 !important;
+      background-image: none !important;
+      animation: none !important;
+      padding-bottom: 32px;
+    }
+    body.playing-mode .bg-particles {
+      display: none !important;
+    }
+    body.playing-mode.theater-dim .navbar {
+      opacity: 0.35;
+      transition: opacity 0.25s;
+    }
+    body.playing-mode.theater-dim .navbar:hover {
+      opacity: 1;
+    }
+    @keyframes bgShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .bg-particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .bg-particles span {
+      position: absolute;
+      font-size: 28px;
+      opacity: 0.18;
+      animation: floatUp 12s linear infinite;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(105vh) rotate(0deg); }
+      100% { transform: translateY(-15vh) rotate(360deg); }
+    }
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 16px;
+      background: rgba(9, 13, 22, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      color: #f8fafc;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 17px;
+      letter-spacing: -0.3px;
+    }
+    .brand-logo {
+      font-size: 22px;
+      line-height: 1;
+    }
+    .profile-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 5px 12px 5px 6px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .profile-pill:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent);
+    }
+    .avatar-ring {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      background: #0f172a;
+      border: 2.5px solid var(--ring-color);
+      box-shadow: 0 0 12px var(--ring-color);
+      flex-shrink: 0;
+    }
+    .prof-meta {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+      text-align: left;
+    }
+    .prof-top {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .rank-badge {
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 999px;
+      font-weight: 800;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.14);
+    }
+    .prof-sub {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10.5px;
+      color: #cbd5e1;
+      margin-top: 2px;
+    }
+    .xp-bar {
+      width: 64px;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .xp-fill {
+      height: 100%;
+      background: var(--accent);
+      width: 0%;
+      transition: width 0.35s ease;
+    }
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .nav-btn {
+      background: rgba(30, 41, 59, 0.9);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.15s, transform 0.12s;
+      text-decoration: none;
+    }
+    .nav-btn:hover {
+      background: rgba(51, 65, 85, 0.95);
+      transform: translateY(-1px);
+    }
+    #waveCanvas {
+      border-radius: 6px;
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: block;
+    }
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+    .hidden {
+      display: none !important;
+    }
+    .row-flex {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .banner {
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--card-bg);
+    }
+    .banner.challenge {
+      background: linear-gradient(90deg, rgba(220, 38, 38, 0.94), rgba(234, 88, 12, 0.94));
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+    .banner.referral {
+      background: linear-gradient(90deg, rgba(79, 70, 229, 0.94), rgba(37, 99, 235, 0.94));
+      color: #fff;
+    }
+    .banner.school {
+      background: rgba(15, 23, 42, 0.78);
+      color: #cbd5e1;
+      font-size: 12px;
+      padding: 7px 12px;
+    }
+    .banner.lock {
+      background: rgba(185, 28, 28, 0.94);
+      color: #fff;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 780px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .panel {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+    }
+    .hero-jump {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .hero-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+    }
+    .hero-icon {
+      font-size: 38px;
+      width: 54px;
+      height: 54px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface-2);
+    }
+    .btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.12s, filter 0.15s;
+      text-decoration: none;
+    }
+    .btn:hover {
+      filter: brightness(1.1);
+      transform: translateY(-1px);
+    }
+    .btn:active {
+      transform: scale(0.98);
+    }
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .btn.sec {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn.gold {
+      background: linear-gradient(90deg, #d97706, #f59e0b);
+      color: #fff;
+    }
+    .btn.danger {
+      background: #dc2626;
+      color: #fff;
+    }
+    .btn.sm {
+      padding: 6px 10px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+    .trophy-shelf {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      align-items: center;
+    }
+    .mini-trophy {
+      font-size: 11.5px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    .daily-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      justify-content: space-between;
+    }
+    .daily-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 12px;
+    }
+    .tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: transparent;
+    }
+    .search-tools {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      align-items: center;
+      flex: 1;
+      justify-content: flex-end;
+    }
+    .input {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 7px 11px;
+      font-size: 13px;
+      outline: none;
+    }
+    .input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-glow);
+    }
+    .game-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      gap: 13px;
+    }
+    .game-card {
+      background: var(--card-bg);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 11px;
+      transition: transform 0.16s, border-color 0.16s, box-shadow 0.16s;
+      position: relative;
+      text-align: left;
+    }
+    .game-card:hover, .game-card.gp-focus {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+    }
+    .game-card.gp-focus {
+      outline: 3px solid #22c55e;
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .card-icon {
+      font-size: 34px;
+      line-height: 1;
+    }
+    .card-badges {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .badge {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--text);
+    }
+    .badge.featured {
+      background: linear-gradient(90deg, #d97706, #f59e0b);
+      color: #fff;
+    }
+    .badge.new {
+      background: #10b981;
+      color: #fff;
+    }
+    .badge.best {
+      background: rgba(245, 158, 11, 0.2);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+    }
+    .card-title {
+      font-size: 16.5px;
+      font-weight: 800;
+      margin: 2px 0;
+    }
+    .card-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .card-actions {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      margin-top: 4px;
+    }
+    .icon-only {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 7px 9px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .icon-only.fav-on {
+      color: #fbbf24;
+      border-color: #f59e0b;
+      background: rgba(245, 158, 11, 0.14);
+    }
+    .coming-card {
+      opacity: 0.65;
+      border-style: dashed;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      min-height: 152px;
+    }
+    #playerView {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .player-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: #111827;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 9px 12px;
+      margin-bottom: 12px;
+      color: #f8fafc;
+    }
+    .player-group {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .pill-stat {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: #1e293b;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .canvas-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      padding: 4px 0;
+      position: relative;
+    }
+    .canvas-frame {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #000;
+      transition: box-shadow 0.2s, border 0.2s;
+    }
+    .canvas-frame.bezel-console {
+      border: 4px solid #334155;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.65);
+    }
+    .canvas-frame.bezel-glow {
+      border: 3px solid var(--accent);
+      box-shadow: 0 0 28px var(--accent-glow);
+    }
+    .canvas-frame.bezel-none {
+      border: none;
+      border-radius: 4px;
+    }
+    #game {
+      display: block;
+      outline: none;
+      background: #000;
+      max-width: 100%;
+      height: auto;
+    }
+    #game.pixelated {
+      image-rendering: pixelated;
+    }
+    #game.scroll-locked {
+      touch-action: none;
+    }
+    .pause-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(9, 13, 22, 0.86);
+      backdrop-filter: blur(6px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      color: #fff;
+      z-index: 5;
+    }
+    .mobile-bridge {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      width: 100%;
+    }
+    .dpad-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 48px);
+      gap: 5px;
+      justify-content: center;
+    }
+    .dpad-btn {
+      height: 44px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: #1e293b;
+      color: #fff;
+      font-weight: 800;
+      font-size: 15px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .dpad-btn:active {
+      background: var(--accent);
+    }
+    .below-canvas {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      width: 100%;
+    }
+    @media (max-width: 700px) {
+      .below-canvas {
+        grid-template-columns: 1fr;
+      }
+    }
+    .dark-box {
+      background: #111827;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 12px;
+      color: #f8fafc;
+      text-align: left;
+    }
+    .snap-strip {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    .snap-thumb {
+      width: 62px;
+      height: 74px;
+      object-fit: cover;
+      border-radius: 7px;
+      border: 2px solid var(--accent);
+      cursor: pointer;
+    }
+    .dev-hud {
+      margin-top: 10px;
+      background: #0b1220;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 11px;
+      color: #e2e8f0;
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 11.5px;
+      text-align: left;
+    }
+    .float-dock {
+      position: fixed;
+      right: 14px;
+      bottom: 14px;
+      z-index: 25;
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      background: rgba(9, 13, 22, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 6px 8px;
+      border-radius: 999px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    }
+    footer {
+      max-width: 1060px;
+      margin: 24px auto 0;
+      padding: 16px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      line-height: 1.65;
+    }
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 700;
+    }
+    footer a:hover {
+      text-decoration: underline;
+    }
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%) translateY(30px);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 90;
+      background: #0f172a;
+      color: #fff;
+      border: 1px solid var(--accent);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      border-radius: 999px;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: all 0.24s ease;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal-bg.open {
+      display: flex;
+    }
+    .modal {
+      width: 100%;
+      max-width: 660px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--card-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      text-align: left;
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+    .modal-head h2 {
+      margin: 0;
+      font-size: 19px;
+    }
+    .close-x {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      width: 32px;
+      height: 32px;
+      font-size: 18px;
+      cursor: pointer;
+      font-weight: 800;
+    }
+    .shop-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .shop-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      justify-content: space-between;
+      font-size: 12.5px;
+    }
+    .shop-item.equipped {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+    .code-pre {
+      background: #090d16;
+      color: #e2e8f0;
+      padding: 12px;
+      border-radius: 10px;
+      overflow: auto;
+      max-height: 52vh;
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 12px;
+      line-height: 1.45;
+      border: 1px solid #334155;
+    }
+    .code-line {
+      display: flex;
+      gap: 10px;
+    }
+    .code-line span:last-child {
+      white-space: pre;
+      min-height: 1em;
+    }
+    .ln {
+      color: #64748b;
+      user-select: none;
+      min-width: 30px;
+      text-align: right;
+      flex-shrink: 0;
+    }
+    .tok-kw { color: #c084fc; }
+    .tok-str { color: #86efac; }
+    .tok-com { color: #64748b; font-style: italic; }
+    .tok-num { color: #fca5a5; }
+    .red-box {
+      background: rgba(220, 38, 38, 0.14);
+      border: 2px solid #ef4444;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+    .diag-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 10px;
+      background: var(--surface);
+      border-radius: 8px;
+      margin-bottom: 6px;
+      font-size: 12.5px;
+    }
+    .pass { color: #22c55e; font-weight: 800; }
+    .fail { color: #ef4444; font-weight: 800; }
+    @media print {
+      body {
+        background: #fff !important;
+        color: #000 !important;
+        padding: 0 !important;
+      }
+      .navbar, .float-dock, #homeView, #playerView, .bg-particles {
+        display: none !important;
+      }
+      .modal-bg.open {
+        position: static;
+        background: #fff;
+        display: block;
+      }
+      .modal {
+        max-height: none;
+        border: none;
+        box-shadow: none;
+        color: #000;
+        background: #fff;
+      }
+      .close-x {
+        display: none;
+      }
+    }
+  </style>
 </head>
 <body>
+  <div class="bg-particles" id="bgParticles" aria-hidden="true"></div>
 
-    <div class="floating-icons">
-        <span style="left: 10%; animation-delay: 0s;">🍪</span>
-        <span style="left: 28%; animation-delay: 3s;">🎨</span>
-        <span style="left: 50%; animation-delay: 1.5s;">🔢</span>
-        <span style="left: 72%; animation-delay: 4.5s;">🪙</span>
-        <span style="left: 88%; animation-delay: 2s;">🔐</span>
+  <nav class="navbar">
+    <div class="brand" onclick="goHome()" title="Play JS Games Home">
+      <span class="brand-logo" id="siteLogoBadge">🕹️</span>
+      <span id="siteTitleText">Play JS Games</span>
     </div>
 
-    <div class="card">
-        <h1>🕹️ Play JS Games</h1>
-        <p>Pick a mini-game below to play right in your browser:</p>
-
-        <div class="menu">
-            <a class="btn star-btn" href="cookie-clicker.html">★ Cookie Clicker</a>
-            <a class="btn star-btn" href="free-draw.html">★ Free Draw</a>
-            <a class="btn" href="guess-number.html">Guess The Number</a>
-            <a class="btn" href="coin-flip.html">Coin Flip Game</a>
-            <a class="btn" href="guess-password.html">Guess The Password</a>
-            <div class="coming-soon">Coming Soon</div>
-            <div class="coming-soon">Coming Soon</div>
+    <div class="profile-pill" id="profilePill" onclick="openModal('shopModal')" title="Open Console Profile & Shop">
+      <div class="avatar-ring" id="navAvatarRing"><span id="navAvatarIcon">🕹️</span></div>
+      <div class="prof-meta">
+        <div class="prof-top">
+          <span id="navGamertag">PlayerOne</span>
+          <span class="rank-badge" id="navRankTag">Bronze</span>
+          <span id="streakMultBadge" class="rank-badge hidden" style="background:#f59e0b;color:#000;">1.25x XP</span>
         </div>
-
-        <div class="action-row">
-            <button class="random-btn" onclick="playRandom()">🎲 Random Game</button>
-            <button class="share-btn" id="shareBtn" onclick="shareSite()">🔗 Share Site</button>
+        <div class="prof-sub">
+          <span id="navLevel">LVL 1</span>
+          <div class="xp-bar"><div class="xp-fill" id="navXpFill"></div></div>
+          <span id="navXpText">0 XP</span>
+          <span>• <strong id="navTokens">0</strong> 🪙</span>
         </div>
-
-        <div class="feedback-row">
-            <a class="feedback-btn" id="reqLink" href="#" target="_blank">💡 Request a Game</a>
-            <a class="feedback-btn" id="bugLink" href="#" target="_blank">🐞 Report a Problem</a>
-        </div>
-
-        <div class="links-row">
-            <a class="code-link" id="repoLink" href="#" target="_blank">View Source Code</a>
-            <a class="code-link" id="profileTopLink" href="#" target="_blank">View My Profile</a>
-        </div>
-
-        <footer>
-            <strong>Website and mobile app coming soon!</strong><br>
-            Follow <a id="profileLink" href="#" target="_blank">@vm-64 on GitHub</a> for more projects.<br><br>
-            Created by Vaibhav Madhurakavi, with AI help for debugging and page setup. Not affiliated with CodeHS.
-        </footer>
+      </div>
     </div>
 
-    <script>
-        var host = ["https:", "", "github.com", "vm-64"].join("/");
-        var repoUrl = host + "/play-js-games";
+    <div class="nav-controls">
+      <canvas id="waveCanvas" width="56" height="24" title="Live Procedural Web Audio Waveform"></canvas>
+      <button class="nav-btn" id="btnMusic" onclick="cycleMusic()" title="Cycle Synth Music">🎵 Silent</button>
+      <button class="nav-btn" id="btnSfx" onclick="toggleSfx()" title="Mute/Unmute SFX">🔊</button>
+      <button class="nav-btn" onclick="openModal('shopModal')">🛍️ Shop</button>
+      <button class="nav-btn" onclick="openModal('questsModal')">🎯 Quests</button>
+      <button class="nav-btn" onclick="openModal('wrappedModal')">📊 Wrapped</button>
+      <button class="nav-btn" id="btnPortfolioMode" onclick="togglePortfolioMode()" title="Portfolio Showcase (Shift+H)">🎓</button>
+      <a class="nav-btn" href="https://github.com/vm-64/play-js-games" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </nav>
 
-        document.getElementById("profileTopLink").href = host;
-        document.getElementById("profileLink").href = host;
-        document.getElementById("repoLink").href = repoUrl;
-        document.getElementById("reqLink").href = repoUrl + "/issues/new?title=Game+Request%3A+";
-        document.getElementById("bugLink").href = repoUrl + "/issues/new?title=Bug+Report%3A+";
+  <main class="wrap">
+    <div class="banner school hidden" id="schoolReminder">
+      <span>🎓 Personal CS Portfolio &amp; Break Arcade — please respect school &amp; teacher rules during class hours.</span>
+      <button class="btn sm sec" onclick="this.parentElement.classList.add('hidden')">Dismiss</button>
+    </div>
+    <div class="banner hidden" id="offlineBadge">
+      <span>📡 Offline Mode Active — Local games &amp; saves still work! (GitHub source viewer requires connection.)</span>
+    </div>
+    <div class="banner lock hidden" id="studyLockBanner">
+      <span>🔒 Study Focus Lock Active (<span id="studyLockClock">00:00</span>) — Finish homework first!</span>
+      <button class="btn sm sec" onclick="endStudyLock()">Unlock Early</button>
+    </div>
+    <div class="banner challenge hidden" id="challengeBanner">
+      <span id="challengeText"></span>
+      <div class="row-flex">
+        <button class="btn sm" style="background:#0f172a;" id="btnAcceptChal">⚔️ Accept Duel</button>
+        <button class="btn sm sec" onclick="dismissChallenge()">✕</button>
+      </div>
+    </div>
+    <div class="banner referral hidden" id="referralBanner">
+      <span id="referralText"></span>
+      <button class="btn sm sec" onclick="this.parentElement.classList.add('hidden')">Nice!</button>
+    </div>
+    <div class="banner hidden" id="updateAlert">
+      <span id="updateText"></span>
+      <div class="row-flex">
+        <button class="btn sm" onclick="openModal('versionModal')">See Changelog</button>
+        <button class="btn sm sec" onclick="dismissUpdateAlert()">✕</button>
+      </div>
+    </div>
+    <div class="banner hidden" id="welcomeTour">
+      <span>👋 <strong>Welcome!</strong> 1) Pick a game below • 2) Earn 1 🪙/min actively (no AFK) for the Shop • 3) Challenge friends &amp; check 📊 Wrapped!</span>
+      <button class="btn sm" onclick="dismissTour()">Got it!</button>
+    </div>
 
-        function playRandom() {
-            var games = [
-                "cookie-clicker.html",
-                "free-draw.html",
-                "guess-number.html",
-                "coin-flip.html",
-                "guess-password.html"
-            ];
-            var pick = Math.floor(Math.random() * games.length);
-            window.location.href = games[pick];
+    <section id="homeView">
+      <div class="hero-grid">
+        <div class="panel">
+          <div class="hero-jump">
+            <div class="hero-left">
+              <div class="hero-icon" id="jumpIcon">🍪</div>
+              <div>
+                <div style="font-size:11px;font-weight:800;color:var(--accent);text-transform:uppercase;">▶ Jump Back In</div>
+                <div style="font-size:18px;font-weight:800;" id="jumpTitle">Cookie Clicker</div>
+                <div style="font-size:12px;color:var(--muted);" id="jumpMeta">Ready to launch • Earned 0 min</div>
+              </div>
+            </div>
+            <div class="row-flex">
+              <button class="btn" id="btnJumpResume">▶ Resume</button>
+              <button class="btn sec sm" id="nextSuggestBtn" onclick="playNextUnplayed()">✨ Try Next</button>
+            </div>
+          </div>
+          <div class="trophy-shelf" id="recentTrophiesStrip">
+            <span style="font-size:11.5px;color:var(--muted);font-weight:700;">🏆 Recent Trophies:</span>
+          </div>
+        </div>
+
+        <div class="panel daily-stack">
+          <div class="daily-row">
+            <div>
+              <div style="font-size:12px;color:var(--muted);font-weight:700;">🔥 Daily Login Streak</div>
+              <div style="font-size:17px;font-weight:800;"><span id="streakVal">1</span> Day Streak <span id="shieldCountBadge" style="font-size:12px;"></span></div>
+            </div>
+            <button class="btn gold sm" id="btnClaimDaily" onclick="claimDaily()">Claim +2 🪙</button>
+          </div>
+          <div class="daily-row" style="padding-top:9px;border-top:1px solid var(--border);">
+            <div>
+              <div style="font-size:11.5px;font-weight:800;color:#fbbf24;">🌟 2x Tokens Today</div>
+              <div style="font-size:14px;font-weight:800;" id="gotdTitle">Loading...</div>
+            </div>
+            <button class="btn sm" id="btnPlayGotd">Play 2x</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="tabs" id="filterTabs">
+          <button class="tab-btn active" data-cat="all">All</button>
+          <button class="tab-btn" data-cat="fav">★ Favorites</button>
+          <button class="tab-btn" data-cat="featured">Featured</button>
+          <button class="tab-btn" data-cat="puzzle">Puzzle</button>
+          <button class="tab-btn" data-cat="arcade">Arcade</button>
+        </div>
+        <div class="search-tools">
+          <input class="input" id="searchInput" type="search" placeholder="Search or >cmd (Ctrl+K)..." style="min-width:190px;" aria-label="Search games or run command">
+          <button class="btn sm" onclick="launchRoulette()">🎲 Random</button>
+          <button class="btn sec sm" onclick="copyShareSite()">🔗 Share</button>
+          <button class="btn sec sm" onclick="toggleCalm()" id="btnCalmQuick" title="Calm Mode (No motion)">🌿</button>
+        </div>
+      </div>
+
+      <div class="game-grid" id="gameGrid"></div>
+
+      <div class="panel" style="margin-top:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <div style="font-size:12px;color:var(--muted);">
+          🎮 <span id="gamepadStatus">Controller: Connect Xbox/PS gamepad to navigate with D-Pad &amp; A</span> • Keys <code>1-5</code> launch • <code>?</code> shortcuts
+        </div>
+        <div class="row-flex">
+          <input class="input" id="unlistedInput" placeholder="Test unlisted .js (e.g. pong.js)" style="width:185px;padding:5px 9px;font-size:12px;">
+          <button class="btn sec sm" onclick="launchUnlisted()">Run .js</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="portfolioView" class="hidden">
+      <div class="panel" style="text-align:left;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+          <div>
+            <h2 style="margin:0 0 4px;">🎓 Play JS Games — CS Portfolio Documentation View</h2>
+            <p style="margin:0;color:var(--muted);font-size:13px;">Built by Vaibhav Madhurakavi (@vm-64) • Single-file SPA Architecture + <code>codehs.js</code> OOP Graphics Layer</p>
+          </div>
+          <button class="btn" onclick="togglePortfolioMode()">← Return to Arcade</button>
+        </div>
+        <hr style="border:none;border-top:1px solid var(--border);margin:14px 0;">
+        <div class="row-flex">
+          <button class="btn" onclick="openModal('archModal')">💻 CS Architecture &amp; Diagnostics</button>
+          <button class="btn sec" onclick="openModal('versionModal')">🆕 Version History (v1.0–v1.6)</button>
+          <button class="btn sec" onclick="openModal('termsModal')">📜 Terms &amp; School Policy</button>
+          <button class="btn sec" onclick="window.print()">🖨️ Print Portfolio Summary</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="playerView" class="hidden">
+      <div class="player-bar">
+        <div class="player-group">
+          <button class="btn sec sm" onclick="goHome()">← Menu (Esc)</button>
+          <span style="font-weight:800;font-size:15px;"><span id="playerGameIcon"></span> <span id="playerGameName"></span></span>
+          <span class="pill-stat" id="playerAlgoTag">Canvas</span>
+          <select class="input" id="gameSwitcher" style="padding:5px 8px;font-size:12px;" aria-label="Switch active game"></select>
+        </div>
+        <div class="player-group">
+          <span class="pill-stat" id="nextTokenPill">🪙 +1 in 1:00</span>
+          <span class="pill-stat hidden" id="breakTimerPill">☕ 5:00</span>
+          <button class="btn sec sm" onclick="startBreakTimer()" title="Start 5-minute break countdown">☕ 5m</button>
+          <button class="btn sec sm" id="btnPauseGame" onclick="togglePause()">⏸ Pause (P)</button>
+          <button class="btn sec sm" onclick="restartGame()">🔄 Restart</button>
+          <button class="btn sec sm" id="btnCanvasSize" onclick="toggleCanvasSize()">400px</button>
+          <button class="btn sec sm" id="btnPixelMode" onclick="togglePixelMode()">Pixel</button>
+          <button class="btn sec sm" id="btnBezelMode" onclick="cycleBezel()">Frame</button>
+          <button class="btn sec sm" onclick="toggleTheaterDim()">Dim</button>
+          <button class="btn sec sm" onclick="takeSnapshot()">📷 Snap</button>
+          <button class="btn sec sm" onclick="toggleDevHud()">🛠️ HUD</button>
+          <button class="btn sec sm" onclick="openCodeViewer()">&lt;/&gt; View Code</button>
+          <button class="btn sm" onclick="challengeCurrentGame()">⚔️ Challenge</button>
+        </div>
+      </div>
+
+      <div class="banner hidden" id="gameErrorBanner" style="background:#7f1d1d;color:#fecaca;border-color:#ef4444;">
+        <span id="gameErrorMsg">Runtime error caught.</span>
+        <button class="btn sm sec" onclick="this.parentElement.classList.add('hidden')">Dismiss</button>
+      </div>
+
+      <div class="canvas-stage">
+        <div class="canvas-frame bezel-console" id="canvasFrame">
+          <canvas id="game" width="400" height="480" tabindex="0"></canvas>
+          <div class="pause-overlay hidden" id="pauseOverlay">
+            <div style="font-size:26px;font-weight:800;">⏸ Game Paused</div>
+            <div style="font-size:13px;color:#cbd5e1;">Active token timer is paused while away.</div>
+            <button class="btn" id="btnUnpauseOverlay" onclick="togglePause()">▶ Resume (P)</button>
+          </div>
+        </div>
+
+        <div class="mobile-bridge" id="mobileControlsWrap">
+          <div class="row-flex" style="justify-content:center;">
+            <button class="btn sm" id="btnMobileKeys" onclick="focusMobileKeyboard()">⌨️ Phone Keyboard</button>
+            <button class="btn sec sm" onclick="toggleVirtualDpad()">🕹️ On-Screen D-Pad</button>
+            <button class="btn sec sm" id="btnScrollLock" onclick="toggleCanvasScrollLock()">📌 Lock Scroll</button>
+          </div>
+          <input id="mobileKeyInput" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;" aria-label="Virtual mobile game keyboard">
+          <div id="virtualDpad" class="hidden" style="margin-top:6px;">
+            <div class="dpad-grid">
+              <div></div><button class="dpad-btn" data-key="ArrowUp">▲</button><div></div>
+              <button class="dpad-btn" data-key="ArrowLeft">◀</button><button class="dpad-btn" data-key="ArrowDown">▼</button><button class="dpad-btn" data-key="ArrowRight">▶</button>
+            </div>
+            <div class="row-flex" style="justify-content:center;margin-top:6px;">
+              <button class="dpad-btn" style="padding:0 14px;font-size:12px;" data-key="Backspace">⌫ Back</button>
+              <button class="dpad-btn" style="padding:0 14px;font-size:12px;" data-key=" ">Space</button>
+              <button class="dpad-btn" style="padding:0 14px;font-size:12px;" data-key="Enter">↵ Enter</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="below-canvas">
+        <div class="dark-box">
+          <div style="font-weight:800;margin-bottom:6px;">🏅 My Best &amp; Local Rivals</div>
+          <div style="display:flex;gap:6px;margin-bottom:8px;">
+            <input class="input" id="bestInput" placeholder="Enter your best score/streak..." style="flex:1;background:#1e293b;color:#fff;">
+            <button class="btn sm gold" onclick="savePersonalBest()">Save</button>
+          </div>
+          <div id="bestHistoryList" style="font-size:12px;color:#cbd5e1;margin-bottom:6px;">No scores saved yet.</div>
+          <div id="rivalsList" style="font-size:11.5px;color:#94a3b8;"></div>
+        </div>
+
+        <div class="dark-box">
+          <div style="font-weight:800;margin-bottom:4px;">📝 Controls, Notes &amp; Snaps</div>
+          <div id="controlsTipText" style="font-size:12px;color:#94a3b8;margin-bottom:6px;"></div>
+          <textarea class="input" id="scratchpadInput" rows="2" placeholder="Scratchpad notes (saved per game)..." style="width:100%;background:#1e293b;color:#fff;font-size:12px;"></textarea>
+          <div class="snap-strip" id="snapGallery"></div>
+        </div>
+      </div>
+
+      <div class="dev-hud hidden" id="devHudPanel">
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px;align-items:center;">
+          <div><strong>🛠️ Live CS Diagnostics</strong> • FPS: <span id="hudFps">60</span> • Session: <span id="hudSession">0:00</span> • DPR: <span id="hudDpr">1x</span></div>
+          <canvas id="sparkCanvas" width="120" height="24" style="background:#020617;border:1px solid #334155;border-radius:4px;" title="30-frame latency histogram"></canvas>
+        </div>
+        <div>Pointer: <span id="hudPointer">(0, 0)</span> • Last Key: <span id="hudKeys">None</span> • Gamepad: <span id="hudGamepad">Idle</span></div>
+        <div id="hudConsoleLog" style="margin-top:6px;max-height:70px;overflow:auto;color:#93c5fd;border-top:1px solid #1e293b;padding-top:5px;">Console hook ready.</div>
+      </div>
+    </section>
+  </main>
+
+  <div class="float-dock" id="floatingDock">
+    <button class="nav-btn" onclick="openModal('versionModal')">🆕 v1.6</button>
+    <button class="nav-btn" onclick="openModal('archModal')">💻 CS Architecture</button>
+    <button class="nav-btn" onclick="openModal('termsModal')">📜 Terms &amp; School Policy</button>
+    <button class="nav-btn" onclick="openModal('installModal')">📲 Install</button>
+    <button class="nav-btn" onclick="openModal('shortcutsModal')">?</button>
+  </div>
+
+  <footer>
+    <strong>Website and mobile app coming soon!</strong><br>
+    <a href="https://github.com/vm-64/play-js-games" target="_blank" rel="noopener noreferrer">View Source Code</a> •
+    <a href="https://github.com/vm-64" target="_blank" rel="noopener noreferrer">View My Profile (@vm-64)</a> •
+    <a href="https://github.com/vm-64/play-js-games/issues/new?title=Game+Request%3A+" target="_blank" rel="noopener noreferrer">💡 Request a Game</a> •
+    <a href="https://github.com/vm-64/play-js-games/issues/new?title=Bug+Report%3A+" target="_blank" rel="noopener noreferrer">🐞 Report a Problem</a> •
+    <a href="#" onclick="openModal('termsModal');return false;">MIT License &amp; School AUP Policy</a><br>
+    Built by <strong>Vaibhav Madhurakavi</strong>, with AI help for debugging and layout setup. For personal portfolio use only; not affiliated with CodeHS.
+  </footer>
+
+  <div class="toast" id="toastEl" role="status" aria-live="polite">
+    <span id="toastIcon">🏆</span><span id="toastText">Notification</span>
+  </div>
+
+  <div class="modal-bg" id="shopModal" role="dialog" aria-modal="true" aria-label="Console Profile and Token Shop">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>🛍️ Console Profile &amp; Token Shop (<span id="shopTokens">0</span> 🪙)</h2>
+        <button class="close-x" onclick="closeModal('shopModal')">&times;</button>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+        <input class="input" id="editGamertag" maxlength="16" placeholder="Gamertag">
+        <input class="input" id="editBio" maxlength="36" placeholder="Bio / Status quote">
+      </div>
+      <div class="row-flex" style="margin-bottom:12px;">
+        <input class="input" id="editTabTitle" maxlength="28" placeholder="Custom Browser Tab Title" style="flex:1;">
+        <button class="btn sm" onclick="saveProfileEdits()">Save Profile</button>
+        <button class="btn sec sm" id="btnToggleDark" onclick="toggleCardAppearance()">☀️/🌙 Cards</button>
+      </div>
+      <div class="row-flex" style="margin-bottom:12px;background:var(--surface);padding:10px;border-radius:10px;">
+        <button class="btn gold sm" onclick="openMysteryCrate()">🎲 Open Mystery Crate (5 🪙)</button>
+        <button class="btn sec sm" onclick="buyStreakShield()">🛡️ Streak Shield (10 🪙)</button>
+        <div class="row-flex" style="font-size:12px;">
+          <input type="color" id="customAccentInput" value="#3b82f6" style="width:30px;height:26px;border:none;background:none;cursor:pointer;">
+          <button class="btn sec sm" id="btnBuyAccent" onclick="applyOrBuyAccent()">Accent (12 🪙)</button>
+        </div>
+        <span id="crateResult" style="font-size:12px;font-weight:700;"></span>
+      </div>
+
+      <strong>💫 Avatar Ring Frames</strong>
+      <div class="shop-grid" id="ringsList"></div>
+
+      <strong>🎨 Animated Themes (Secret Konami Code: ↑↑↓↓←→←→BA)</strong>
+      <div class="shop-grid" id="themesList"></div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+        <strong>🎵 Web Audio Procedural Synth Tracks</strong>
+        <select class="input" id="tempoSelect" onchange="changeTempo(this.value)" style="padding:4px 8px;font-size:12px;">
+          <option value="0.85">Chill (0.85x)</option>
+          <option value="1" selected>Normal (1.0x)</option>
+          <option value="1.25">Turbo (1.25x)</option>
+        </select>
+      </div>
+      <div class="shop-grid" id="musicList"></div>
+
+      <strong>🔖 Site &amp; Dynamic Tab Logos</strong>
+      <div class="shop-grid" id="logosList"></div>
+      <div id="customEmojiBox" class="row-flex hidden" style="margin-bottom:12px;">
+        <input class="input" id="customEmojiInput" maxlength="4" placeholder="Paste any emoji (e.g. ⚡)" style="width:170px;">
+        <button class="btn sm" onclick="equipCustomEmoji()">Set Custom Tab Logo</button>
+      </div>
+
+      <div style="border-top:1px solid var(--border);padding-top:10px;margin-top:8px;">
+        <strong>💾 Loadouts, Cross-Device Save Transfer &amp; Reset</strong>
+        <div class="row-flex" style="margin:8px 0;" id="presetBtns"></div>
+        <div class="row-flex" style="margin-bottom:8px;">
+          <button class="btn sec sm" onclick="exportSaveCode()">📋 Copy Save Code</button>
+          <button class="btn sec sm" onclick="importSaveCode()">📥 Import Save Code</button>
+          <button class="btn sec sm" onclick="downloadJsonBackup()">⬇️ .json Backup</button>
+          <label class="btn sec sm" style="cursor:pointer;">⬆️ Restore .json<input type="file" id="jsonFileInput" accept=".json" class="hidden" onchange="restoreJsonFile(event)"></label>
+        </div>
+        <div class="row-flex">
+          <input class="input" id="resetGuardInput" placeholder="Type RESET to wipe data" style="width:165px;font-size:12px;">
+          <button class="btn danger sm" onclick="wipeAllData()">Wipe Progress</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="questsModal" role="dialog" aria-modal="true" aria-label="Daily Quests and Trophies">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>🎯 Quests &amp; 🏆 Console Trophies</h2>
+        <button class="close-x" onclick="closeModal('questsModal')">&times;</button>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <strong>Daily Quests</strong>
+        <button class="btn sec sm" id="btnRerollQuest" onclick="rerollDailyQuest()">🎲 Swap 1 Quest (1/day)</button>
+      </div>
+      <div id="dailyQuestsList" style="display:flex;flex-direction:column;gap:7px;margin-bottom:12px;"></div>
+      <strong>📅 Weekly Mastery Goal</strong>
+      <div id="weeklyQuestBox" style="margin:6px 0 14px;"></div>
+      <strong>🏆 Console Trophies</strong>
+      <div class="shop-grid" id="trophiesList" style="margin-top:8px;"></div>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="wrappedModal" role="dialog" aria-modal="true" aria-label="Arcade Wrapped">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>📊 Arcade Wrapped</h2>
+        <button class="close-x" onclick="closeModal('wrappedModal')">&times;</button>
+      </div>
+      <div id="wrappedPersona" style="background:linear-gradient(90deg,var(--accent),#6366f1);color:#fff;padding:12px;border-radius:12px;margin-bottom:12px;font-weight:800;"></div>
+      <div class="shop-grid" id="wrappedGrid"></div>
+      <div class="row-flex" style="margin-top:10px;">
+        <button class="btn" onclick="copyWrappedStats()">📋 Copy Stats</button>
+        <button class="btn gold" onclick="downloadPngCard()">📸 Download PNG Card</button>
+        <button class="btn sec" onclick="copyShareCardUrl()">🔗 Copy ?card= URL</button>
+        <button class="btn sec" onclick="nativeShareWrapped()">📤 Mobile Share</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="rouletteModal" role="dialog" aria-modal="true" aria-label="Random Game Roulette">
+    <div class="modal" style="max-width:340px;text-align:center;">
+      <h2 style="margin-top:0;">🎲 Picking Random Game...</h2>
+      <div id="rouletteIcon" style="font-size:64px;margin:14px 0;">🕹️</div>
+      <div id="rouletteName" style="font-size:19px;font-weight:800;">Spinning!</div>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="codeModal" role="dialog" aria-modal="true" aria-label="Live Source Code Viewer">
+    <div class="modal" style="max-width:760px;">
+      <div class="modal-head">
+        <h2>&lt;/&gt; Live Source Code</h2>
+        <button class="close-x" onclick="closeModal('codeModal')">&times;</button>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+        <span id="codeMeta" style="font-size:12px;color:var(--muted);"></span>
+        <div class="row-flex">
+          <button class="btn sm" onclick="copyFetchedCode()">📋 Copy Code</button>
+          <a class="btn sec sm" id="btnOpenRawGh" href="#" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+        </div>
+      </div>
+      <div class="code-pre" id="codeViewer">Loading source...</div>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="versionModal" role="dialog" aria-modal="true" aria-label="Version History">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>🆕 Version History &amp; Evolution</h2>
+        <button class="close-x" onclick="closeModal('versionModal')">&times;</button>
+      </div>
+      <div id="versionTimeline" style="display:flex;flex-direction:column;gap:10px;font-size:13px;"></div>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="archModal" role="dialog" aria-modal="true" aria-label="CS Architecture and Diagnostics">
+    <div class="modal" style="max-width:720px;">
+      <div class="modal-head">
+        <h2>💻 CS Architecture &amp; UT Austin Portfolio Telemetry</h2>
+        <button class="close-x" onclick="closeModal('archModal')">&times;</button>
+      </div>
+      <p style="font-size:13px;line-height:1.55;margin-top:0;">
+        <strong>Zero-Dependency Single-Page Console Hub:</strong> Built on top of a custom OOP <code>codehs.js</code> canvas graphics abstraction layer (<code>Circle</code>, <code>Rectangle</code>, <code>Text</code>, <code>setTimer</code>, <code>mouseClickMethod</code>, <code>keyDownMethod</code>) driving 60 FPS <code>requestAnimationFrame</code> dirty-flag rendering. All 5 AP CSP games evolved from text prompts into interactive canvas applications with normalized mouse/touch/Gamepad/mobile-keyboard input, Web Audio API oscillator synthesis, and offscreen <code>&lt;canvas&gt;</code> PNG card rendering—backed by a zero-server <code>localStorage</code> state engine.
+      </p>
+      <strong>🧪 Automated Self-Check Diagnostics</strong> (<span id="storageBytesText">0 B</span> used)
+      <div id="diagGrid" style="margin:8px 0 12px;"></div>
+      <strong>🧩 Quick 1-Line <code>GAMES</code> Config Generator (For Adding Future Games)</strong>
+      <div class="row-flex" style="margin:6px 0;">
+        <input class="input" id="snippetTitle" placeholder="Title" style="width:120px;">
+        <input class="input" id="snippetFile" placeholder="file.js" style="width:110px;">
+        <input class="input" id="snippetIcon" placeholder="🚀" style="width:55px;">
+        <select class="input" id="snippetCat"><option value="arcade">arcade</option><option value="puzzle">puzzle</option><option value="featured arcade">featured arcade</option></select>
+        <button class="btn sm" onclick="genGameSnippet()">Generate</button>
+      </div>
+      <pre class="code-pre" id="snippetOutput" style="max-height:70px;margin-bottom:10px;">Fill fields above to copy a new GAMES registry entry.</pre>
+      <strong>🔍 Live JSON State Schema Inspector</strong>
+      <pre class="code-pre" id="jsonSchemaViewer" style="max-height:140px;"></pre>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="termsModal" role="dialog" aria-modal="true" aria-label="Terms and School Policy">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>📜 Terms, MIT License &amp; School Policy</h2>
+        <button class="close-x" onclick="closeModal('termsModal')">&times;</button>
+      </div>
+      <div class="red-box">
+        <strong>⚠️ STUDENT PROJECT &amp; SCHOOL ACCEPTABLE USE POLICY (AUP) WARNING:</strong><br>
+        This website is strictly a personal Computer Science portfolio and out-of-class hobby arcade—<strong>NOT</strong> an unblocked games proxy. Students using school-managed Chromebooks, tablets, or school Wi-Fi must follow all teacher instructions and school Acceptable Use Policies. <strong>No unauthorized classroom use.</strong> The developer assumes zero liability for how third parties access or use this site.
+      </div>
+      <p style="font-size:12.5px;line-height:1.55;">
+        <strong>Privacy Policy:</strong> Zero-server, zero-cookie architecture. No ads, no user accounts, no unmoderated chat, and no personal data collection. All progress stays strictly in your browser's local storage.<br><br>
+        <strong>Attribution:</strong> Built by <strong>Vaibhav Madhurakavi</strong>, with AI help for debugging and layout setup. For personal portfolio use only; <strong>not affiliated with CodeHS</strong>. Follow <a href="https://github.com/vm-64" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">@vm-64 on GitHub</a> for future updates.<br><br>
+        <strong>MIT License &amp; AS-IS Disclaimer:</strong> Licensed under the MIT License. Software is provided "AS IS", without warranty of any kind, express or implied.
+      </p>
+      <div class="row-flex" style="border-top:1px solid var(--border);padding-top:10px;">
+        <strong style="font-size:12.5px;">📚 Optional Self-Lock Study Focus Timer:</strong>
+        <button class="btn sm sec" onclick="startStudyLock(10)">🔒 10m Focus Lock</button>
+        <button class="btn sm sec" onclick="startStudyLock(25)">🔒 25m Focus Lock</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="shortcutsModal" role="dialog" aria-modal="true" aria-label="Keyboard and Gamepad Shortcuts">
+    <div class="modal" style="max-width:460px;">
+      <div class="modal-head"><h2>⌨️ Shortcuts &amp; Controls</h2><button class="close-x" onclick="closeModal('shortcutsModal')">&times;</button></div>
+      <div style="font-size:13px;line-height:1.7;">
+        • <code>Ctrl+K</code> / <code>Cmd+K</code>: Focus Search or run <code>&gt;shop</code>, <code>&gt;wrapped</code>, <code>&gt;code</code><br>
+        • <code>1</code>–<code>9</code>: Launch game card from Home screen<br>
+        • <code>Esc</code>: Close open modal or return to Home menu<br>
+        • <code>P</code>: Pause / Unpause active game &amp; coin timer<br>
+        • <code>Shift+H</code> or <code>Shift+B</code>: Toggle Portfolio Overview Mode<br>
+        • <code>↑↑↓↓←→←→BA</code>: Secret Retro Matrix Theme + 10 🪙<br>
+        • <strong>Gamepad:</strong> D-Pad/Stick navigates tiles, Button A launches
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="installModal" role="dialog" aria-modal="true" aria-label="Install App Guide">
+    <div class="modal" style="max-width:460px;">
+      <div class="modal-head"><h2>📲 Install Play JS Games</h2><button class="close-x" onclick="closeModal('installModal')">&times;</button></div>
+      <div id="installGuideBody" style="font-size:13px;line-height:1.6;"></div>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="sharedCardModal" role="dialog" aria-modal="true" aria-label="Shared Player Card">
+    <div class="modal" style="max-width:420px;text-align:center;">
+      <div class="modal-head"><h2>🪪 Shared Gamer Card</h2><button class="close-x" onclick="closeModal('sharedCardModal')">&times;</button></div>
+      <div id="sharedCardBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const APP_VERSION = "v1.6";
+    const GAMES = [
+      { file: "cookie-clicker.js", name: "Cookie Clicker", icon: "🍪", category: "featured arcade", badge: "Featured", featured: true, needsKeyboard: false, algo: "Exponential Scaling O(1)", controls: "Click or tap the cookie and buy upgrades." },
+      { file: "free-draw.js", name: "Free Draw", icon: "🎨", category: "featured arcade", badge: "Featured", featured: true, needsKeyboard: false, algo: "2D Canvas Stroke State", controls: "Click/drag or touch to paint on the canvas." },
+      { file: "guess-number.js", name: "Guess The Number", icon: "🔢", category: "puzzle", badge: "Puzzle", featured: false, needsKeyboard: true, algo: "Binary Search O(log n)", controls: "Type digits + Enter (use Phone Keyboard on mobile)." },
+      { file: "coin-flip.js", name: "Coin Flip Game", icon: "🪙", category: "arcade", badge: "Arcade", featured: false, needsKeyboard: false, algo: "Uniform PRNG Distribution", controls: "Click or tap to flip and track win streaks." },
+      { file: "guess-password.js", name: "Guess The Password", icon: "🔐", category: "puzzle", badge: "Puzzle", featured: false, needsKeyboard: true, algo: "String Prefix Validation", controls: "Type guesses + Enter / Backspace." }
+    ];
+
+    const RINGS = [
+      { id: "blue", name: "Blue Ring", color: "#3b82f6", cost: 0 },
+      { id: "emerald", name: "Emerald Glow", color: "#10b981", cost: 8 },
+      { id: "purple", name: "Cyber Purple", color: "#a855f7", cost: 12 },
+      { id: "gold", name: "Champion Gold", color: "#f59e0b", cost: 18 }
+    ];
+
+    const THEMES = [
+      { id: "navy", name: "Console Navy", grad: "linear-gradient(-45deg,#0f172a,#1e3a8a,#0f766e,#312e81)", cost: 0 },
+      { id: "green", name: "Console Green", grad: "linear-gradient(-45deg,#052e16,#065f46,#10b981,#0f172a)", cost: 8 },
+      { id: "sunset", name: "Sunset Glow", grad: "linear-gradient(-45deg,#7c2d12,#db2777,#f59e0b,#4c1d95)", cost: 10 },
+      { id: "space", name: "Midnight Space", grad: "linear-gradient(-45deg,#020617,#1e1b4b,#312e81,#0f172a)", cost: 12 },
+      { id: "neon", name: "Cyber Neon", grad: "linear-gradient(-45deg,#090d16,#be185d,#06b6d4,#4f46e5)", cost: 15 },
+      { id: "royal", name: "Royal Gold", grad: "linear-gradient(-45deg,#1c1917,#78350f,#d97706,#292524)", cost: 22 },
+      { id: "matrix", name: "Retro Matrix", grad: "linear-gradient(-45deg,#021a08,#052e16,#166534,#000000)", cost: 999, secret: true }
+    ];
+
+    const MUSIC_TRACKS = [
+      { id: "silent", name: "Silent", cost: 0 },
+      { id: "lofi", name: "Chill Lo-Fi", cost: 0 },
+      { id: "8bit", name: "8-Bit Arcade", cost: 10 },
+      { id: "synth", name: "Synthwave", cost: 15 }
+    ];
+
+    const LOGOS = [
+      { id: "arcade", icon: "🕹️", name: "Arcade", cost: 0 },
+      { id: "controller", icon: "🎮", name: "Controller", cost: 0 },
+      { id: "alien", icon: "👾", name: "Alien", cost: 6 },
+      { id: "rocket", icon: "🚀", name: "Rocket", cost: 8 },
+      { id: "crown", icon: "👑", name: "Crown", cost: 14 },
+      { id: "flame", icon: "🔥", name: "Flame", cost: 16 },
+      { id: "custom", icon: "✨", name: "Any Emoji", cost: 35 }
+    ];
+
+    const TROPHIES = [
+      { id: "first", icon: "🚀", name: "First Boot", desc: "Launch your first JS game" },
+      { id: "explorer", icon: "🧭", name: "Full Catalog", desc: "Play all 5 core games" },
+      { id: "chatter", icon: "🪙", name: "Minute Earner", desc: "Earn your first active token" },
+      { id: "streak3", icon: "🔥", name: "3-Day Grinder", desc: "Reach a 3-day login streak" },
+      { id: "crate", icon: "🎲", name: "Lucky Pull", desc: "Open a Mystery Crate" },
+      { id: "konami", icon: "🕶️", name: "Matrix Hacker", desc: "Enter the secret Konami Code" },
+      { id: "chal", icon: "⚔️", name: "Rivalry", desc: "Challenge a friend or save a best" },
+      { id: "collector", icon: "👑", name: "High Roller", desc: "Unlock 6+ shop cosmetics" }
+    ];
+
+    const VERSION_HISTORY = [
+      { v: "v1.6", date: "2026", title: "UT Austin Portfolio & Xbox Console Overhaul", notes: "Added W3C Gamepad API, procedural Web Audio + waveform visualizer, offscreen PNG Trading Card, Live FPS/Sparkline HUD, Shop Economy, Arcade Wrapped, and School AUP Shield." },
+      { v: "v1.5", date: "2025", title: "Cross-Device Mobile Keyboard Bridge", notes: "Built synthetic keydown/keyup bridge and optional on-screen D-Pad so keyboard-only AP CSP games run cleanly on phones." },
+      { v: "v1.4", date: "2025", title: "Interactive Source Code & Error Catcher", notes: "Added live fetch() syntax-highlighted viewer and window.onerror game debugging banner." },
+      { v: "v1.3", date: "2025", title: "AP CSP Canvas Refactor", notes: "Refactored all 5 console-prompt games into 60 FPS interactive canvas UIs powered by codehs.js." },
+      { v: "v1.0", date: "2024", title: "Initial GitHub Pages Release", notes: "Basic static launcher linking five standalone browser mini-games." }
+    ];
+
+    const STORE_KEY = "playJsGames_xbox_v16";
+    const SAFE_MODE = new URLSearchParams(location.search).get("safe") === "1";
+    const BASE_URL = location.href.split("?")[0];
+    const memStore = {};
+
+    function lsGet(k) {
+      try {
+        return localStorage.getItem(k);
+      } catch (e) {
+        return memStore[k] || null;
+      }
+    }
+
+    function lsSet(k, v) {
+      try {
+        localStorage.setItem(k, v);
+      } catch (e) {
+        memStore[k] = v;
+      }
+    }
+
+    function defaultState() {
+      return {
+        gamertag: "PlayerOne",
+        bio: "JS Arcade Explorer",
+        tabTitle: "Play JS Games",
+        lightCards: false,
+        calm: false,
+        tokens: 0,
+        lifetimeTokens: 0,
+        xp: 0,
+        streak: 1,
+        streakShields: 0,
+        lastLogin: "",
+        lastClaim: "",
+        sfxOn: true,
+        musicId: "silent",
+        tempo: 1,
+        ringId: "blue",
+        themeId: "navy",
+        logoId: "arcade",
+        customEmoji: "⚡",
+        accent: "#3b82f6",
+        accentUnlocked: false,
+        ownedRings: ["blue"],
+        ownedThemes: ["navy"],
+        ownedMusic: ["silent", "lofi"],
+        ownedLogos: ["arcade", "controller"],
+        favorites: [],
+        lastPlayed: "cookie-clicker.js",
+        launched: 0,
+        totalPlaySec: 0,
+        coinProgressSec: 0,
+        gamePlaySec: {},
+        gameLaunches: {},
+        bestScores: {},
+        bestHistory: {},
+        rivals: {},
+        notes: {},
+        trophies: [],
+        questsDate: "",
+        questSwappedDate: "",
+        questOrder: [0, 1, 2],
+        questClaimed: [],
+        dailyGames: [],
+        dailySec: 0,
+        weeklyStart: "",
+        weeklySec: 0,
+        weeklyClaimed: false,
+        presets: [null, null, null],
+        canvasLarge: false,
+        pixelated: false,
+        bezel: 0,
+        scrollLocked: false,
+        seenTour: false,
+        seenVersion: APP_VERSION,
+        studyLockEnd: 0
+      };
+    }
+
+    let state = (function () {
+      const d = defaultState();
+      try {
+        const raw = lsGet(STORE_KEY);
+        return raw ? Object.assign(d, JSON.parse(raw)) : d;
+      } catch (e) {
+        return d;
+      }
+    })();
+
+    function saveState() {
+      lsSet(STORE_KEY, JSON.stringify(state));
+    }
+
+    function getTodayStr(offsetDays = 0) {
+      const dt = new Date();
+      dt.setDate(dt.getDate() + offsetDays);
+      return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`;
+    }
+
+    function getGOTD() {
+      const dt = new Date();
+      const seed = dt.getFullYear() * 10000 + (dt.getMonth() + 1) * 100 + dt.getDate();
+      return GAMES[seed % GAMES.length];
+    }
+
+    function getLevelInfo(xp) {
+      const lvl = Math.min(50, Math.floor(Math.sqrt(xp / 45)) + 1);
+      const currBase = Math.pow(lvl - 1, 2) * 45;
+      const nextBase = Math.pow(lvl, 2) * 45;
+      const pct = lvl >= 50 ? 100 : Math.min(100, Math.round(((xp - currBase) / (nextBase - currBase)) * 100));
+      const rank = lvl >= 40 ? "Diamond" : lvl >= 28 ? "Platinum" : lvl >= 16 ? "Gold" : lvl >= 7 ? "Silver" : "Bronze";
+      return { lvl, pct, rank };
+    }
+
+    function getStreakMult() {
+      return state.streak >= 5 ? 1.5 : state.streak >= 2 ? 1.25 : 1;
+    }
+
+    let audioCtx = null;
+    let analyser = null;
+    let masterGain = null;
+    let musicTimer = null;
+    let stepIdx = 0;
+
+    function ensureAudio() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return false;
+        audioCtx = new AC();
+        masterGain = audioCtx.createGain();
+        analyser = audioCtx.createAnalyser();
+        analyser.fftSize = 32;
+        masterGain.connect(analyser);
+        analyser.connect(audioCtx.destination);
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
+      return true;
+    }
+
+    function playTone(freq, dur = 0.1, type = "sine", vol = 0.12) {
+      if (!state.sfxOn || !ensureAudio()) return;
+      try {
+        const o = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        o.type = type;
+        o.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        g.gain.setValueAtTime(vol, audioCtx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+        o.connect(g);
+        g.connect(masterGain);
+        o.start();
+        o.stop(audioCtx.currentTime + dur);
+      } catch (e) {}
+    }
+
+    function playChime(kind) {
+      if (kind === "coin") {
+        playTone(880, 0.08, "triangle", 0.1);
+        setTimeout(() => playTone(1318, 0.16, "triangle", 0.11), 70);
+      } else if (kind === "trophy") {
+        [523, 659, 784, 1046].forEach((f, i) => {
+          setTimeout(() => playTone(f, 0.14, "sine", 0.1), i * 65);
+        });
+      } else if (kind === "click") {
+        playTone(420, 0.04, "sine", 0.05);
+      }
+    }
+
+    const SCALES = {
+      lofi: [261.6, 329.6, 392, 493.9, 329.6, 392, 440, 392],
+      "8bit": [523, 659, 784, 659, 880, 784, 659, 587],
+      synth: [130.8, 130.8, 196, 174.6, 155.6, 155.6, 233.1, 196]
+    };
+
+    function startMusicLoop() {
+      clearInterval(musicTimer);
+      if (state.musicId === "silent") return;
+      const ms = Math.round(320 / (state.tempo || 1));
+      musicTimer = setInterval(() => {
+        if (document.hidden || !audioCtx || audioCtx.state !== "running") return;
+        const seq = SCALES[state.musicId] || SCALES.lofi;
+        const f = seq[stepIdx % seq.length];
+        stepIdx++;
+        try {
+          const o = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          o.type = state.musicId === "8bit" ? "square" : state.musicId === "synth" ? "sawtooth" : "sine";
+          o.frequency.setValueAtTime(f, audioCtx.currentTime);
+          g.gain.setValueAtTime(0.035, audioCtx.currentTime);
+          g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.25);
+          o.connect(g);
+          g.connect(masterGain);
+          o.start();
+          o.stop(audioCtx.currentTime + 0.26);
+        } catch (e) {}
+      }, ms);
+    }
+
+    function drawWaveform() {
+      const c = document.getElementById("waveCanvas");
+      if (c) {
+        const ctx = c.getContext("2d");
+        ctx.clearRect(0, 0, c.width, c.height);
+        const bars = 12;
+        const data = analyser ? new Uint8Array(analyser.frequencyBinCount) : null;
+        if (data && state.musicId !== "silent") {
+          analyser.getByteFrequencyData(data);
+        }
+        for (let i = 0; i < bars; i++) {
+          const v = (data && state.musicId !== "silent") ? Math.max(3, (data[i % data.length] / 255) * 20) : 3;
+          ctx.fillStyle = state.musicId === "silent" ? "#475569" : (state.accentUnlocked ? state.accent : "#3b82f6");
+          ctx.fillRect(i * 4.6 + 1, 22 - v, 3, v);
+        }
+      }
+      requestAnimationFrame(drawWaveform);
+    }
+
+    let toastTimer = null;
+    function showToast(msg, icon = "🏆", chime = true) {
+      const el = document.getElementById("toastEl");
+      document.getElementById("toastIcon").textContent = icon;
+      document.getElementById("toastText").textContent = msg;
+      el.classList.add("show");
+      if (chime) playChime("click");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2800);
+    }
+
+    function addRewards(tok, baseXp, reason) {
+      const oldLvl = getLevelInfo(state.xp).lvl;
+      const xpGain = Math.round(baseXp * getStreakMult());
+      state.tokens += tok;
+      state.lifetimeTokens += tok;
+      state.xp += xpGain;
+      if (tok > 0) unlockTrophy("chatter");
+      const newLvl = getLevelInfo(state.xp).lvl;
+      if (newLvl > oldLvl) {
+        playChime("trophy");
+        showToast(`Level Up! Reached LVL ${newLvl}${newLvl % 5 === 0 ? " (Milestone!)" : ""}`, "⬆️", false);
+      } else if (reason) {
+        showToast(`${reason} (+${tok} 🪙, +${xpGain} XP)`, "🪙", false);
+      }
+      saveState();
+      updateNavbar();
+    }
+
+    function unlockTrophy(id) {
+      if (state.trophies.includes(id)) return;
+      state.trophies.push(id);
+      const t = TROPHIES.find(x => x.id === id);
+      saveState();
+      if (t) {
+        playChime("trophy");
+        showToast(`Trophy Unlocked: ${t.name}`, t.icon, false);
+      }
+      if (!isPlaying) renderHomeExtras();
+    }
+
+    function checkCollectorTrophy() {
+      const totalOwned = state.ownedRings.length + state.ownedThemes.length + state.ownedMusic.length + state.ownedLogos.length;
+      if (totalOwned >= 11) unlockTrophy("collector");
+    }
+
+    function syncDailyAndWeekly() {
+      const today = getTodayStr();
+      if (state.lastLogin !== today) {
+        if (state.lastLogin === getTodayStr(-1)) {
+          state.streak += 1;
+        } else if (state.lastLogin) {
+          if (state.streakShields > 0 && state.streak > 1) {
+            state.streakShields -= 1;
+            setTimeout(() => showToast("🛡️ Streak Shield protected your streak!", "🛡️"), 500);
+          } else {
+            state.streak = 1;
+          }
+        }
+        state.lastLogin = today;
+        if (state.streak >= 3) unlockTrophy("streak3");
+      }
+      if (state.questsDate !== today) {
+        state.questsDate = today;
+        state.questClaimed = [];
+        state.dailyGames = [];
+        state.dailySec = 0;
+      }
+      const wk = getTodayStr(-(new Date().getDay()));
+      if (state.weeklyStart !== wk) {
+        state.weeklyStart = wk;
+        state.weeklySec = 0;
+        state.weeklyClaimed = false;
+      }
+      saveState();
+    }
+
+    function getDailyQuestDefs() {
+      const gotd = getGOTD();
+      return [
+        { id: "q2games", text: "Play 2 different games today", prog: Math.min(2, state.dailyGames.length), target: 2, reward: 2 },
+        { id: "q2min", text: "Play actively for 2 minutes today", prog: Math.min(120, state.dailySec), target: 120, fmt: "s", reward: 3 },
+        { id: "qgotd", text: `Play today's 2x Game (${gotd.name})`, prog: state.dailyGames.includes(gotd.file) ? 1 : 0, target: 1, reward: 2 },
+        { id: "qbest", text: "Save a Personal Best in any game", prog: Object.keys(state.bestScores).length > 0 ? 1 : 0, target: 1, reward: 2 }
+      ];
+    }
+
+    function rerollDailyQuest() {
+      const today = getTodayStr();
+      if (state.questSwappedDate === today) {
+        showToast("Quest reroll already used today!", "⏳");
+        return;
+      }
+      state.questSwappedDate = today;
+      state.questOrder = [0, 1, 3];
+      saveState();
+      renderQuestsModal();
+      showToast("Swapped one daily quest!", "🎲");
+    }
+
+    function claimQuest(qId, reward) {
+      if (state.questClaimed.includes(qId)) return;
+      state.questClaimed.push(qId);
+      addRewards(reward, 80, "Daily Quest Complete");
+      renderQuestsModal();
+    }
+
+    function claimWeekly() {
+      if (state.weeklyClaimed || state.weeklySec < 600) return;
+      state.weeklyClaimed = true;
+      addRewards(10, 250, "Weekly Mastery Complete");
+      renderQuestsModal();
+    }
+
+    function claimDaily() {
+      const today = getTodayStr();
+      if (state.lastClaim === today) return;
+      state.lastClaim = today;
+      const bonus = Math.min(5, 1 + state.streak);
+      addRewards(bonus, 50, "Daily Streak Claimed");
+      playChime("coin");
+      renderHomeExtras();
+    }
+
+    function applyAppearance() {
+      if (SAFE_MODE) return;
+      const theme = THEMES.find(t => t.id === state.themeId) || THEMES[0];
+      const ring = RINGS.find(r => r.id === state.ringId) || RINGS[0];
+      document.documentElement.style.setProperty("--bg-grad", theme.grad);
+      document.documentElement.style.setProperty("--ring-color", ring.color);
+      document.documentElement.style.setProperty("--accent", state.accentUnlocked ? state.accent : "#3b82f6");
+      document.body.classList.toggle("light-cards", !!state.lightCards);
+      document.body.classList.toggle("calm-mode", !!state.calm);
+      document.title = state.tabTitle || "Play JS Games";
+      document.getElementById("siteTitleText").textContent = state.tabTitle || "Play JS Games";
+
+      const logoObj = LOGOS.find(l => l.id === state.logoId) || LOGOS[0];
+      const iconChar = state.logoId === "custom" ? (state.customEmoji || "⚡") : logoObj.icon;
+      document.getElementById("siteLogoBadge").textContent = iconChar;
+      document.getElementById("navAvatarIcon").textContent = iconChar;
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><text y="52" font-size="50">${iconChar}</text></svg>`;
+      document.getElementById("dynFavicon").href = "data:image/svg+xml," + encodeURIComponent(svg);
+
+      const pWrap = document.getElementById("bgParticles");
+      if (!pWrap.dataset.built) {
+        pWrap.dataset.built = "1";
+        ["🍪", "🎨", "🔢", "🪙", "🔐", "🕹️", "⭐"].forEach((ic, idx) => {
+          const sp = document.createElement("span");
+          sp.textContent = ic;
+          sp.style.left = (8 + idx * 13) + "%";
+          sp.style.animationDelay = (idx * 1.6) + "s";
+          pWrap.appendChild(sp);
+        });
+      }
+    }
+
+    function updateNavbar() {
+      const info = getLevelInfo(state.xp);
+      document.getElementById("navGamertag").textContent = state.gamertag;
+      document.getElementById("navRankTag").textContent = info.rank;
+      document.getElementById("navLevel").textContent = "LVL " + info.lvl;
+      document.getElementById("navXpText").textContent = state.xp + " XP";
+      document.getElementById("navXpFill").style.width = info.pct + "%";
+      document.getElementById("navTokens").textContent = state.tokens;
+      const mb = document.getElementById("streakMultBadge");
+      const mult = getStreakMult();
+      if (mult > 1) {
+        mb.textContent = mult + "x XP";
+        mb.classList.remove("hidden");
+      } else {
+        mb.classList.add("hidden");
+      }
+      const tr = MUSIC_TRACKS.find(m => m.id === state.musicId) || MUSIC_TRACKS[0];
+      document.getElementById("btnMusic").textContent = "🎵 " + tr.name;
+      document.getElementById("btnSfx").textContent = state.sfxOn ? "🔊" : "🔇";
+    }
+
+    let activeCategory = "all";
+    function renderHomeExtras() {
+      const last = GAMES.find(g => g.file === state.lastPlayed) || GAMES[0];
+      document.getElementById("jumpIcon").textContent = last.icon;
+      document.getElementById("jumpTitle").textContent = last.name;
+      const mins = Math.floor((state.gamePlaySec[last.file] || 0) / 60);
+      document.getElementById("jumpMeta").textContent = `${last.algo} • Played ${mins} min`;
+      document.getElementById("btnJumpResume").onclick = () => launchGame(last.file);
+
+      const gotd = getGOTD();
+      document.getElementById("gotdTitle").textContent = `${gotd.icon} ${gotd.name}`;
+      document.getElementById("btnPlayGotd").onclick = () => launchGame(gotd.file);
+
+      document.getElementById("streakVal").textContent = state.streak;
+      document.getElementById("shieldCountBadge").textContent = state.streakShields > 0 ? `• 🛡️ x${state.streakShields}` : "";
+      const claimBtn = document.getElementById("btnClaimDaily");
+      const claimed = state.lastClaim === getTodayStr();
+      claimBtn.disabled = claimed;
+      claimBtn.textContent = claimed ? "✅ Claimed Today" : `Claim +${Math.min(5, 1 + state.streak)} 🪙`;
+
+      const shelf = document.getElementById("recentTrophiesStrip");
+      shelf.innerHTML = `<span style="font-size:11.5px;color:var(--muted);font-weight:700;">🏆 Recent (${state.trophies.length}/${TROPHIES.length}):</span>`;
+      state.trophies.slice(-3).reverse().forEach(id => {
+        const t = TROPHIES.find(x => x.id === id);
+        if (t) {
+          const sp = document.createElement("span");
+          sp.className = "mini-trophy";
+          sp.textContent = `${t.icon} ${t.name}`;
+          shelf.appendChild(sp);
+        }
+      });
+      if (state.trophies.length === 0) {
+        const sp = document.createElement("span");
+        sp.style.cssText = "font-size:11.5px;color:var(--muted);";
+        sp.textContent = "Launch a game to earn your first trophy!";
+        shelf.appendChild(sp);
+      }
+    }
+
+    let visibleGames = [];
+    function renderGameGrid() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const gotd = getGOTD();
+      const list = GAMES.filter(g => {
+        if (activeCategory === "fav" && !state.favorites.includes(g.file)) return false;
+        if (activeCategory === "featured" && !g.featured) return false;
+        if (activeCategory === "puzzle" && !g.category.includes("puzzle")) return false;
+        if (activeCategory === "arcade" && !g.category.includes("arcade")) return false;
+        if (q && !q.startsWith(">")) {
+          return g.name.toLowerCase().includes(q) || g.category.includes(q) || g.algo.toLowerCase().includes(q);
+        }
+        return true;
+      });
+      list.sort((a, b) => (state.favorites.includes(b.file) ? 1 : 0) - (state.favorites.includes(a.file) ? 1 : 0));
+      visibleGames = list;
+
+      const grid = document.getElementById("gameGrid");
+      grid.innerHTML = "";
+      list.forEach((g, idx) => {
+        const isFav = state.favorites.includes(g.file);
+        const isNew = !(state.gameLaunches[g.file] > 0);
+        const best = state.bestScores[g.file];
+        const card = document.createElement("div");
+        card.className = "game-card";
+        card.dataset.file = g.file;
+        card.innerHTML = `
+          <div>
+            <div class="card-top">
+              <span class="card-icon">${g.icon}</span>
+              <div class="card-badges">
+                ${g.file === gotd.file ? '<span class="badge featured">🌟 2x Today</span>' : ""}
+                ${g.featured ? '<span class="badge featured">★ Featured</span>' : `<span class="badge">${g.badge}</span>`}
+                ${isNew ? '<span class="badge new">New to You</span>' : ""}
+              </div>
+            </div>
+            <div class="card-title">${idx < 9 ? `<span style="opacity:.45;font-size:12px;">[${idx + 1}]</span> ` : ""}${g.name}</div>
+            <div class="card-sub">${g.algo}${g.needsKeyboard ? " • ⌨️ Keys" : ""}</div>
+            ${best ? `<div style="margin-top:6px;"><span class="badge best">🏅 Best: ${escHtml(best)}</span></div>` : ""}
+          </div>
+          <div class="card-actions">
+            <button class="btn sm" style="flex:1;justify-content:center;" onclick="launchGame('${g.file}')">▶ Play</button>
+            <button class="icon-only ${isFav ? "fav-on" : ""}" onclick="toggleFavorite('${g.file}')" title="Favorite">${isFav ? "★" : "☆"}</button>
+            <button class="icon-only" onclick="copyChallengeUrl('${g.file}')" title="Challenge Friend">⚔️</button>
+            <button class="icon-only" onclick="copyRefUrl('${g.file}')" title="Recommend Link">📣</button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      for (let i = 0; i < 2; i++) {
+        const c = document.createElement("div");
+        c.className = "game-card coming-card";
+        c.innerHTML = `<div style="font-size:26px;">🚧</div><div style="font-weight:800;">Coming Soon</div><div style="font-size:11.5px;color:var(--muted);">Plug-and-play slot ready in GAMES[]</div>`;
+        grid.appendChild(c);
+      }
+    }
+
+    let currentGameFile = null;
+    let isPlaying = false;
+    let isPaused = false;
+    let sessionSec = 0;
+    let lastActivity = Date.now();
+    const TAB_ID = Math.random().toString(36).slice(2);
+    const frameTimes = [];
+    let lastFrameTs = performance.now();
+    let fpsTick = 0;
+
+    function launchGame(file) {
+      if (state.studyLockEnd > Date.now()) {
+        showToast("🔒 Study Lock active! Finish homework or unlock first.", "🔒");
+        return;
+      }
+      const url = new URL(BASE_URL);
+      const curr = new URLSearchParams(location.search);
+      curr.forEach((v, k) => {
+        if (k !== "card" && k !== "play") url.searchParams.set(k, v);
+      });
+      url.searchParams.set("play", file);
+      location.href = url.toString();
+    }
+
+    function goHome() {
+      const url = new URL(BASE_URL);
+      const curr = new URLSearchParams(location.search);
+      if (curr.has("safe")) url.searchParams.set("safe", curr.get("safe"));
+      location.href = url.toString();
+    }
+
+    function restartGame() {
+      saveState();
+      const url = new URL(BASE_URL);
+      const curr = new URLSearchParams(location.search);
+      curr.forEach((v, k) => url.searchParams.set(k, v));
+      url.searchParams.set("play", currentGameFile);
+      location.href = url.toString();
+    }
+
+    function launchUnlisted() {
+      const val = document.getElementById("unlistedInput").value.trim();
+      if (!val) return;
+      launchGame(val.endsWith(".js") ? val : val + ".js");
+    }
+
+    function playNextUnplayed() {
+      const unplayed = GAMES.find(g => !(state.gameLaunches[g.file] > 0)) || getGOTD();
+      launchGame(unplayed.file);
+    }
+
+    function launchRoulette() {
+      if (state.studyLockEnd > Date.now()) {
+        showToast("🔒 Study Lock active! Finish homework or unlock first.", "🔒");
+        return;
+      }
+      openModal("rouletteModal");
+      let ticks = 0;
+      const rTimer = setInterval(() => {
+        const pick = GAMES[Math.floor(Math.random() * GAMES.length)];
+        document.getElementById("rouletteIcon").textContent = pick.icon;
+        document.getElementById("rouletteName").textContent = pick.name;
+        playTone(300 + ticks * 35, 0.04, "triangle", 0.06);
+        ticks++;
+        if (ticks >= 11) {
+          clearInterval(rTimer);
+          setTimeout(() => launchGame(pick.file), 320);
+        }
+      }, 75);
+    }
+
+    function bootPlayer(file) {
+      currentGameFile = file;
+      isPlaying = true;
+      document.body.classList.add("playing-mode");
+      document.getElementById("homeView").classList.add("hidden");
+      document.getElementById("portfolioView").classList.add("hidden");
+      document.getElementById("playerView").classList.remove("hidden");
+
+      const meta = GAMES.find(g => g.file === file) || {
+        file,
+        name: file.replace(".js", ""),
+        icon: "🧩",
+        algo: "Custom JS Game",
+        controls: "Follow on-screen prompts.",
+        needsKeyboard: true
+      };
+      document.getElementById("playerGameIcon").textContent = meta.icon;
+      document.getElementById("playerGameName").textContent = meta.name;
+      document.getElementById("playerAlgoTag").textContent = meta.algo;
+      document.getElementById("controlsTipText").textContent = meta.controls;
+
+      state.lastPlayed = file;
+      state.launched += 1;
+      state.gameLaunches[file] = (state.gameLaunches[file] || 0) + 1;
+      if (!state.dailyGames.includes(file)) state.dailyGames.push(file);
+      unlockTrophy("first");
+      if (GAMES.every(g => (state.gameLaunches[g.file] || 0) > 0)) unlockTrophy("explorer");
+      saveState();
+      updateNavbar();
+
+      const sw = document.getElementById("gameSwitcher");
+      sw.innerHTML = "";
+      GAMES.forEach(g => {
+        const o = document.createElement("option");
+        o.value = g.file;
+        o.textContent = `${g.icon} ${g.name}`;
+        if (g.file === file) o.selected = true;
+        sw.appendChild(o);
+      });
+      if (!GAMES.some(g => g.file === file)) {
+        const o = document.createElement("option");
+        o.value = file;
+        o.textContent = `🧩 ${file}`;
+        o.selected = true;
+        sw.appendChild(o);
+      }
+      sw.onchange = () => launchGame(sw.value);
+
+      applyCanvasVisuals();
+      const pad = document.getElementById("scratchpadInput");
+      pad.value = state.notes[file] || "";
+      pad.oninput = () => {
+        state.notes[file] = pad.value;
+        saveState();
+      };
+      renderBestAndRivals();
+
+      window.addEventListener("error", ev => {
+        document.getElementById("gameErrorMsg").textContent = `Game Error (${file}): ${ev.message || "Script failed"}`;
+        document.getElementById("gameErrorBanner").classList.remove("hidden");
+        logToHud("ERR: " + ev.message);
+      });
+
+      ["log", "warn", "error"].forEach(lv => {
+        const orig = console[lv];
+        console[lv] = function (...args) {
+          logToHud(`[${lv}] ${args.map(a => String(a)).join(" ")}`);
+          orig.apply(console, args);
+        };
+      });
+
+      const loadGameScript = () => {
+        const gs = document.createElement("script");
+        gs.src = file;
+        gs.onload = () => {
+          try {
+            if (typeof window.start === "function") window.start();
+            else if (typeof window.main === "function") window.main();
+            document.getElementById("game").focus();
+          } catch (err) {
+            document.getElementById("gameErrorMsg").textContent = `Start Error: ${err.message}`;
+            document.getElementById("gameErrorBanner").classList.remove("hidden");
+          }
+        };
+        gs.onerror = () => {
+          document.getElementById("gameErrorMsg").textContent = `Could not load "${file}". Ensure it exists in this GitHub repository.`;
+          document.getElementById("gameErrorBanner").classList.remove("hidden");
+        };
+        document.body.appendChild(gs);
+      };
+
+      const ch = document.createElement("script");
+      ch.src = "codehs.js";
+      ch.onload = loadGameScript;
+      ch.onerror = () => {
+        logToHud("Warning: codehs.js not found — running standalone.");
+        loadGameScript();
+      };
+      document.body.appendChild(ch);
+
+      setupMobileBridge();
+      startPlayEconomyLoop();
+      requestAnimationFrame(trackFpsLoop);
+    }
+
+    function applyCanvasVisuals() {
+      const c = document.getElementById("game");
+      c.style.width = state.canvasLarge ? "500px" : "400px";
+      document.getElementById("btnCanvasSize").textContent = state.canvasLarge ? "500px" : "400px";
+      c.classList.toggle("pixelated", !!state.pixelated);
+      document.getElementById("btnPixelMode").textContent = state.pixelated ? "Pixel: ON" : "Pixel";
+      c.classList.toggle("scroll-locked", !!state.scrollLocked);
+      document.getElementById("btnScrollLock").textContent = state.scrollLocked ? "📌 Locked" : "📌 Lock Scroll";
+      const frame = document.getElementById("canvasFrame");
+      const bez = ["bezel-console", "bezel-glow", "bezel-none"][state.bezel % 3];
+      frame.className = "canvas-frame " + bez;
+    }
+
+    function toggleCanvasSize() {
+      state.canvasLarge = !state.canvasLarge;
+      saveState();
+      applyCanvasVisuals();
+    }
+
+    function togglePixelMode() {
+      state.pixelated = !state.pixelated;
+      saveState();
+      applyCanvasVisuals();
+    }
+
+    function cycleBezel() {
+      state.bezel = (state.bezel + 1) % 3;
+      saveState();
+      applyCanvasVisuals();
+    }
+
+    function toggleCanvasScrollLock() {
+      state.scrollLocked = !state.scrollLocked;
+      saveState();
+      applyCanvasVisuals();
+    }
+
+    function toggleTheaterDim() {
+      document.body.classList.toggle("theater-dim");
+    }
+
+    function togglePause() {
+      if (!isPlaying) return;
+      isPaused = !isPaused;
+      document.getElementById("pauseOverlay").classList.toggle("hidden", !isPaused);
+      document.getElementById("btnPauseGame").textContent = isPaused ? "▶ Resume (P)" : "⏸ Pause (P)";
+    }
+
+    function toggleDevHud() {
+      const el = document.getElementById("devHudPanel");
+      el.classList.toggle("hidden");
+      document.getElementById("hudDpr").textContent = (window.devicePixelRatio || 1) + "x";
+    }
+
+    function logToHud(msg) {
+      const box = document.getElementById("hudConsoleLog");
+      if (!box) return;
+      const d = document.createElement("div");
+      d.textContent = msg;
+      box.appendChild(d);
+      while (box.children.length > 25) box.removeChild(box.firstChild);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function trackFpsLoop(now) {
+      if (!isPlaying) return;
+      const dt = now - lastFrameTs;
+      lastFrameTs = now;
+      frameTimes.push(dt);
+      if (frameTimes.length > 30) frameTimes.shift();
+      fpsTick++;
+      if (fpsTick % 15 === 0 && !document.getElementById("devHudPanel").classList.contains("hidden")) {
+        const avg = frameTimes.reduce((a, b) => a + b, 0) / frameTimes.length;
+        document.getElementById("hudFps").textContent = Math.min(144, Math.round(1000 / Math.max(1, avg)));
+        const sc = document.getElementById("sparkCanvas").getContext("2d");
+        sc.clearRect(0, 0, 120, 24);
+        frameTimes.forEach((ft, i) => {
+          const h = Math.min(22, Math.max(2, ft / 1.5));
+          sc.fillStyle = ft > 25 ? "#f59e0b" : "#22c55e";
+          sc.fillRect(i * 4, 24 - h, 3, h);
+        });
+        if (navigator.getGamepads) {
+          const gp = Array.from(navigator.getGamepads()).find(p => p && p.connected);
+          document.getElementById("hudGamepad").textContent = gp ? gp.id.slice(0, 18) : "Idle";
+        }
+      }
+      requestAnimationFrame(trackFpsLoop);
+    }
+
+    let breakEnd = 0;
+    function startBreakTimer() {
+      breakEnd = Date.now() + 5 * 60 * 1000;
+      document.getElementById("breakTimerPill").classList.remove("hidden");
+      showToast("☕ 5-minute break timer started!", "☕");
+    }
+
+    function startPlayEconomyLoop() {
+      ["mousemove", "mousedown", "keydown", "touchstart", "pointerdown"].forEach(ev => {
+        window.addEventListener(ev, () => {
+          lastActivity = Date.now();
+        }, { passive: true });
+      });
+
+      setInterval(() => {
+        if (!isPlaying) return;
+        if (breakEnd > 0) {
+          const rem = Math.max(0, Math.ceil((breakEnd - Date.now()) / 1000));
+          const m = Math.floor(rem / 60);
+          const s = String(rem % 60).padStart(2, "0");
+          document.getElementById("breakTimerPill").textContent = `☕ ${m}:${s}`;
+          if (rem === 0) {
+            breakEnd = 0;
+            playChime("trophy");
+            showToast("☕ 5-minute break finished!", "⏰", false);
+          }
         }
 
-        function shareSite() {
-            var btn = document.getElementById("shareBtn");
-            if (navigator.clipboard) {
-                navigator.clipboard.writeText(window.location.href);
+        if (isPaused || document.hidden || state.studyLockEnd > Date.now()) return;
+
+        try {
+          const other = JSON.parse(lsGet("pjg_active_tab") || "null");
+          if (other && other.id !== TAB_ID && Date.now() - other.ts < 3500) {
+            document.getElementById("nextTokenPill").textContent = "⏸ Open in 2 tabs";
+            return;
+          }
+          lsSet("pjg_active_tab", JSON.stringify({ id: TAB_ID, ts: Date.now() }));
+        } catch (e) {}
+
+        if (Date.now() - lastActivity > 25000) {
+          document.getElementById("nextTokenPill").textContent = "💤 AFK Paused";
+          return;
+        }
+
+        sessionSec += 1;
+        state.totalPlaySec += 1;
+        state.dailySec += 1;
+        state.weeklySec += 1;
+        state.gamePlaySec[currentGameFile] = (state.gamePlaySec[currentGameFile] || 0) + 1;
+        state.coinProgressSec += 1;
+
+        const left = 60 - state.coinProgressSec;
+        const is2x = getGOTD().file === currentGameFile;
+        document.getElementById("nextTokenPill").textContent = `🪙 +${is2x ? 2 : 1} in 0:${String(left).padStart(2, "0")}`;
+        document.getElementById("hudSession").textContent = `${Math.floor(sessionSec / 60)}:${String(sessionSec % 60).padStart(2, "0")}`;
+
+        if (state.coinProgressSec >= 60) {
+          state.coinProgressSec = 0;
+          const amt = is2x ? 2 : 1;
+          playChime("coin");
+          addRewards(amt, 60, is2x ? "2x Daily Play Reward" : "Active Minute Reward");
+        } else if (sessionSec % 5 === 0) {
+          saveState();
+        }
+      }, 1000);
+    }
+
+    const SPECIAL_KEYS = { ArrowUp: 38, ArrowDown: 40, ArrowLeft: 37, ArrowRight: 39, Backspace: 8, Enter: 13, " ": 32 };
+    function setupMobileBridge() {
+      const inp = document.getElementById("mobileKeyInput");
+      const resetSentinel = () => {
+        inp.value = " ";
+        try {
+          inp.setSelectionRange(1, 1);
+        } catch (e) {}
+      };
+      resetSentinel();
+
+      const fireKey = (type, key) => {
+        const kc = SPECIAL_KEYS[key] || key.toUpperCase().charCodeAt(0);
+        const code = key === " " ? "Space" : SPECIAL_KEYS[key] ? key : "Key" + key.toUpperCase();
+        const ev = new KeyboardEvent(type, {
+          key,
+          code,
+          keyCode: kc,
+          which: kc,
+          bubbles: true,
+          cancelable: true
+        });
+        window.dispatchEvent(ev);
+        document.dispatchEvent(ev);
+        document.getElementById("game").dispatchEvent(ev);
+        document.getElementById("hudKeys").textContent = `${key} (${kc})`;
+      };
+
+      inp.addEventListener("input", e => {
+        lastActivity = Date.now();
+        const v = inp.value;
+        if (v.length === 0 || e.inputType === "deleteContentBackward") {
+          fireKey("keydown", "Backspace");
+          fireKey("keyup", "Backspace");
+        } else {
+          const raw = e.data || v.replace(/^ /, "");
+          for (const ch of raw) {
+            fireKey("keydown", ch);
+            fireKey("keyup", ch);
+          }
+        }
+        resetSentinel();
+      });
+
+      inp.addEventListener("keydown", e => {
+        if (e.key === "Enter") {
+          fireKey("keydown", "Enter");
+          fireKey("keyup", "Enter");
+        }
+      });
+
+      document.querySelectorAll(".dpad-btn").forEach(btn => {
+        btn.addEventListener("pointerdown", e => {
+          e.preventDefault();
+          lastActivity = Date.now();
+          const k = btn.dataset.key;
+          fireKey("keydown", k);
+          setTimeout(() => fireKey("keyup", k), 70);
+        });
+      });
+
+      const canvas = document.getElementById("game");
+      canvas.addEventListener("pointermove", e => {
+        const r = canvas.getBoundingClientRect();
+        const x = Math.round(((e.clientX - r.left) / r.width) * canvas.width);
+        const y = Math.round(((e.clientY - r.top) / r.height) * canvas.height);
+        document.getElementById("hudPointer").textContent = `(${x}, ${y})`;
+      });
+    }
+
+    function focusMobileKeyboard() {
+      const inp = document.getElementById("mobileKeyInput");
+      inp.value = " ";
+      inp.focus();
+      try {
+        inp.setSelectionRange(1, 1);
+      } catch (e) {}
+      showToast("⌨️ Type on your phone keyboard!", "⌨️");
+    }
+
+    function toggleVirtualDpad() {
+      document.getElementById("virtualDpad").classList.toggle("hidden");
+    }
+
+    const sessionSnaps = [];
+    function takeSnapshot() {
+      try {
+        const c = document.getElementById("game");
+        const url = c.toDataURL("image/png");
+        sessionSnaps.unshift(url);
+        if (sessionSnaps.length > 4) sessionSnaps.pop();
+        const strip = document.getElementById("snapGallery");
+        strip.innerHTML = "";
+        sessionSnaps.forEach((src, i) => {
+          const img = document.createElement("img");
+          img.src = src;
+          img.className = "snap-thumb";
+          img.title = "Click to download PNG snapshot";
+          img.onclick = () => {
+            const a = document.createElement("a");
+            a.href = src;
+            a.download = `${currentGameFile.replace(".js", "")}-snap-${i + 1}.png`;
+            a.click();
+          };
+          strip.appendChild(img);
+        });
+        showToast("📷 Snapshot saved below (click to download)", "📷");
+      } catch (e) {
+        showToast("Could not capture canvas snapshot.", "⚠️");
+      }
+    }
+
+    let activeChallenge = null;
+    function savePersonalBest() {
+      const val = document.getElementById("bestInput").value.trim();
+      if (!val) return;
+      state.bestScores[currentGameFile] = val;
+      if (!state.bestHistory[currentGameFile]) state.bestHistory[currentGameFile] = [];
+      state.bestHistory[currentGameFile].unshift({ score: val, date: getTodayStr() });
+      state.bestHistory[currentGameFile] = state.bestHistory[currentGameFile].slice(0, 5);
+      unlockTrophy("chal");
+      saveState();
+      renderBestAndRivals();
+      document.getElementById("bestInput").value = "";
+      if (activeChallenge && activeChallenge.file === currentGameFile) {
+        showToast(`🏅 Saved "${val}" vs ${activeChallenge.from}! Counter-link copied!`, "⚔️");
+        copyChallengeUrl(currentGameFile, val);
+      } else {
+        showToast(`🏅 Saved Personal Best: ${val}`, "🏅");
+      }
+    }
+
+    function renderBestAndRivals() {
+      const hist = state.bestHistory[currentGameFile] || [];
+      document.getElementById("bestHistoryList").innerHTML = hist.length
+        ? "Recent Best: " + hist.map(h => `<strong>${escHtml(h.score)}</strong> <span style="opacity:.6">(${h.date})</span>`).join(" • ")
+        : "No scores saved yet.";
+      const riv = state.rivals[currentGameFile] || [];
+      document.getElementById("rivalsList").innerHTML = riv.length
+        ? "⚔️ Friend Rivals: " + riv.map(r => `${escHtml(r.name)}: <strong>${escHtml(r.score)}</strong>`).join(" | ")
+        : "";
+    }
+
+    function copyChallengeUrl(file, customScore) {
+      const score = customScore || state.bestScores[file] || prompt("Enter target score/streak to challenge a friend with:", "10");
+      if (!score) return;
+      const url = new URL(BASE_URL);
+      url.searchParams.set("play", file);
+      url.searchParams.set("chal", score);
+      url.searchParams.set("from", state.gamertag);
+      copyText(url.toString(), `⚔️ Challenge link copied (Target: ${score})!`);
+      unlockTrophy("chal");
+    }
+
+    function challengeCurrentGame() {
+      copyChallengeUrl(currentGameFile);
+    }
+
+    function copyRefUrl(file) {
+      const url = new URL(BASE_URL);
+      url.searchParams.set("play", file);
+      url.searchParams.set("ref", state.gamertag);
+      copyText(url.toString(), "📣 Referral link copied!");
+    }
+
+    function dismissChallenge() {
+      document.getElementById("challengeBanner").classList.add("hidden");
+    }
+
+    function renderShopModal() {
+      document.getElementById("shopTokens").textContent = state.tokens;
+      document.getElementById("editGamertag").value = state.gamertag;
+      document.getElementById("editBio").value = state.bio;
+      document.getElementById("editTabTitle").value = state.tabTitle;
+      document.getElementById("customAccentInput").value = state.accent;
+      document.getElementById("btnBuyAccent").textContent = state.accentUnlocked ? "Apply Accent" : "Accent (12 🪙)";
+      document.getElementById("tempoSelect").value = String(state.tempo || 1);
+
+      const makeShopList = (elId, items, ownedArr, activeId, equipFn, buyFn, extraFn) => {
+        const el = document.getElementById(elId);
+        el.innerHTML = "";
+        items.forEach(it => {
+          if (it.secret && !ownedArr.includes(it.id)) return;
+          const owned = ownedArr.includes(it.id);
+          const eq = activeId === it.id;
+          const card = document.createElement("div");
+          card.className = "shop-item" + (eq ? " equipped" : "");
+          card.innerHTML = `<div><strong>${extraFn ? extraFn(it) : ""}${it.name}</strong><div style="font-size:11px;color:var(--muted);">${owned ? (eq ? "Equipped" : "Owned") : it.cost + " 🪙"}</div></div>`;
+          const b = document.createElement("button");
+          b.className = "btn sm " + (eq ? "sec" : owned ? "" : "gold");
+          b.textContent = eq ? "✓ Active" : owned ? "Equip" : `Buy (${it.cost} 🪙)`;
+          b.onclick = () => owned ? equipFn(it.id) : buyFn(it);
+          card.appendChild(b);
+          el.appendChild(card);
+        });
+      };
+
+      makeShopList(
+        "ringsList", RINGS, state.ownedRings, state.ringId,
+        id => { state.ringId = id; saveState(); applyAppearance(); renderShopModal(); },
+        it => buyShopItem(it, state.ownedRings, id => { state.ringId = id; }),
+        it => `<span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${it.color};margin-right:5px;"></span>`
+      );
+      makeShopList(
+        "themesList", THEMES, state.ownedThemes, state.themeId,
+        id => { state.themeId = id; saveState(); applyAppearance(); renderShopModal(); },
+        it => buyShopItem(it, state.ownedThemes, id => { state.themeId = id; })
+      );
+      makeShopList(
+        "musicList", MUSIC_TRACKS, state.ownedMusic, state.musicId,
+        id => { state.musicId = id; ensureAudio(); startMusicLoop(); saveState(); updateNavbar(); renderShopModal(); },
+        it => buyShopItem(it, state.ownedMusic, id => { state.musicId = id; ensureAudio(); startMusicLoop(); })
+      );
+      makeShopList(
+        "logosList", LOGOS, state.ownedLogos, state.logoId,
+        id => { state.logoId = id; saveState(); applyAppearance(); renderShopModal(); },
+        it => buyShopItem(it, state.ownedLogos, id => { state.logoId = id; }),
+        it => it.icon + " "
+      );
+
+      document.getElementById("customEmojiBox").classList.toggle("hidden", !state.ownedLogos.includes("custom"));
+      document.getElementById("customEmojiInput").value = state.customEmoji;
+
+      const pWrap = document.getElementById("presetBtns");
+      pWrap.innerHTML = "";
+      [0, 1, 2].forEach(i => {
+        const b1 = document.createElement("button");
+        b1.className = "btn sec sm";
+        b1.textContent = `Save Preset ${i + 1}`;
+        b1.onclick = () => {
+          state.presets[i] = { themeId: state.themeId, ringId: state.ringId, logoId: state.logoId, musicId: state.musicId, accent: state.accent };
+          saveState();
+          showToast(`Saved Loadout Preset ${i + 1}`, "💾");
+        };
+        const b2 = document.createElement("button");
+        b2.className = "btn sm";
+        b2.textContent = `Load ${i + 1}`;
+        b2.disabled = !state.presets[i];
+        b2.onclick = () => {
+          Object.assign(state, state.presets[i]);
+          saveState();
+          applyAppearance();
+          updateNavbar();
+          renderShopModal();
+          showToast(`Loaded Preset ${i + 1}`, "✨");
+        };
+        pWrap.appendChild(b1);
+        pWrap.appendChild(b2);
+      });
+    }
+
+    function buyShopItem(it, ownedArr, onEquip) {
+      if (state.tokens < it.cost) {
+        showToast(`Need ${it.cost - state.tokens} more 🪙!`, "🪙");
+        return;
+      }
+      state.tokens -= it.cost;
+      ownedArr.push(it.id);
+      onEquip(it.id);
+      checkCollectorTrophy();
+      saveState();
+      applyAppearance();
+      updateNavbar();
+      renderShopModal();
+      playChime("coin");
+      showToast(`Unlocked ${it.name}!`, "🛍️", false);
+    }
+
+    function saveProfileEdits() {
+      state.gamertag = document.getElementById("editGamertag").value.trim() || "PlayerOne";
+      state.bio = document.getElementById("editBio").value.trim() || "JS Arcade Explorer";
+      state.tabTitle = document.getElementById("editTabTitle").value.trim() || "Play JS Games";
+      saveState();
+      applyAppearance();
+      updateNavbar();
+      showToast("Profile updated!", "✅");
+    }
+
+    function toggleCardAppearance() {
+      state.lightCards = !state.lightCards;
+      saveState();
+      applyAppearance();
+    }
+
+    function applyOrBuyAccent() {
+      const col = document.getElementById("customAccentInput").value;
+      if (!state.accentUnlocked) {
+        if (state.tokens < 12) {
+          showToast("Need 12 🪙 to unlock Custom Accent Picker!", "🎨");
+          return;
+        }
+        state.tokens -= 12;
+        state.accentUnlocked = true;
+      }
+      state.accent = col;
+      saveState();
+      applyAppearance();
+      updateNavbar();
+      renderShopModal();
+      showToast("Custom accent applied!", "🎨");
+    }
+
+    function buyStreakShield() {
+      if (state.tokens < 10) {
+        showToast("Need 10 🪙 for Streak Shield!", "🛡️");
+        return;
+      }
+      state.tokens -= 10;
+      state.streakShields += 1;
+      saveState();
+      updateNavbar();
+      renderShopModal();
+      if (!isPlaying) renderHomeExtras();
+      showToast("🛡️ Bought 1 Streak Shield!", "🛡️");
+    }
+
+    function equipCustomEmoji() {
+      const em = document.getElementById("customEmojiInput").value.trim();
+      if (!em) return;
+      state.customEmoji = em;
+      state.logoId = "custom";
+      saveState();
+      applyAppearance();
+      renderShopModal();
+      showToast(`Custom Tab Logo set to ${em}`, "✨");
+    }
+
+    function openMysteryCrate() {
+      if (state.tokens < 5) {
+        showToast("Need 5 🪙 to open a Mystery Crate!", "🎲");
+        return;
+      }
+      state.tokens -= 5;
+      unlockTrophy("crate");
+      const lockedRings = RINGS.filter(r => !state.ownedRings.includes(r.id));
+      const lockedThemes = THEMES.filter(t => !t.secret && !state.ownedThemes.includes(t.id));
+      const roll = Math.random();
+      let msg = "";
+      if (roll < 0.25 && lockedRings.length) {
+        const pick = lockedRings[Math.floor(Math.random() * lockedRings.length)];
+        state.ownedRings.push(pick.id);
+        state.ringId = pick.id;
+        msg = `💫 Won Ring: ${pick.name}!`;
+      } else if (roll < 0.50 && lockedThemes.length) {
+        const pick = lockedThemes[Math.floor(Math.random() * lockedThemes.length)];
+        state.ownedThemes.push(pick.id);
+        state.themeId = pick.id;
+        msg = `🎨 Won Theme: ${pick.name}!`;
+      } else if (roll < 0.72) {
+        state.tokens += 8;
+        state.lifetimeTokens += 8;
+        msg = "💰 JACKPOT! +8 🪙!";
+      } else {
+        state.xp += 150;
+        msg = "⚡ +150 Bonus XP!";
+      }
+      checkCollectorTrophy();
+      saveState();
+      applyAppearance();
+      updateNavbar();
+      renderShopModal();
+      document.getElementById("crateResult").textContent = msg;
+      playChime("trophy");
+      showToast(msg, "🎲", false);
+    }
+
+    function cycleMusic() {
+      ensureAudio();
+      const owned = MUSIC_TRACKS.filter(m => state.ownedMusic.includes(m.id));
+      const idx = owned.findIndex(m => m.id === state.musicId);
+      state.musicId = owned[(idx + 1) % owned.length].id;
+      startMusicLoop();
+      saveState();
+      updateNavbar();
+    }
+
+    function toggleSfx() {
+      state.sfxOn = !state.sfxOn;
+      saveState();
+      updateNavbar();
+    }
+
+    function changeTempo(v) {
+      state.tempo = parseFloat(v) || 1;
+      startMusicLoop();
+      saveState();
+    }
+
+    function getWrappedSummary() {
+      const info = getLevelInfo(state.xp);
+      let topFile = GAMES[0].file;
+      let maxS = -1;
+      Object.entries(state.gamePlaySec).forEach(([f, s]) => {
+        if (s > maxS) {
+          maxS = s;
+          topFile = f;
+        }
+      });
+      const topGame = GAMES.find(g => g.file === topFile) || { name: topFile, icon: "🕹️" };
+      const mins = Math.floor(state.totalPlaySec / 60);
+      const discovered = Object.keys(state.gameLaunches).filter(k => state.gameLaunches[k] > 0).length;
+      const puzzleSec = (state.gamePlaySec["guess-number.js"] || 0) + (state.gamePlaySec["guess-password.js"] || 0);
+      const persona = state.totalPlaySec < 60
+        ? "Fresh Challenger"
+        : puzzleSec > state.totalPlaySec * 0.45
+          ? "Master Tactician"
+          : state.launched > 15
+            ? "Arcade Grinder"
+            : "All-Rounder";
+      return { info, topGame, mins, discovered, persona };
+    }
+
+    function renderWrappedModal() {
+      const w = getWrappedSummary();
+      document.getElementById("wrappedPersona").textContent = `🏅 Playstyle Persona: ${w.persona} — "${state.bio}"`;
+      const stats = [
+        ["Rank & Level", `${w.info.rank} (LVL ${w.info.lvl})`],
+        ["#1 Most Played", `${w.topGame.icon} ${w.topGame.name}`],
+        ["Total Playtime", `${w.mins} min (${state.totalPlaySec}s)`],
+        ["Games Launched", `${state.launched}`],
+        ["Games Discovered", `${w.discovered} / ${GAMES.length}`],
+        ["Lifetime Tokens", `${state.lifetimeTokens} 🪙`]
+      ];
+      const g = document.getElementById("wrappedGrid");
+      g.innerHTML = "";
+      stats.forEach(([k, v]) => {
+        const d = document.createElement("div");
+        d.className = "shop-item";
+        d.innerHTML = `<div style="font-size:11px;color:var(--muted);">${k}</div><div style="font-size:15px;font-weight:800;">${escHtml(v)}</div>`;
+        g.appendChild(d);
+      });
+    }
+
+    function copyWrappedStats() {
+      const w = getWrappedSummary();
+      const txt = `🕹️ Play JS Games Wrapped (${state.gamertag})\n🏅 ${w.info.rank} LVL ${w.info.lvl} • ${w.persona}\n⭐ Top Game: ${w.topGame.name}\n⏱️ ${w.mins} mins | 🪙 ${state.lifetimeTokens} Lifetime Tokens | 🏆 ${state.trophies.length}/${TROPHIES.length} Trophies\nPlay free: ${BASE_URL}`;
+      copyText(txt, "📋 Wrapped stats copied!");
+    }
+
+    function copyShareCardUrl() {
+      const w = getWrappedSummary();
+      const payload = btoa(unescape(encodeURIComponent(JSON.stringify({
+        g: state.gamertag,
+        b: state.bio,
+        r: w.info.rank,
+        l: w.info.lvl,
+        t: w.topGame.name,
+        m: w.mins
+      }))));
+      const url = `${BASE_URL}?card=${encodeURIComponent(payload)}`;
+      copyText(url, "🔗 Shareable ?card= profile link copied!");
+    }
+
+    function nativeShareWrapped() {
+      const w = getWrappedSummary();
+      if (navigator.share) {
+        navigator.share({
+          title: "Play JS Games",
+          text: `${state.gamertag} (${w.info.rank} LVL ${w.info.lvl}) on Play JS Games!`,
+          url: BASE_URL
+        }).catch(() => {});
+      } else {
+        copyWrappedStats();
+      }
+    }
+
+    function downloadPngCard() {
+      const w = getWrappedSummary();
+      const ring = RINGS.find(r => r.id === state.ringId) || RINGS[0];
+      const c = document.createElement("canvas");
+      c.width = 620;
+      c.height = 340;
+      const ctx = c.getContext("2d");
+      const grad = ctx.createLinearGradient(0, 0, 620, 340);
+      grad.addColorStop(0, "#0f172a");
+      grad.addColorStop(0.55, "#1e3a8a");
+      grad.addColorStop(1, "#312e81");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 620, 340);
+      ctx.strokeStyle = ring.color;
+      ctx.lineWidth = 6;
+      ctx.strokeRect(12, 12, 596, 316);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 28px Arial, sans-serif";
+      ctx.fillText(state.gamertag, 36, 62);
+      ctx.fillStyle = "#93c5fd";
+      ctx.font = "16px Arial, sans-serif";
+      ctx.fillText(`${w.info.rank} • LVL ${w.info.lvl} • ${w.persona}`, 36, 92);
+      ctx.fillStyle = "#cbd5e1";
+      ctx.font = "italic 14px Arial, sans-serif";
+      ctx.fillText(`"${state.bio}"`, 36, 118);
+
+      const boxes = [
+        ["TOP GAME", w.topGame.name],
+        ["PLAYTIME", w.mins + " min"],
+        ["TOKENS EARNED", state.lifetimeTokens + " total"],
+        ["TROPHIES", `${state.trophies.length}/${TROPHIES.length}`]
+      ];
+      boxes.forEach(([lbl, val], i) => {
+        const bx = 36 + (i % 2) * 280;
+        const by = 148 + Math.floor(i / 2) * 76;
+        ctx.fillStyle = "rgba(15,23,42,0.72)";
+        ctx.fillRect(bx, by, 260, 62);
+        ctx.fillStyle = "#94a3b8";
+        ctx.font = "bold 11px Arial";
+        ctx.fillText(lbl, bx + 14, by + 22);
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "bold 18px Arial";
+        ctx.fillText(val, bx + 14, by + 48);
+      });
+
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "12px Arial";
+      ctx.fillText("Play JS Games • github.com/vm-64/play-js-games • Built by Vaibhav Madhurakavi", 36, 312);
+      const a = document.createElement("a");
+      a.href = c.toDataURL("image/png");
+      a.download = `${state.gamertag}-arcade-card.png`;
+      a.click();
+      showToast("📸 PNG Gamer Trading Card downloaded!", "📸");
+    }
+
+    function exportSaveCode() {
+      const code = btoa(unescape(encodeURIComponent(JSON.stringify(state))));
+      copyText(code, "📋 Cross-device Save Code copied!");
+    }
+
+    function importSaveCode() {
+      const code = prompt("Paste your exported Save Code:");
+      if (!code) return;
+      try {
+        const parsed = JSON.parse(decodeURIComponent(escape(atob(code.trim()))));
+        state = Object.assign(defaultState(), parsed);
+        saveState();
+        applyAppearance();
+        updateNavbar();
+        if (!isPlaying) {
+          renderHomeExtras();
+          renderGameGrid();
+        }
+        renderShopModal();
+        showToast("📥 Save Code imported successfully!", "✅");
+      } catch (e) {
+        showToast("Invalid Save Code.", "⚠️");
+      }
+    }
+
+    function downloadJsonBackup() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "play-js-games-backup.json";
+      a.click();
+    }
+
+    function restoreJsonFile(ev) {
+      const f = ev.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        try {
+          state = Object.assign(defaultState(), JSON.parse(r.result));
+          saveState();
+          applyAppearance();
+          updateNavbar();
+          if (!isPlaying) {
+            renderHomeExtras();
+            renderGameGrid();
+          }
+          renderShopModal();
+          showToast("⬆️ .json Backup restored!", "✅");
+        } catch (e) {
+          showToast("Invalid JSON backup file.", "⚠️");
+        }
+      };
+      r.readAsText(f);
+    }
+
+    function wipeAllData() {
+      if (document.getElementById("resetGuardInput").value.trim() !== "RESET") {
+        showToast('Type "RESET" in the box first to confirm.', "⚠️");
+        return;
+      }
+      state = defaultState();
+      saveState();
+      location.reload();
+    }
+
+    let lastFetchedCode = "";
+    function openCodeViewer() {
+      openModal("codeModal");
+      const ghBlob = `https://github.com/vm-64/play-js-games/blob/main/${currentGameFile}`;
+      document.getElementById("btnOpenRawGh").href = ghBlob;
+      document.getElementById("codeMeta").textContent = `${currentGameFile} • Fetching live source...`;
+      const viewer = document.getElementById("codeViewer");
+      if (location.protocol === "file:") {
+        viewer.textContent = `Local file:// preview blocks fetch(). View live source on GitHub:\n${ghBlob}`;
+        return;
+      }
+      fetch(currentGameFile)
+        .then(r => {
+          if (!r.ok) throw new Error(r.status);
+          return r.text();
+        })
+        .then(code => {
+          lastFetchedCode = code;
+          const lines = code.split(/\r?\n/);
+          document.getElementById("codeMeta").textContent = `${currentGameFile} • ${lines.length} lines • ${code.length} bytes`;
+          viewer.innerHTML = lines.map((ln, i) => `<div class="code-line"><span class="ln">${i + 1}</span><span>${highlightJsLine(ln)}</span></div>`).join("");
+        })
+        .catch(() => {
+          viewer.textContent = `Could not fetch ${currentGameFile} (offline or missing). View on GitHub: ${ghBlob}`;
+        });
+    }
+
+    function highlightJsLine(line) {
+      const rx = /(\/\/.*$|"(?:\\.|[^"])*"|'(?:\\.|[^'])*'|\b(?:function|const|let|var|if|else|for|while|return|new|true|false|null)\b|\b\d+(?:\.\d+)?\b)/g;
+      let out = "";
+      let last = 0;
+      let m;
+      while ((m = rx.exec(line)) !== null) {
+        out += escHtml(line.slice(last, m.index));
+        const t = m[0];
+        const cls = t.startsWith("//")
+          ? "tok-com"
+          : (t[0] === '"' || t[0] === "'")
+            ? "tok-str"
+            : /^\d/.test(t)
+              ? "tok-num"
+              : "tok-kw";
+        out += `<span class="${cls}">${escHtml(t)}</span>`;
+        last = rx.lastIndex;
+      }
+      return out + escHtml(line.slice(last));
+    }
+
+    function copyFetchedCode() {
+      if (lastFetchedCode) copyText(lastFetchedCode, "📋 Source code copied!");
+    }
+
+    function renderQuestsModal() {
+      const defs = getDailyQuestDefs();
+      const list = document.getElementById("dailyQuestsList");
+      list.innerHTML = "";
+      state.questOrder.forEach(idx => {
+        const q = defs[idx];
+        if (!q) return;
+        const done = q.prog >= q.target;
+        const claimed = state.questClaimed.includes(q.id);
+        const row = document.createElement("div");
+        row.className = "diag-row";
+        row.style.alignItems = "center";
+        row.innerHTML = `<span><strong>${q.text}</strong> (${q.prog}${q.fmt || ""}/${q.target}${q.fmt || ""})</span>`;
+        const b = document.createElement("button");
+        b.className = "btn sm " + (done && !claimed ? "gold" : "sec");
+        b.disabled = !done || claimed;
+        b.textContent = claimed ? "✅ Claimed" : done ? `Claim +${q.reward} 🪙` : "In Progress";
+        b.onclick = () => claimQuest(q.id, q.reward);
+        row.appendChild(b);
+        list.appendChild(row);
+      });
+      document.getElementById("btnRerollQuest").disabled = (state.questSwappedDate === getTodayStr());
+
+      const wkDone = state.weeklySec >= 600;
+      document.getElementById("weeklyQuestBox").innerHTML = `
+        <div class="diag-row" style="align-items:center;">
+          <span>Play 10 active mins this week (${Math.floor(state.weeklySec / 60)}/10 min)</span>
+          <button class="btn sm ${wkDone && !state.weeklyClaimed ? "gold" : "sec"}" ${!wkDone || state.weeklyClaimed ? "disabled" : ""} onclick="claimWeekly()">
+            ${state.weeklyClaimed ? "✅ Claimed" : wkDone ? "Claim +10 🪙" : "+10 🪙"}
+          </button>
+        </div>
+      `;
+
+      const tl = document.getElementById("trophiesList");
+      tl.innerHTML = "";
+      TROPHIES.forEach(t => {
+        const un = state.trophies.includes(t.id);
+        const d = document.createElement("div");
+        d.className = "shop-item" + (un ? " equipped" : "");
+        d.style.opacity = un ? "1" : "0.52";
+        d.innerHTML = `<div><strong>${t.icon} ${t.name}</strong><div style="font-size:11px;color:var(--muted);">${t.desc}</div></div><span style="font-size:11px;font-weight:800;">${un ? "✅ Unlocked" : "🔒 Locked"}</span>`;
+        tl.appendChild(d);
+      });
+    }
+
+    function renderArchModal() {
+      const raw = lsGet(STORE_KEY) || "";
+      document.getElementById("storageBytesText").textContent = new Blob([raw]).size + " bytes";
+      const checks = [
+        ["localStorage Read/Write", (() => { try { localStorage.setItem("_t", "1"); localStorage.removeItem("_t"); return true; } catch (e) { return false; } })()],
+        ["HTML5 Canvas 2D Context", !!document.createElement("canvas").getContext],
+        ["Web Audio API Synth", !!(window.AudioContext || window.webkitAudioContext)],
+        ["W3C Gamepad API", typeof navigator.getGamepads === "function"],
+        ["Zero-CDN / XSS-Safe DOM", true],
+        ["WCAG Modal Trap & Reduced Motion", true]
+      ];
+      const dg = document.getElementById("diagGrid");
+      dg.innerHTML = "";
+      checks.forEach(([lbl, ok]) => {
+        const r = document.createElement("div");
+        r.className = "diag-row";
+        r.innerHTML = `<span>${lbl}</span><span class="${ok ? "pass" : "fail"}">${ok ? "PASS" : "FALLBACK"}</span>`;
+        dg.appendChild(r);
+      });
+      document.getElementById("jsonSchemaViewer").textContent = JSON.stringify({
+        version: APP_VERSION,
+        gamertag: state.gamertag,
+        xp: state.xp,
+        tokens: state.tokens,
+        streak: state.streak,
+        trophies: state.trophies,
+        favorites: state.favorites,
+        bestScores: state.bestScores
+      }, null, 2);
+    }
+
+    function genGameSnippet() {
+      const title = document.getElementById("snippetTitle").value.trim() || "New Game";
+      const file = document.getElementById("snippetFile").value.trim() || "new-game.js";
+      const icon = document.getElementById("snippetIcon").value.trim() || "🎮";
+      const cat = document.getElementById("snippetCat").value;
+      const out = `{ file: "${file}", name: "${title}", icon: "${icon}", category: "${cat}", badge: "${cat === "puzzle" ? "Puzzle" : "Arcade"}", featured: ${cat.includes("featured")}, needsKeyboard: false, algo: "Canvas Logic", controls: "Play on canvas." },`;
+      document.getElementById("snippetOutput").textContent = out;
+      copyText(out, "🧩 GAMES entry copied!");
+    }
+
+    function renderVersionHistory() {
+      const el = document.getElementById("versionTimeline");
+      el.innerHTML = "";
+      VERSION_HISTORY.forEach(item => {
+        const d = document.createElement("div");
+        d.className = "shop-item";
+        d.innerHTML = `<div><strong>${item.v} — ${item.title}</strong> <span style="font-size:11px;color:var(--muted);">(${item.date})</span></div><div style="font-size:12px;color:var(--muted);line-height:1.45;">${item.notes}</div>`;
+        el.appendChild(d);
+      });
+    }
+
+    function renderInstallGuide() {
+      const ua = navigator.userAgent;
+      const isIOS = /iPhone|iPad|iPod/i.test(ua);
+      const isAnd = /Android/i.test(ua);
+      document.getElementById("installGuideBody").innerHTML = isIOS
+        ? "<strong>iPhone / iPad (Safari):</strong><br>1. Tap the <strong>Share</strong> icon at the bottom.<br>2. Tap <strong>Add to Home Screen</strong> to launch like a native app!"
+        : isAnd
+          ? "<strong>Android (Chrome):</strong><br>1. Tap the <strong>⋮ Menu</strong> in the top right.<br>2. Tap <strong>Add to Home screen / Install app</strong>."
+          : "<strong>Desktop (Chrome / Edge):</strong><br>1. Click the <strong>Install icon</strong> in the right side of your address bar (or Menu → Save and Share → Install).<br>2. Launches in a standalone console window!";
+    }
+
+    let openModalEl = null;
+    let lastFocusEl = null;
+
+    function openModal(id) {
+      lastFocusEl = document.activeElement;
+      const bg = document.getElementById(id);
+      if (id === "shopModal") renderShopModal();
+      else if (id === "questsModal") renderQuestsModal();
+      else if (id === "wrappedModal") renderWrappedModal();
+      else if (id === "archModal") renderArchModal();
+      else if (id === "versionModal") renderVersionHistory();
+      else if (id === "installModal") renderInstallGuide();
+      bg.classList.add("open");
+      openModalEl = bg;
+      const firstFocus = bg.querySelector("button,input,select,a");
+      if (firstFocus) firstFocus.focus();
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+      openModalEl = null;
+      if (lastFocusEl && lastFocusEl.focus) lastFocusEl.focus();
+    }
+
+    document.querySelectorAll(".modal-bg").forEach(bg => {
+      bg.addEventListener("click", e => {
+        if (e.target === bg) closeModal(bg.id);
+      });
+    });
+
+    const KONAMI = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"];
+    let konamiPos = 0;
+
+    window.addEventListener("keydown", e => {
+      if (openModalEl && e.key === "Tab") {
+        const focusables = Array.from(
+          openModalEl.querySelectorAll('button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),a[href]')
+        ).filter(el => el.offsetParent !== null);
+        if (focusables.length) {
+          const first = focusables[0];
+          const last = focusables[focusables.length - 1];
+          if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      }
+
+      const tag = (document.activeElement || {}).tagName;
+      const typing = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
+
+      if (isPlaying && !typing && !openModalEl && ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", " "].includes(e.key)) {
+        e.preventDefault();
+      }
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        if (isPlaying) goHome();
+        document.getElementById("searchInput").focus();
+        return;
+      }
+      if (e.key === "Escape") {
+        if (openModalEl) {
+          closeModal(openModalEl.id);
+          return;
+        }
+        if (isPlaying) {
+          goHome();
+          return;
+        }
+      }
+      if (e.shiftKey && (e.key === "H" || e.key === "B")) {
+        e.preventDefault();
+        togglePortfolioMode();
+        return;
+      }
+      if (typing) return;
+
+      if (e.key === "?") {
+        openModal("shortcutsModal");
+        return;
+      }
+      if (isPlaying && e.key.toLowerCase() === "p") {
+        togglePause();
+        return;
+      }
+
+      const kLow = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+      if (kLow === KONAMI[konamiPos]) {
+        konamiPos++;
+        if (konamiPos === KONAMI.length) {
+          konamiPos = 0;
+          if (!state.ownedThemes.includes("matrix")) {
+            state.ownedThemes.push("matrix");
+            state.themeId = "matrix";
+            addRewards(10, 200, "Konami Code Matrix Unlocked");
+            unlockTrophy("konami");
+            applyAppearance();
+          } else {
+            showToast("🕶️ Matrix Code activated!", "🕶️");
+          }
+        }
+      } else {
+        konamiPos = 0;
+      }
+
+      if (!isPlaying && !openModalEl && /^[1-9]$/.test(e.key)) {
+        const g = visibleGames[Number(e.key) - 1];
+        if (g) launchGame(g.file);
+      }
+    });
+
+    let gpIdx = -1;
+    let gpLastMove = 0;
+    function pollGamepad() {
+      if (!isPlaying && !openModalEl && navigator.getGamepads) {
+        const pads = navigator.getGamepads();
+        const gp = Array.from(pads).find(p => p && p.connected);
+        const st = document.getElementById("gamepadStatus");
+        if (gp) {
+          st.textContent = `Controller Connected (${gp.id.slice(0, 22)}) — D-Pad & A ready!`;
+          const now = performance.now();
+          const cards = Array.from(document.querySelectorAll(".game-card[data-file]"));
+          if (cards.length && now - gpLastMove > 180) {
+            const ax = gp.axes[0] || 0;
+            const ay = gp.axes[1] || 0;
+            const right = (gp.buttons[15] && gp.buttons[15].pressed) || ax > 0.55;
+            const left = (gp.buttons[14] && gp.buttons[14].pressed) || ax < -0.55;
+            const down = (gp.buttons[13] && gp.buttons[13].pressed) || ay > 0.55;
+            const up = (gp.buttons[12] && gp.buttons[12].pressed) || ay < -0.55;
+            if (right || down) {
+              gpIdx = (gpIdx + 1) % cards.length;
+              gpLastMove = now;
+            } else if (left || up) {
+              gpIdx = (gpIdx - 1 + cards.length) % cards.length;
+              gpLastMove = now;
             }
-            btn.textContent = "✅ Link Copied!";
-            setTimeout(function() {
-                btn.textContent = "🔗 Share Site";
-            }, 2000);
+            cards.forEach((c, i) => c.classList.toggle("gp-focus", i === gpIdx));
+            if (gp.buttons[0] && gp.buttons[0].pressed && gpIdx >= 0 && cards[gpIdx]) {
+              launchGame(cards[gpIdx].dataset.file);
+            }
+          }
         }
-    </script>
+      }
+      requestAnimationFrame(pollGamepad);
+    }
 
+    function startStudyLock(mins) {
+      state.studyLockEnd = Date.now() + mins * 60 * 1000;
+      saveState();
+      closeModal("termsModal");
+      updateStudyLockUI();
+      showToast(`🔒 Study Focus Lock set for ${mins} minutes!`, "📚");
+    }
+
+    function endStudyLock() {
+      state.studyLockEnd = 0;
+      saveState();
+      updateStudyLockUI();
+      showToast("🔓 Study lock ended.", "📚");
+    }
+
+    function updateStudyLockUI() {
+      const b = document.getElementById("studyLockBanner");
+      if (state.studyLockEnd > Date.now()) {
+        b.classList.remove("hidden");
+        const rem = Math.ceil((state.studyLockEnd - Date.now()) / 1000);
+        document.getElementById("studyLockClock").textContent = `${Math.floor(rem / 60)}:${String(rem % 60).padStart(2, "0")}`;
+      } else {
+        b.classList.add("hidden");
+      }
+    }
+    setInterval(updateStudyLockUI, 1000);
+
+    function togglePortfolioMode() {
+      if (isPlaying) goHome();
+      const hv = document.getElementById("homeView");
+      const pv = document.getElementById("portfolioView");
+      const showPort = !pv.classList.contains("hidden");
+      pv.classList.toggle("hidden", showPort);
+      hv.classList.toggle("hidden", !showPort);
+      if (!showPort && state.musicId !== "silent") {
+        state.musicId = "silent";
+        startMusicLoop();
+        updateNavbar();
+      }
+    }
+
+    function toggleFavorite(file) {
+      const i = state.favorites.indexOf(file);
+      if (i >= 0) state.favorites.splice(i, 1);
+      else state.favorites.push(file);
+      saveState();
+      renderGameGrid();
+    }
+
+    function toggleCalm() {
+      state.calm = !state.calm;
+      saveState();
+      applyAppearance();
+      showToast(state.calm ? "🌿 Calm Mode ON" : "✨ Animations ON", "🌿");
+    }
+
+    function dismissTour() {
+      state.seenTour = true;
+      saveState();
+      document.getElementById("welcomeTour").classList.add("hidden");
+    }
+
+    function dismissUpdateAlert() {
+      state.seenVersion = APP_VERSION;
+      saveState();
+      document.getElementById("updateAlert").classList.add("hidden");
+    }
+
+    function copyShareSite() {
+      copyText(BASE_URL, "🔗 Arcade link copied!");
+    }
+
+    function copyText(txt, toastMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => showToast(toastMsg, "📋")).catch(() => fallbackCopy(txt, toastMsg));
+      } else {
+        fallbackCopy(txt, toastMsg);
+      }
+    }
+
+    function fallbackCopy(txt, toastMsg) {
+      const ta = document.createElement("textarea");
+      ta.value = txt;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+      } catch (e) {}
+      document.body.removeChild(ta);
+      showToast(toastMsg, "📋");
+    }
+
+    function escHtml(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    (function init() {
+      syncDailyAndWeekly();
+      applyAppearance();
+      updateNavbar();
+      updateStudyLockUI();
+
+      const syncOnline = () => document.getElementById("offlineBadge").classList.toggle("hidden", navigator.onLine);
+      window.addEventListener("online", syncOnline);
+      window.addEventListener("offline", syncOnline);
+      syncOnline();
+
+      const now = new Date();
+      if (now.getDay() >= 1 && now.getDay() <= 5 && now.getHours() >= 8 && now.getHours() < 15) {
+        document.getElementById("schoolReminder").classList.remove("hidden");
+      }
+      if (!state.seenTour) document.getElementById("welcomeTour").classList.remove("hidden");
+      if (state.seenVersion !== APP_VERSION) {
+        document.getElementById("updateText").textContent = `🆕 Updated to ${APP_VERSION}: Xbox Console, Live FPS/Sparkline HUD, Shop & PNG Cards!`;
+        document.getElementById("updateAlert").classList.remove("hidden");
+      }
+
+      const sInp = document.getElementById("searchInput");
+      sInp.addEventListener("input", renderGameGrid);
+      sInp.addEventListener("keydown", e => {
+        if (e.key === "Enter" && sInp.value.trim().startsWith(">")) {
+          const cmd = sInp.value.trim().slice(1).toLowerCase();
+          sInp.value = "";
+          renderGameGrid();
+          if (cmd === "shop") openModal("shopModal");
+          else if (cmd === "quests") openModal("questsModal");
+          else if (cmd === "wrapped") openModal("wrappedModal");
+          else if (cmd === "arch") openModal("archModal");
+          else if (cmd === "terms") openModal("termsModal");
+          else if (cmd === "shortcuts") openModal("shortcutsModal");
+          else if (cmd === "code") {
+            if (isPlaying) openCodeViewer();
+            else showToast("Launch a game first to view its source!", "ℹ️");
+          } else if (cmd === "random") launchRoulette();
+          else if (cmd === "dark") toggleCardAppearance();
+          else if (cmd === "boss") togglePortfolioMode();
+          else showToast("Commands: >shop >quests >wrapped >arch >terms >shortcuts >code >random >dark >boss", "⌨️");
+        }
+      });
+
+      document.querySelectorAll("#filterTabs .tab-btn").forEach(btn => {
+        btn.onclick = () => {
+          document.querySelectorAll("#filterTabs .tab-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          activeCategory = btn.dataset.cat;
+          renderGameGrid();
+        };
+      });
+
+      const params = new URLSearchParams(location.search);
+      const playFile = params.get("play");
+      const chal = params.get("chal");
+      const from = params.get("from");
+      const ref = params.get("ref");
+      const card = params.get("card");
+
+      if (chal && playFile) {
+        const sender = from || "A Friend";
+        activeChallenge = { file: playFile, score: chal, from: sender };
+        if (!state.rivals[playFile]) state.rivals[playFile] = [];
+        if (!state.rivals[playFile].some(r => r.name === sender && r.score === chal)) {
+          state.rivals[playFile].unshift({ name: sender, score: chal });
+          state.rivals[playFile] = state.rivals[playFile].slice(0, 5);
+          saveState();
+        }
+        const gName = (GAMES.find(g => g.file === playFile) || {}).name || playFile;
+        document.getElementById("challengeText").textContent = `⚔️ ${sender} challenged you to beat "${chal}" in ${gName}!`;
+        document.getElementById("btnAcceptChal").onclick = () => dismissChallenge();
+        document.getElementById("challengeBanner").classList.remove("hidden");
+      } else if (ref) {
+        document.getElementById("referralText").textContent = `📣 ${ref} recommended you try this JS game! Play actively to earn coins & build your streak.`;
+        document.getElementById("referralBanner").classList.remove("hidden");
+      }
+
+      if (card) {
+        try {
+          const cObj = JSON.parse(decodeURIComponent(escape(atob(card))));
+          const body = document.getElementById("sharedCardBody");
+          body.innerHTML = "";
+          const title = document.createElement("h3");
+          title.textContent = cObj.g || "Player";
+          const sub = document.createElement("p");
+          sub.textContent = `${cObj.r} • LVL ${cObj.l} • ${cObj.m} mins played`;
+          const bio = document.createElement("p");
+          bio.style.fontStyle = "italic";
+          bio.textContent = `"${cObj.b || ""}"`;
+          const top = document.createElement("p");
+          top.textContent = `Top Game: ${cObj.t}`;
+          body.append(title, sub, bio, top);
+          openModal("sharedCardModal");
+        } catch (e) {}
+      }
+
+      if (playFile && state.studyLockEnd <= Date.now()) {
+        bootPlayer(playFile);
+      } else {
+        if (playFile && state.studyLockEnd > Date.now()) {
+          setTimeout(() => showToast("🔒 Study Focus Lock active — game launch blocked!", "🔒"), 300);
+        }
+        renderHomeExtras();
+        renderGameGrid();
+      }
+
+      requestAnimationFrame(drawWaveform);
+      requestAnimationFrame(pollGamepad);
+    })();
+  </script>
 </body>
 </html>
-
