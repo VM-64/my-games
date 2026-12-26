@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cookie Clicker</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f4f4f4;
+        }
+        canvas {
+            border: 2px solid #333;
+            background-color: white;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="game" width="400" height="480"></canvas>
+
+    <script>
+        var canvas = document.getElementById("game");
+        var ctx = canvas.getContext("2d");
+        var shapes = new Array();
+        var timers = new Map();
+
+        var Color = {
+            WHITE: "white", BLACK: "black", RED: "red", BLUE: "blue",
+            GREEN: "green", GRAY: "gray", YELLOW: "yellow", BROWN: "brown",
+            ORANGE: "orange", PURPLE: "purple",
+            white: "white", black: "black", gray: "gray", orange: "orange", purple: "purple"
+        };
+
+        function getWidth() {
+            return canvas.width;
+        }
+
+        function getHeight() {
+            return canvas.height;
+        }
+
+        function Rectangle(w, h) {
+            this.x = 0; this.y = 0; this.w = w; this.h = h; this.color = "black";
+            this.setPosition = function(x, y) { this.x = x; this.y = y; render(); };
+            this.setColor = function(c) { this.color = c; render(); };
+            this.draw = function() {
+                ctx.fillStyle = this.color;
+                ctx.fillRect(this.x, this.y, this.w, this.h);
+            };
+        }
+
+        function Circle(r) {
+            this.x = 0; this.y = 0; this.r = r; this.color = "black";
+            this.setPosition = function(x, y) { this.x = x; this.y = y; render(); };
+            this.setColor = function(c) { this.color = c; render(); };
+            this.setRadius = function(r) { this.r = r; render(); };
+            this.draw = function() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+            };
+        }
+
+        function Text(text, font) {
+            this.x = 0; this.y = 0; this.text = text; this.font = font; this.color = "black";
+            this.setPosition = function(x, y) { this.x = x; this.y = y; render(); };
+            this.setColor = function(c) { this.color = c; render(); };
+            this.setText = function(t) { this.text = t; render(); };
+            this.getWidth = function() {
+                ctx.font = this.font;
+                return ctx.measureText(this.text).width;
+            };
+            this.draw = function() {
+                ctx.fillStyle = this.color;
+                ctx.font = this.font;
+                ctx.fillText(this.text, this.x, this.y);
+            };
+        }
+
+        function add(shape) {
+            shapes.push(shape);
+            render();
+        }
+
+        function render() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (var i = 0; i < shapes.length; i++) {
+                shapes[i].draw();
+            }
+        }
+
+        function mouseClickMethod(fn) {
+            canvas.addEventListener("click", function(e) {
+                var rect = canvas.getBoundingClientRect();
+                fn({
+                    getX: function() { return e.clientX - rect.left; },
+                    getY: function() { return e.clientY - rect.top; }
+                });
+            });
+        }
+
+        function setTimer(fn, ms) {
+            stopTimer(fn);
+            timers.set(fn, setInterval(fn, ms));
+        }
+
+        function stopTimer(fn) {
+            if (timers.has(fn)) {
+                clearInterval(timers.get(fn));
+                timers.delete(fn);
+            }
+        }
+
+        var score = 0;
+        var clickPower = 1;
+        var auto = 0;
+        var price1 = 25;
+        var price2 = 200;
+
+        var cookie;
+        var scoreText;
+        var msgText;
+        var btn1Text;
+        var btn2Text;
+
+        function start() {
+            scoreText = new Text("Cookies: 0", "22pt Arial");
+            scoreText.setPosition(getWidth() / 2 - scoreText.getWidth() / 2, 45);
+            add(scoreText);
+            
+            msgText = new Text("Click the cookie!", "12pt Arial");
+            msgText.setPosition(getWidth() / 2 - msgText.getWidth() / 2, 80);
+            add(msgText);
+            
+            cookie = new Circle(85);
+            cookie.setPosition(getWidth() / 2, getHeight() / 2 - 15);
+            cookie.setColor(Color.orange);
+            add(cookie);
+            
+            drawChip(-38, -42);
+            drawChip(32, -48);
+            drawChip(-5, -12);
+            drawChip(-35, 22);
+            drawChip(38, 18);
+            drawChip(2, 35);
+            
+            var btn1 = new Rectangle(160, 45);
+            btn1.setPosition(20, getHeight() - 70);
+            btn1.setColor(Color.gray);
+            add(btn1);
+            
+            btn1Text = new Text("+1 Click (25)", "10pt Arial");
+            btn1Text.setColor(Color.white);
+            btn1Text.setPosition(35, getHeight() - 43);
+            add(btn1Text);
+            
+            var btn2 = new Rectangle(175, 45);
+            btn2.setPosition(getWidth() - 195, getHeight() - 70);
+            btn2.setColor(Color.purple);
+            add(btn2);
+            
+            btn2Text = new Text("Auto-Baker (200)", "10pt Arial");
+            btn2Text.setColor(Color.white);
+            btn2Text.setPosition(getWidth() - 183, getHeight() - 43);
+            add(btn2Text);
+            
+            mouseClickMethod(clicked);
+            setTimer(autoBake, 1000);
+        }
+
+        function drawChip(x, y) {
+            var chip = new Circle(9);
+            chip.setPosition(getWidth() / 2 + x, getHeight() / 2 - 15 + y);
+            chip.setColor(Color.black);
+            add(chip);
+        }
+
+        function clicked(e) {
+            var x = e.getX();
+            var y = e.getY();
+            
+            if (x >= getWidth() / 2 - 85 && x <= getWidth() / 2 + 85 && y >= getHeight() / 2 - 100 && y <= getHeight() / 2 + 70) {
+                clickCookie();
+            }
+            
+            if (x >= 20 && x <= 180 && y >= getHeight() - 70 && y <= getHeight() - 25) {
+                buyClickUpgrade();
+            }
+            
+            if (x >= getWidth() - 195 && x <= getWidth() - 20 && y >= getHeight() - 70 && y <= getHeight() - 25) {
+                buyAutoUpgrade();
+            }
+        }
+
+        function clickCookie() {
+            score = score + clickPower;
+            updateText();
+            cookie.setRadius(77);
+            setTimer(unbounce, 90);
+        }
+
+        function buyClickUpgrade() {
+            if (score >= price1) {
+                score = score - price1;
+                clickPower = clickPower + 1;
+                price1 = price1 * 2;
+                btn1Text.setText("+1 Click (" + price1 + ")");
+                msgText.setText("Upgraded! +" + clickPower + " per click");
+                updateText();
+            } else {
+                msgText.setText("Need " + price1 + " cookies!");
+                updateText();
+            }
+        }
+
+        function buyAutoUpgrade() {
+            if (score >= price2) {
+                score = score - price2;
+                auto = auto + 1;
+                price2 = price2 + 150;
+                btn2Text.setText("Auto-Baker (" + price2 + ")");
+                msgText.setText("Auto-Bakers: " + auto);
+                updateText();
+            } else {
+                msgText.setText("Need " + price2 + " cookies!");
+                updateText();
+            }
+        }
+
+        function updateText() {
+            scoreText.setText("Cookies: " + score);
+            scoreText.setPosition(getWidth() / 2 - scoreText.getWidth() / 2, 45);
+            msgText.setPosition(getWidth() / 2 - msgText.getWidth() / 2, 80);
+        }
+
+        function unbounce() {
+            cookie.setRadius(85);
+            stopTimer(unbounce);
+        }
+
+        function autoBake() {
+            score = score + auto;
+            updateText();
+        }
+
+        start();
+    </script>
+</body>
+</html>
